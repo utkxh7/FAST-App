@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAST — Student Feedback Portal | SGSITS Indore</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== INSTITUTIONAL APP HEADER ==================== -->
+    <header class="app-header">
+        <div class="brand-section">
+            <img src="sgsits_logo.png" alt="SGSITS Indore Seal" class="brand-logo">
+            <div class="brand-titles">
+                <h1>FAST <span class="brand-badge">Student Portal</span></h1>
+                <p>Shri G. S. Institute of Technology & Science, Indore · Dept. of Electrical Engineering</p>
+            </div>
+        </div>
+
+        <!-- Role / Stakeholder Switcher for Live Demo -->
+        <div class="header-center-tabs">
+            <button class="view-tab-btn active" data-view="student">
+                <span>🎓</span> Student View
+            </button>
+            <button class="view-tab-btn" data-view="faculty">
+                <span>👨‍🏫</span> Faculty Analytics
+            </button>
+            <button class="view-tab-btn" data-view="hod">
+                <span>🏛️</span> HoD Compliance
+            </button>
+        </div>
+
+        <div class="header-user">
+            <div class="user-pill">
+                <div class="user-avatar">UG</div>
+                <div class="user-info">
+                    <div class="user-name">Utkarsh Gupta</div>
+                    <div class="user-role">0801EE231109 · 4th Year EE</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="app-container">
+
+        <!-- STUDENT VIEW WRAPPER -->
+        <div id="studentViewContainer">
+
+            <!-- Active Evaluation Banner -->
+            <div class="notice-banner">
+                <div class="notice-content">
+                    <h2>📢 Odd Semester 2026–27 Academic Feedback Period</h2>
+                    <p>Your feedback directly shapes teaching methodologies and laboratory infrastructure for the Electrical Engineering department.</p>
+                </div>
+                <div class="notice-meta">
+                    <div class="notice-stat">
+                        <div class="notice-stat-num" id="statCompletedCount">3 / 4</div>
+                        <div class="notice-stat-label">Evaluations Done</div>
+                    </div>
+                    <div class="notice-stat">
+                        <div class="notice-stat-num" id="statPendingCount">1 Pending</div>
+                        <div class="notice-stat-label">Action Required</div>
+                    </div>
+                    <div class="notice-stat">
+                        <div class="notice-stat-num">15 Oct</div>
+                        <div class="notice-stat-label">Portal Closes</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portal Sub-Navigation Tabs -->
+            <div class="portal-subnav">
+                <button class="subnav-btn active">
+                    <span>📋</span> Course & Faculty Evaluations <span class="badge-count">4</span>
+                </button>
+                <button class="subnav-btn">
+                    <span>🏢</span> Department & Lab Facilities
+                </button>
+                <button class="subnav-btn">
+                    <span>🛡️</span> Grievance Desk <span class="badge-count" style="background:#d1fae5; color:#065f46;">Resolved</span>
+                </button>
+                <button class="subnav-btn">
+                    <span>📜</span> Past Receipts & History
+                </button>
+            </div>
+
+            <!-- Active Course Cards Grid -->
+            <div class="cards-grid">
+                
+                <!-- Card 1: EE-401 (Pending - Primary Target) -->
+                <div class="course-card" id="card-EE401" style="border: 2px solid #3b82f6;">
+                    <div>
+                        <div class="course-card-top">
+                            <span class="course-code-tag">EE-401 · CORE</span>
+                            <span class="status-pill pending"><span>⏳</span> Action Pending</span>
+                        </div>
+                        <h3 class="course-name">Advanced Power Systems & Protection</h3>
+                        <div class="faculty-meta">
+                            <span>👨‍🏫 Course Instructor:</span>
+                            <strong>Dr. Arun Parakh</strong>
+                        </div>
+                        <div class="criteria-progress">
+                            <div class="criteria-title">
+                                <span>Evaluation Status</span>
+                                <span>0% Complete</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="card-action-btn primary" onclick="scrollToForm()">
+                        <span>✍️</span> Complete Evaluation Form →
+                    </button>
+                </div>
+
+                <!-- Card 2: EE-402 (Completed) -->
+                <div class="course-card">
+                    <div>
+                        <div class="course-card-top">
+                            <span class="course-code-tag">EE-402 · CORE</span>
+                            <span class="status-pill completed"><span>✓</span> Submitted</span>
+                        </div>
+                        <h3 class="course-name">Linear Control Systems & State Space</h3>
+                        <div class="faculty-meta">
+                            <span>👨‍🏫 Course Instructor:</span>
+                            <strong>Prof. R. C. Sharma</strong>
+                        </div>
+                        <div class="criteria-progress">
+                            <div class="criteria-title">
+                                <span>Evaluation Status</span>
+                                <span>100% Completed</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="card-action-btn secondary" onclick="openReceiptModal()">
+                        <span>📄</span> View Verification Receipt
+                    </button>
+                </div>
+
+                <!-- Card 3: EE-403 (Completed) -->
+                <div class="course-card">
+                    <div>
+                        <div class="course-card-top">
+                            <span class="course-code-tag">EE-403 · LAB</span>
+                            <span class="status-pill completed"><span>✓</span> Submitted</span>
+                        </div>
+                        <h3 class="course-name">Electrical Machines & Drives Laboratory</h3>
+                        <div class="faculty-meta">
+                            <span>👨‍🏫 Lab In-Charge:</span>
+                            <strong>Prof. S. Verma</strong>
+                        </div>
+                        <div class="criteria-progress">
+                            <div class="criteria-title">
+                                <span>Evaluation Status</span>
+                                <span>100% Completed</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="card-action-btn secondary" onclick="openReceiptModal()">
+                        <span>📄</span> View Verification Receipt
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- ==================== INTERACTIVE FEEDBACK FORM SECTION ==================== -->
+            <div class="feedback-form-container" id="feedbackFormSection">
+                <div class="form-header-banner">
+                    <div class="form-title-group">
+                        <h2>Course & Pedagogical Evaluation Form</h2>
+                        <p>EE-401: Advanced Power Systems · Instructor: Dr. Arun Parakh · Academic Year 2026–27</p>
+                    </div>
+
+                    <!-- Anonymity Security Badge with Toggle -->
+                    <div class="anonymity-card">
+                        <div class="anonymity-icon">🔒</div>
+                        <div class="anonymity-text" id="anonymityLabel">
+                            <strong>100% Anonymized Submission</strong>
+                            <span>Identity stripped via SHA-256 salt · Faculty sees aggregate ratings</span>
+                        </div>
+                        <label style="display:flex; align-items:center; cursor:pointer; margin-left:8px;">
+                            <input type="checkbox" id="anonymityToggle" checked style="width:18px; height:18px; cursor:pointer;">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-body">
+                    
+                    <!-- SECTION 1: TEACHING QUALITY -->
+                    <div class="form-section">
+                        <span class="section-badge">Section 1 of 3</span>
+                        <h3 class="section-heading">Pedagogical Delivery & Course Coverage</h3>
+
+                        <!-- Q1 -->
+                        <div class="question-item">
+                            <div class="q-label">
+                                <span>1. Clarity of conceptual explanation and mathematical derivations <span style="color:#ef4444">*</span></span>
+                            </div>
+                            <div class="star-rating-group" data-field="clarity">
+                                <button class="star-btn" data-val="1">★</button>
+                                <button class="star-btn" data-val="2">★</button>
+                                <button class="star-btn" data-val="3">★</button>
+                                <button class="star-btn" data-val="4">★</button>
+                                <button class="star-btn" data-val="5">★</button>
+                                <span class="rating-text-hint">5 — Exemplary / Outstanding</span>
+                            </div>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div class="question-item">
+                            <div class="q-label">
+                                <span>2. Pace of lectures and adherence to university syllabus schedule <span style="color:#ef4444">*</span></span>
+                            </div>
+                            <div class="star-rating-group" data-field="pace">
+                                <button class="star-btn" data-val="1">★</button>
+                                <button class="star-btn" data-val="2">★</button>
+                                <button class="star-btn" data-val="3">★</button>
+                                <button class="star-btn" data-val="4">★</button>
+                                <button class="star-btn" data-val="5">★</button>
+                                <span class="rating-text-hint">4 — Very Good / Effective</span>
+                            </div>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div class="question-item">
+                            <div class="q-label">
+                                <span>3. Problem-solving approach and inclusion of GATE/industry numericals <span style="color:#ef4444">*</span></span>
+                            </div>
+                            <div class="star-rating-group" data-field="numericals">
+                                <button class="star-btn" data-val="1">★</button>
+                                <button class="star-btn" data-val="2">★</button>
+                                <button class="star-btn" data-val="3">★</button>
+                                <button class="star-btn" data-val="4">★</button>
+                                <button class="star-btn" data-val="5">★</button>
+                                <span class="rating-text-hint">4 — Very Good / Effective</span>
+                            </div>
+                        </div>
+
+                        <!-- Q4 -->
+                        <div class="question-item">
+                            <div class="q-label">
+                                <span>4. Instructor accessibility for doubt clearance and mentorship <span style="color:#ef4444">*</span></span>
+                            </div>
+                            <div class="star-rating-group" data-field="doubts">
+                                <button class="star-btn" data-val="1">★</button>
+                                <button class="star-btn" data-val="2">★</button>
+                                <button class="star-btn" data-val="3">★</button>
+                                <button class="star-btn" data-val="4">★</button>
+                                <button class="star-btn" data-val="5">★</button>
+                                <span class="rating-text-hint">5 — Exemplary / Outstanding</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2: LAB EXPOSURE MATRIX -->
+                    <div class="form-section">
+                        <span class="section-badge">Section 2 of 3</span>
+                        <h3 class="section-heading">Laboratory Facilities & Practical Rigor</h3>
+                        
+                        <table class="matrix-table">
+                            <thead>
+                                <tr>
+                                    <th>Assessment Metric</th>
+                                    <th>Needs Improvement</th>
+                                    <th>Average</th>
+                                    <th>Good</th>
+                                    <th>Excellent</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Working condition of lab equipment & test setups</td>
+                                    <td><input type="radio" name="m1" class="matrix-radio"></td>
+                                    <td><input type="radio" name="m1" class="matrix-radio"></td>
+                                    <td><input type="radio" name="m1" class="matrix-radio" checked></td>
+                                    <td><input type="radio" name="m1" class="matrix-radio"></td>
+                                </tr>
+                                <tr>
+                                    <td>Availability of software licenses (MATLAB / PSCAD)</td>
+                                    <td><input type="radio" name="m2" class="matrix-radio"></td>
+                                    <td><input type="radio" name="m2" class="matrix-radio"></td>
+                                    <td><input type="radio" name="m2" class="matrix-radio"></td>
+                                    <td><input type="radio" name="m2" class="matrix-radio" checked></td>
+                                </tr>
+                                <tr>
+                                    <td>Safety compliance and lab assistant guidance</td>
+                                    <td><input type="radio" name="m3" class="matrix-radio"></td>
+                                    <td><input type="radio" name="m3" class="matrix-radio"></td>
+                                    <td><input type="radio" name="m3" class="matrix-radio"></td>
+                                    <td><input type="radio" name="m3" class="matrix-radio" checked></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- SECTION 3: QUALITATIVE FEEDBACK WITH AI SENTIMENT ENGINE -->
+                    <div class="form-section" style="border-bottom:none; margin-bottom:0; padding-bottom:0;">
+                        <span class="section-badge">Section 3 of 3</span>
+                        <h3 class="section-heading">Qualitative Suggestions & Constructive Comments</h3>
+
+                        <div class="sentiment-live-box">
+                            <div class="sentiment-header">
+                                <span class="ai-engine-tag">⚡ FAST Real-Time NLP Sentiment Engine</span>
+                                <div id="sentimentIndicator" class="sentiment-indicator-pill positive">
+                                    <span>😊</span> Positive (88%) — Favorable Sentiment
+                                </div>
+                            </div>
+
+                            <textarea id="qualitativeText" class="sentiment-textarea" placeholder="Type your constructive suggestions or comments here...">The lectures and power system derivations were very insightful and well-structured. It would be further helpful if more tutorial problem sets on symmetrical fault analysis could be solved during recitation hours.</textarea>
+
+                            <div class="detected-keywords" id="detectedKeywords">
+                                <span class="label">AI Identified Focus:</span>
+                                <span class="keyword-badge">#insightful</span>
+                                <span class="keyword-badge">#structured</span>
+                                <span class="keyword-badge">#helpful</span>
+                                <span class="keyword-badge">#tutorials</span>
+                                <span class="keyword-badge">#derivations</span>
+                            </div>
+                        </div>
+
+                        <!-- Grievance Redressal Checkbox -->
+                        <div style="margin-top:18px; display:flex; align-items:flex-start; gap:10px; background:#eff6ff; padding:12px 16px; border-radius:8px; border:1px solid #bfdbfe;">
+                            <input type="checkbox" id="grievanceCheck" style="margin-top:4px; width:18px; height:18px; accent-color:#2563eb;">
+                            <label for="grievanceCheck" style="font-size:13px; color:#1e3a8a; line-height:1.4;">
+                                <strong>Flag this response for Departmental Grievance Escalation</strong><br>
+                                If checked, this submission is confidentially routed to the Head of Department (HoD) and the Academic Disciplinary Committee for resolution tracking.
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Footer Action Buttons -->
+                    <div class="form-footer-actions">
+                        <button type="button" class="card-action-btn secondary" style="width:auto; padding:10px 20px;">
+                            <span>💾</span> Save Draft
+                        </button>
+                        <button type="button" class="btn-primary-large" id="submitFormBtn" onclick="submitFeedback()">
+                            <span>🚀</span> Submit Feedback Evaluation
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div> <!-- END STUDENT VIEW WRAPPER -->
+
+        <!-- ==================== FACULTY & HOD ANALYTICS VIEW WRAPPER ==================== -->
+        <div id="analyticsViewContainer" class="analytics-view-container">
+            
+            <div class="notice-banner" style="background:linear-gradient(90deg, #0c2340, #1e3a8a);">
+                <div class="notice-content">
+                    <h2>📊 Department of Electrical Engineering — Feedback Analytics & Attainment</h2>
+                    <p>Live aggregates across 1,247 student submissions · Odd Semester 2026–27 · NBA Criterion-3 Compliance</p>
+                </div>
+                <div class="notice-meta">
+                    <button class="view-tab-btn" style="background:rgba(255,255,255,0.2); color:white; border:1px solid white;" onclick="window.print()">
+                        <span>📄</span> Export NBA Report (PDF)
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Row -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-title">Total Submissions</div>
+                    <div class="kpi-val blue">1,247</div>
+                    <div class="kpi-trend" style="color:#059669;">▲ 14% vs Previous Session</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Overall Department Rating</div>
+                    <div class="kpi-val green">4.38 <span style="font-size:18px; font-weight:600; color:#64748b;">/ 5.0</span></div>
+                    <div class="kpi-trend" style="color:#059669;">★ Top Tier in Engineering</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Positive Sentiment Index</div>
+                    <div class="kpi-val blue">82.4%</div>
+                    <div class="kpi-trend" style="color:#0284c7;">NLP Analyzed via VADER</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Action-Taken Resolution</div>
+                    <div class="kpi-val green">95.2%</div>
+                    <div class="kpi-trend" style="color:#059669;">21 of 22 Grievances Closed</div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-row-split">
+                <!-- Course Wise Rating Bar Chart -->
+                <div class="chart-card">
+                    <div class="chart-title">
+                        <span>Course-Wise Feedback Averages (B.Tech EE)</span>
+                        <span style="font-size:12px; font-weight:600; color:#64748b;">Benchmarked at 4.0 target</span>
+                    </div>
+                    <div class="bar-group-flex">
+                        <div class="bar-col">
+                            <div class="bar-fill-actual" style="height:92%;">4.6</div>
+                            <div class="bar-col-label">EE-401</div>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-fill-actual" style="height:86%;">4.3</div>
+                            <div class="bar-col-label">EE-402</div>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-fill-actual" style="height:96%; background:linear-gradient(180deg,#059669,#047857);">4.8</div>
+                            <div class="bar-col-label">EE-403</div>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-fill-actual" style="height:82%;">4.1</div>
+                            <div class="bar-col-label">EE-404</div>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-fill-actual" style="height:88%;">4.4</div>
+                            <div class="bar-col-label">EE-405</div>
+                        </div>
+                    </div>
+                    <div style="font-size:12px; color:#64748b; margin-top:12px; display:flex; justify-content:space-between;">
+                        <span>EE-401: Power Systems (Dr. Arun Parakh)</span>
+                        <span>EE-403: Machines Lab (Prof. S. Verma)</span>
+                    </div>
+                </div>
+
+                <!-- Sentiment Breakdown Pie/Bars -->
+                <div class="chart-card">
+                    <div class="chart-title">Sentiment Distribution</div>
+                    <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
+                        <div>
+                            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;">
+                                <span style="color:#059669;">😊 Positive Feedback</span>
+                                <span>82%</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width:82%; background:#059669;"></div></div>
+                        </div>
+                        <div>
+                            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;">
+                                <span style="color:#d97706;">💡 Constructive Suggestions</span>
+                                <span>14%</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width:14%; background:#d97706;"></div></div>
+                        </div>
+                        <div>
+                            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;">
+                                <span style="color:#dc2626;">⚠️ Critical Flags</span>
+                                <span>4%</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width:4%; background:#dc2626;"></div></div>
+                        </div>
+                    </div>
+
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px; margin-top:20px; font-size:12px; color:#475569;">
+                        <strong>Action Taken Report (ATR):</strong> 4 corrective actions initiated regarding tutorial problem sessions and power lab oscilloscope calibration.
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- END FACULTY VIEW WRAPPER -->
+
+    </main>
+
+    <!-- ==================== RECEIPT VERIFICATION MODAL ==================== -->
+    <div class="modal-overlay" id="receiptModal">
+        <div class="modal-card">
+            <div class="modal-header-check">
+                <div class="modal-icon">✅</div>
+                <h3 style="font-size:22px; font-weight:800;">Feedback Verification Receipt</h3>
+                <p style="font-size:13px; opacity:0.9;">Securely Authenticated & Anonymized</p>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:14px; color:#475569; margin-bottom:12px;">
+                    Your feedback evaluation for <strong>EE-401 (Advanced Power Systems)</strong> has been cryptographically recorded in the department database queue.
+                </p>
+
+                <div class="receipt-box">
+                    <div class="receipt-row">
+                        <span style="color:#64748b;">Receipt Token:</span>
+                        <strong id="modalReceiptToken" style="color:#0c2340;">FAST-2026-EE401-9042</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span style="color:#64748b;">Academic Year:</span>
+                        <span>2026–27 (Odd Semester)</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span style="color:#64748b;">Course / Faculty:</span>
+                        <span>EE-401 · Dr. Arun Parakh</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span style="color:#64748b;">Timestamp:</span>
+                        <span id="modalTimestamp">29 Sep 2026, 13:10 IST</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span style="color:#64748b;">Integrity Hash:</span>
+                        <span style="color:#059669; font-size:11px;">e3b0c44298fc1c149afbf4c8996fb924</span>
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+                    <button class="card-action-btn secondary" style="width:auto; padding:8px 18px;" onclick="closeReceiptModal()">Close</button>
+                    <button class="card-action-btn primary" style="width:auto; padding:8px 18px;" onclick="window.print()">Print / Save PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="app-footer">
+        <p><strong>FAST — Feedback Assessment & Solution Tool</strong> · Developed by Batch E11 · Dept. of Electrical Engineering, SGSITS Indore</p>
+    </footer>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
