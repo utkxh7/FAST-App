@@ -26,8 +26,9 @@
 - **Karan Sankhla** (Enrollment: `0801EE231047`)
 - **Ayush Malviya** (Enrollment: `0801EE231024`)
 
-### Project Supervisor
-- **Dr. Arun Parakh**, Department of Electrical Engineering, SGSITS Indore
+### Project Supervisors
+- **Prof. Arun Parakh**, Department of Electrical Engineering, SGSITS Indore
+- **Prof. Sheela Singh Saini**, Department of Electrical Engineering, SGSITS Indore
 
 ---
 
