@@ -27,8 +27,12 @@
 - **Ayush Malviya** (Enrollment: `0801EE231024`)
 
 ### Project Supervisors
-- **Prof. Arun Parakh**, Department of Electrical Engineering, SGSITS Indore
-- **Prof. Sheela Singh Saini**, Department of Electrical Engineering, SGSITS Indore
+- **Dr. Arun Parakh**, Associate Professor, Department of Electrical Engineering, SGSITS Indore
+- **Prof. Sheela Singh Saini**, Assistant Professor, Department of Electrical Engineering, SGSITS Indore
+
+### Department Leadership
+- **Dr. Shailendra Kumar Sharma**, Professor & Head of Department, Department of Electrical Engineering
+- **Prof. Rakesh Khare**, Dean (Academics, Research & Skill Development - ARSD), SGSITS Indore
 
 ---
 
@@ -37,6 +41,8 @@
 ### 1. Functional Client-Side Prototype (Completed)
 - **Institutional Branding & Profile:** Official SGSITS seal, header styling, and session identification.
 - **Context-Aware Dashboard:** Displays active evaluation periods, course tracking cards (`EE-401`, `EE-402`, `EE-403`), and completion statuses.
+- **Attendance-Weighted Credibility Engine:** Mathematical filter calculating observer weight $w_i = f(\text{Attendance}_i, \text{Continuous Evaluation}_i)$ that down-weights outlier submissions from disengaged students, eliminating spite-bias.
+- **Bidirectional Feedback Loop:** Real-time reciprocal advisory channel enabling faculty to issue pedagogical guidance and prerequisite reminders directly back to the class cohort.
 - **Multi-Criteria Evaluation Engine:**
   - *Pedagogical Delivery:* Interactive 5-star rating widgets for concept clarity, lecture pace, numerical problem solving, and doubt clearance.
   - *Laboratory Facilities:* Matrix grid evaluating hardware setups, MATLAB/PSCAD licensing, and lab guidance.
@@ -45,6 +51,14 @@
 - **Confidential Grievance Escalation:** Direct checkbox routing to HoD and the Academic Disciplinary Committee.
 - **Cryptographic Receipt Verification:** Generates verified submission tokens (e.g., `FAST-2026-EE401-9042`) with timestamps and integrity hashes.
 - **Faculty & HoD Analytics Preview:** Switchable view with course benchmarks against 4.0 targets, sentiment distribution charts, Action Taken Reports (ATR), and NBA Criterion-3 exports.
+
+### 2. Official Project Report (Phase-I Submission Ready)
+- **`PHASE_1_PROJECT_REPORT.html`:** Print-ready official dissertation report strictly adhering to SGSITS RGPV prescribed thesis specifications:
+  - Standard A4, 1.50" left binding margin, 1.00" top/right, 0.80" bottom.
+  - Times New Roman, 1.5 line spacing.
+  - Complete with Cover Page, Recommendation Page, Certificate, Declaration, Acknowledgement, Abstract, Table of Contents, Chapters 1–7, and IEEE References.
+  - Direct 1-click browser printing / PDF export.
+- **`PHASE_1_PROJECT_REPORT.md`:** Full source markdown documentation.
 
 ### 2. Backend & Database Integration (Phase-2 In-Progress)
 - **REST API Gateway:** Node.js + Express endpoints (`/api/v1/courses`, `/api/v1/evaluations`, `/api/v1/analytics`).
@@ -76,13 +90,18 @@ Simply double-click `index.html` to open it locally in any modern web browser.
 
 ```
 FAST-App/
-├── index.html          # Interactive Web Application UI
-├── style.css           # Institutional design system & responsive styling
-├── app.js              # Rating engine, live sentiment analyzer, modal logic
-├── sgsits_logo.png     # High-resolution SGSITS Indore seal
-├── presentation/       # Phase-1 presentation PDF & guide
-│   └── FAST_Phase1_Presentation.pdf
-└── README.md           # Project documentation and guide
+├── index.html                  # Interactive Web Application UI (Student & Faculty Views)
+├── style.css                   # Institutional design system & responsive styling
+├── app.js                      # Rating engine, credibility weighting, sentiment analyzer
+├── sgsits_logo.png             # High-resolution official SGSITS Indore seal
+├── PHASE_1_PROJECT_REPORT.html # Print-Ready Official Report (Exact A4 & 1.5" Margins)
+├── PHASE_1_PROJECT_REPORT.md   # Complete Markdown Source of Phase-I Thesis Report
+├── UG THESIS FORMAT.pdf        # Department of Electrical Engineering Thesis Guidelines
+├── presentation/               # Phase-1 presentation PDF & guide
+│   ├── FAST_Phase1_Presentation.pdf
+│   ├── SPEAKER_NOTES_AND_GUIDE.md
+│   └── index.html
+└── README.md                   # Project documentation and guide
 ```
 
 ---

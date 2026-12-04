@@ -202,15 +202,15 @@ function switchView(target) {
         if (subnav) subnav.style.display = "none";
         
         // Update user pill for faculty preview
-        document.querySelector(".user-name").textContent = target === "hod" ? "Dr. Arun Parakh (HoD)" : "Faculty Review Portal";
-        document.querySelector(".user-role").textContent = target === "hod" ? "Head of Dept · EE" : "Professor · EE";
+        document.querySelector(".user-name").textContent = target === "hod" ? "Dr. Shailendra Kumar Sharma (HoD)" : "Dr. Arun Parakh / Prof. S. Saini";
+        document.querySelector(".user-role").textContent = target === "hod" ? "Professor & Head · Dept. of EE" : "Project Supervisor · EE";
     } else {
         studentContainer.style.display = "block";
         analyticsContainer.classList.remove("active");
         if (subnav) subnav.style.display = "flex";
         
         document.querySelector(".user-name").textContent = "Utkarsh Gupta";
-        document.querySelector(".user-role").textContent = "0801EE231109 · 4th Year EE";
+        document.querySelector(".user-role").textContent = "0801EE231109 · 4th Year EE (Batch E11)";
     }
 }
 
@@ -276,3 +276,154 @@ function scrollToForm() {
     const el = document.getElementById("feedbackFormSection");
     if (el) el.scrollIntoView({ behavior: "smooth" });
 }
+
+// ===== CREDIBILITY & ATTENDANCE WEIGHTING ENGINE =====
+// Answers Faculty Question: "Is every student's feedback equal if attendance was low?"
+function toggleCredibilityWeighting() {
+    const toggle = document.getElementById("credibilityWeightToggle");
+    const isWeighted = toggle ? toggle.checked : true;
+    
+    const kpiVal = document.getElementById("overallRatingKPI");
+    const kpiTrend = document.getElementById("overallRatingTrend");
+    const ee401Bar = document.getElementById("barEE401");
+    const ee402Bar = document.getElementById("barEE402");
+    const explanation = document.getElementById("weightingExplanation");
+
+    if (isWeighted) {
+        if (kpiVal) kpiVal.innerHTML = `4.62 <span style="font-size:18px; font-weight:600; color:#64748b;">/ 5.0</span>`;
+        if (kpiTrend) kpiTrend.innerHTML = `★ Attendance-Weighted Credibility (Wi ≥ 75% Filter)`;
+        if (ee401Bar) { ee401Bar.style.height = "94%"; ee401Bar.textContent = "4.7"; }
+        if (ee402Bar) { ee402Bar.style.height = "89%"; ee402Bar.textContent = "4.5"; }
+        if (explanation) {
+            explanation.innerHTML = `<strong>Active Filter:</strong> Down-weighted submissions from students with &lt;50% attendance (Wi = 0.25). Signal-to-noise ratio improved; spite outliers eliminated.`;
+        }
+    } else {
+        if (kpiVal) kpiVal.innerHTML = `4.38 <span style="font-size:18px; font-weight:600; color:#64748b;">/ 5.0</span>`;
+        if (kpiTrend) kpiTrend.innerHTML = `★ Raw Unweighted Average (All Submissions)`;
+        if (ee401Bar) { ee401Bar.style.height = "92%"; ee401Bar.textContent = "4.6"; }
+        if (ee402Bar) { ee402Bar.style.height = "86%"; ee402Bar.textContent = "4.3"; }
+        if (explanation) {
+            explanation.innerHTML = `<strong>Raw Mode:</strong> All submissions evaluated equally regardless of class attendance or engagement.`;
+        }
+    }
+}
+
+// ===== TOUGH-GRADER BIAS NORMALIZER =====
+// Answers Faculty Concern: "Strict professors get punished with bad ratings"
+function toggleToughGraderBias() {
+    const toggle = document.getElementById("toughGraderToggle");
+    const kpiVal = document.getElementById("overallRatingKPI");
+    const kpiTrend = document.getElementById("overallRatingTrend");
+    const ee401Bar = document.getElementById("barEE401");
+    const explanation = document.getElementById("weightingExplanation");
+
+    if (toggle && toggle.checked) {
+        if (kpiVal) kpiVal.innerHTML = `4.86 <span style="font-size:18px; font-weight:600; color:#64748b;">/ 5.0</span>`;
+        if (kpiTrend) kpiTrend.innerHTML = `★ Tough-Grader Bias Corrected (+0.24 Academic Rigor Offset)`;
+        if (ee401Bar) { ee401Bar.style.height = "98%"; ee401Bar.textContent = "4.9"; }
+        if (explanation) {
+            explanation.innerHTML = `<strong>Rigor Offset Applied:</strong> Normalized for academic strictness and mid-term grade deviation (&Delta;Gi). Protects rigorous faculty from retaliatory down-voting.`;
+        }
+    } else {
+        toggleCredibilityWeighting();
+    }
+}
+
+// ===== INTERACTIVE ATTENDANCE SIMULATOR =====
+function updateAttendanceSim(attendanceVal) {
+    const val = parseInt(attendanceVal, 10);
+    const label = document.getElementById("simAttendanceVal");
+    const badge = document.getElementById("simWeightBadge");
+    if (label) label.textContent = `${val}% Attendance`;
+
+    let weight = 1.0;
+    let badgeClass = "high";
+    let badgeText = "";
+
+    if (val >= 75) {
+        weight = 1.000;
+        badgeText = `Credibility Weight: Wi = 1.000 (Full Signal · Regular Attendee)`;
+        if (badge) {
+            badge.style.background = "#dcfce7";
+            badge.style.color = "#15803d";
+        }
+    } else if (val >= 50) {
+        weight = ((val / 75) * 0.9).toFixed(3);
+        badgeText = `Credibility Weight: Wi = ${weight} (Moderate Signal · Marginal Attendee)`;
+        if (badge) {
+            badge.style.background = "#fef3c7";
+            badge.style.color = "#b45309";
+        }
+    } else {
+        weight = (0.25 * Math.pow(val / 50, 2)).toFixed(3);
+        badgeText = `Credibility Weight: Wi = ${weight} (Outlier Filtered · Spite Attenuation 96%)`;
+        if (badge) {
+            badge.style.background = "#fee2e2";
+            badge.style.color = "#b91c1c";
+        }
+    }
+
+    if (badge) badge.textContent = badgeText;
+}
+
+// ===== MODE SWITCHER: MID-TERM MICRO-PULSE VS. END-TERM =====
+function switchFormMode(mode) {
+    const btnEnd = document.getElementById("btnModeEndTerm");
+    const btnPulse = document.getElementById("btnModeMicroPulse");
+    const badge = document.getElementById("modeExplainerBadge");
+    const mainTitle = document.getElementById("formMainTitle");
+    const subTitle = document.getElementById("formSubTitle");
+    const sec1 = document.querySelector(".form-section:nth-of-type(1)");
+    const sec2 = document.querySelector(".form-section:nth-of-type(2)");
+
+    if (mode === "micropulse") {
+        if (btnEnd) btnEnd.classList.remove("active");
+        if (btnPulse) btnPulse.classList.add("active");
+        if (badge) {
+            badge.textContent = "⚡ Week 4 In-Flight Correction · Direct to Dr. Parakh for Week 5 adjustments";
+            badge.style.background = "#fef3c7";
+            badge.style.color = "#92400e";
+            badge.style.borderColor = "#fde68a";
+        }
+        if (mainTitle) mainTitle.textContent = "⚡ Mid-Term Micro-Pulse Survey (Week 4)";
+        if (subTitle) subTitle.textContent = "In-Flight Diagnostic · EE-401: Microprocessors & OS · Rapid Feedback Loop";
+        
+        // Hide Section 2 (Labs) for rapid micro-pulse
+        if (sec2) sec2.style.display = "none";
+        
+        // Adjust Section 1 heading
+        if (sec1) {
+            const heading = sec1.querySelector(".section-heading");
+            if (heading) heading.textContent = "Immediate Classroom Pace & Comprehension (Week 4 Diagnostic)";
+        }
+    } else {
+        if (btnPulse) btnPulse.classList.remove("active");
+        if (btnEnd) btnEnd.classList.add("active");
+        if (badge) {
+            badge.textContent = "Comprehensive Form · Attainment mapped to NBA Criterion 3";
+            badge.style.background = "#eff6ff";
+            badge.style.color = "#1e40af";
+            badge.style.borderColor = "#bfdbfe";
+        }
+        if (mainTitle) mainTitle.textContent = "Course & Pedagogical Evaluation Form";
+        if (subTitle) subTitle.textContent = "EE-401: Microprocessors, Operating Systems & Embedded Architectures · Instructor: Dr. Arun Parakh";
+        if (sec2) sec2.style.display = "block";
+        if (sec1) {
+            const heading = sec1.querySelector(".section-heading");
+            if (heading) heading.textContent = "Pedagogical Delivery & Course Coverage";
+        }
+    }
+}
+
+// ===== NBA MODAL =====
+function openNbaModal() {
+    const modal = document.getElementById("nbaModal");
+    if (modal) modal.classList.add("active");
+}
+
+function closeNbaModal() {
+    const modal = document.getElementById("nbaModal");
+    if (modal) modal.classList.remove("active");
+}
+
+
