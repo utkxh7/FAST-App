@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FAST — Feedback Assessment & Solution Tool | Phase-1 Presentation</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="sgsits_logo.png">
     <style>
         /* ===== RESET & BASE ===== */
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -40,7 +39,7 @@
         }
 
         html, body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Segoe UI', system-ui, sans-serif;
             background: #0f172a;
             color: var(--text);
             overflow: hidden;
@@ -1332,6 +1331,45 @@
             line-height: 1.4;
         }
 
+        .current-grid, .demo-layout, .demo-captures {
+            display: grid;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .current-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: stretch;
+            margin-top: clamp(24px, 5vh, 60px);
+        }
+
+        .current-card {
+            border-top: 4px solid var(--primary-500);
+            padding: clamp(20px, 2vw, 36px);
+        }
+
+        .current-grid .current-card { min-height: 235px; }
+        .current-card .card-title { font-size: clamp(21px, 2vw, 36px); }
+        .current-card .card-text { font-size: clamp(18px, 1.65vw, 31px); }
+        .current-card a { color: #1d4ed8; overflow-wrap: anywhere; }
+        .demo-layout { grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); }
+        .demo-layout.demo-pair { grid-template-columns: minmax(0, 4fr) minmax(0, 1fr); }
+        .demo-pair .demo-captures { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+        .demo-notes { display: grid; gap: 16px; }
+        .demo-image {
+            display: block;
+            width: 100%;
+            max-height: 59vh;
+            object-fit: contain;
+            object-position: top left;
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius);
+            background: var(--surface);
+        }
+
+        .presentation:focus-within .controls { opacity: 1; }
+        .ctrl-btn:focus-visible { outline: 3px solid var(--primary-500); outline-offset: 3px; }
+
         /* ===== PRINT & PDF STYLES ===== */
         @page {
             size: 1920px 1080px;
@@ -1380,6 +1418,12 @@
                 break-inside: avoid !important;
                 overflow: hidden !important;
                 box-sizing: border-box !important;
+                zoom: 1 !important;
+            }
+
+            .slide[data-slide="24"] {
+                page-break-after: auto !important;
+                break-after: auto !important;
             }
 
             .slide-body {
@@ -1393,7 +1437,7 @@
         }
 
         /* Responsive adjustments for smaller screens */
-        @media (max-width: 768px) {
+        @media screen and (max-width: 768px) {
             .slide-body { padding: 24px 32px; }
             .slide-title { font-size: 24px; }
             .title-slide .project-title { font-size: 36px; }
@@ -1401,6 +1445,20 @@
             .content-grid.cols-4 { grid-template-columns: 1fr 1fr; }
             .stakeholder-grid { grid-template-columns: 1fr 1fr; }
             .tech-grid { grid-template-columns: 1fr 1fr; }
+            .slide-header, .slide-footer { padding-inline: 16px; gap: 12px; }
+            .slide-header .college-name, .slide-header .dept-name, .slide-header .slide-num,
+            .slide-header .batch-tag, .slide-footer span { font-size: 14px; }
+            .slide-header .college-logo { width: 42px; height: 42px; }
+            .title-slide .meta-row, .thankyou-slide .ty-contacts { flex-wrap: wrap; justify-content: center; }
+            .title-slide .meta-pill, .title-slide .team-names { font-size: 16px; }
+            .current-grid, .demo-layout, .demo-layout.demo-pair, .demo-pair .demo-captures { grid-template-columns: 1fr; }
+            .current-grid .current-card { min-height: 0; }
+            .key-hint { display: none; }
+            .controls { opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .slide { transition: none; }
         }
     </style>
 </head>
@@ -1423,7 +1481,7 @@
             </div>
             <div class="slide-body">
                 <div class="project-label">Major Project — Phase 1 Presentation</div>
-                <div class="project-title">Feedback Assessment<br>& Solution Tool</div>
+                <h1 class="project-title">Feedback Assessment<br>&amp; Solution Tool</h1>
                 <div class="project-acronym">( F . A . S . T )</div>
                 <div class="meta-row">
                     <div class="meta-pill">📋 B.Tech EE — 4th Year</div>
@@ -1434,14 +1492,13 @@
                     <div class="team-label">Team Members</div>
                     <div class="team-names">
                         Utkarsh Gupta <span style="opacity:0.4">(0801EE231109)</span> &nbsp;·&nbsp;
-                        Yash Dwivedi <span style="opacity:0.4">(0801EE231118)</span><br>
-                        Karan Sankhla <span style="opacity:0.4">(0801EE231047)</span> &nbsp;·&nbsp;
+                        Yash Dwivedi <span style="opacity:0.4">(0801EE231118)</span> &nbsp;·&nbsp;
                         Ayush Malviya <span style="opacity:0.4">(0801EE231024)</span>
                     </div>
                 </div>
                 <div class="supervisor-info">
                     <div class="supervisor-label">Project Supervisors</div>
-                    <div class="supervisor-name">Prof. Arun Parakh &nbsp;·&nbsp; Prof. Sheela Singh Saini</div>
+                    <div class="supervisor-name">Dr. Arun Parakh &nbsp;·&nbsp; Prof. Sheela Singh Saini</div>
                 </div>
             </div>
             <div class="slide-footer">
@@ -1466,30 +1523,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="slide-title">Agenda</div>
-                <div class="slide-subtitle">Presentation outline and structure</div>
-                <div class="slide-divider"></div>
-                <div class="content-grid cols-2" style="flex:1">
-                    <div>
-                        <ol class="numbered-list">
-                            <li><strong>Overview</strong> — What is FAST?</li>
-                            <li><strong>Motivation & Need</strong> — Why this project?</li>
-                            <li><strong>Literature Survey</strong> — Existing systems & research</li>
-                            <li><strong>Problem Statement</strong> — Gaps identified</li>
-                            <li><strong>Objectives</strong> — What we aim to achieve</li>
-                            <li><strong>Scope</strong> — Stakeholders & boundaries</li>
-                        </ol>
-                    </div>
-                    <div>
-                        <ol class="numbered-list" style="counter-reset: item 6">
-                            <li><strong>System Architecture</strong> — Proposed design</li>
-                            <li><strong>Technology Stack</strong> — Tools & frameworks</li>
-                            <li><strong>Database Design</strong> — ER diagram</li>
-                            <li><strong>Frontend Prototype</strong> — Working tool preview</li>
-                            <li><strong>Project Timeline</strong> — Milestones & Gantt</li>
-                            <li><strong>Expected Results</strong> — Outcomes & impact</li>
-                        </ol>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Agenda</h2>
+                <p class="slide-subtitle">From the feedback problem to the working demonstration.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">Context</h3>
+                        <p class="card-text">Why course feedback needs a consistent format and clear acknowledgement.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Implementation</h3>
+                        <p class="card-text">The browser workflow, data model, and calculation used in FAST.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Demonstration</h3>
+                        <p class="card-text">Save a draft, submit feedback, reopen the receipt, and inspect the summary.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -1514,31 +1563,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="section-label">Section A</div>
-                <div class="slide-title">Overview — What is FAST?</div>
-                <div class="slide-subtitle">A comprehensive feedback management platform for educational institutions</div>
-                <div class="slide-divider"></div>
-
-                <div class="highlight-box mb-16">
-                    <p><strong>FAST (Feedback Assessment & Solution Tool)</strong> is a web-based platform that automates the entire feedback lifecycle — from <strong>collection</strong> to <strong>analysis</strong> to <strong>actionable recommendations</strong> — across six stakeholder categories in educational institutions.</p>
-                </div>
-
-                <div class="content-grid cols-3" style="flex:1">
-                    <div class="feature-card">
-                        <div class="f-icon">📋</div>
-                        <div class="f-title">Collect</div>
-                        <div class="f-desc">Role-specific feedback forms for students, faculty, alumni, examiners, employers & parents</div>
-                    </div>
-                    <div class="feature-card">
-                        <div class="f-icon">📊</div>
-                        <div class="f-title">Assess</div>
-                        <div class="f-desc">Automated analytics with sentiment analysis, trend detection & category-wise breakdowns</div>
-                    </div>
-                    <div class="feature-card">
-                        <div class="f-icon">💡</div>
-                        <div class="f-title">Solve</div>
-                        <div class="f-desc">Actionable solution reports with prioritised recommendations for institutional improvement</div>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Overview — What is FAST?</h2>
+                <p class="slide-subtitle">A working browser-based course feedback demo for SGSITS Electrical Engineering.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">Collect</h3>
+                        <p class="card-text">Students choose a sample course, answer four teaching questions, and can add suggestions.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Confirm</h3>
+                        <p class="card-text">FAST saves a response in the current browser and displays a course-specific receipt.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Review</h3>
+                        <p class="card-text">The feedback summary shows submission counts, teaching scores, and review flags.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -1563,35 +1603,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="slide-title">Key Features of FAST</div>
-                <div class="slide-subtitle">Core capabilities that differentiate our platform</div>
-                <div class="slide-divider"></div>
-
-                <div class="content-grid cols-2" style="flex:1">
-                    <div class="card accent-border">
-                        <div class="card-title"><span class="card-icon">👥</span> Multi-Stakeholder Feedback</div>
-                        <div class="card-text">Customised feedback forms for 6 distinct stakeholder groups — each with role-specific questions aligned to NAAC/NBA parameters.</div>
-                    </div>
-                    <div class="card accent-border">
-                        <div class="card-title"><span class="card-icon">🔐</span> Role-Based Access Control</div>
-                        <div class="card-text">Secure login with role-based dashboards — Admin, Faculty, Student, and other stakeholders see only relevant data and actions.</div>
-                    </div>
-                    <div class="card accent-border">
-                        <div class="card-title"><span class="card-icon">📈</span> Real-Time Analytics</div>
-                        <div class="card-text">Interactive charts and visual dashboards showing response rates, satisfaction scores, trends, and comparative analysis across semesters.</div>
-                    </div>
-                    <div class="card accent-border">
-                        <div class="card-title"><span class="card-icon">🤖</span> Automated Recommendations</div>
-                        <div class="card-text">AI-driven solution generation — the system identifies problem areas and suggests targeted improvements based on feedback patterns.</div>
-                    </div>
-                    <div class="card accent-border">
-                        <div class="card-title"><span class="card-icon">📄</span> Report Generation</div>
-                        <div class="card-text">One-click PDF/Excel report generation compliant with NAAC criteria, ready for accreditation submissions and internal review.</div>
-                    </div>
-                    <div class="card accent-border">
-                        <div class="card-title"><span class="card-icon">🔔</span> Notifications & Reminders</div>
-                        <div class="card-text">Automated email/SMS reminders to stakeholders for pending feedback, improving response rates and timely data collection.</div>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">What the demo does</h2>
+                <p class="slide-subtitle">One complete path from a student evaluation to a readable summary.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">Course evaluations</h3>
+                        <p class="card-text">Three sample courses, four required teaching ratings, and an optional lab rating for EE-403.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Drafts and receipts</h3>
+                        <p class="card-text">Resume a saved draft after a reload. A submitted course opens its existing print-ready receipt.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Local summary</h3>
+                        <p class="card-text">See the teaching score for each submitted course and the number of responses marked for review.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -1616,51 +1643,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="section-label">Section B</div>
-                <div class="slide-title">Motivation & Need</div>
-                <div class="slide-subtitle">Why educational institutions need a structured feedback management system</div>
-                <div class="slide-divider"></div>
-
-                <div class="content-grid cols-2" style="flex:1">
-                    <div>
-                        <h3 style="font-size:26px; font-weight:700; color:var(--primary-900); margin-bottom:14px;">🏛️ Regulatory Requirements</h3>
-                        <ul class="bullet-list mb-20">
-                            <li><strong>NAAC Criterion 1.4</strong> mandates structured feedback from students, faculty, employers, and alumni on curriculum</li>
-                            <li><strong>NBA Outcome-Based Education (OBE)</strong> requires continuous feedback loops for programme improvement</li>
-                            <li><strong>AICTE</strong> mandates annual stakeholder feedback collection and action-taken reports</li>
-                        </ul>
-
-                        <h3 style="font-size:26px; font-weight:700; color:var(--primary-900); margin-bottom:14px;">⚠️ Current Challenges</h3>
-                        <ul class="bullet-list">
-                            <li>Feedback collected via <strong>paper forms</strong> — difficult to digitise and analyse</li>
-                            <li><strong>No standardised process</strong> across departments</li>
-                            <li>Analysis is <strong>manual and time-consuming</strong> (weeks to compile)</li>
-                            <li><strong>No actionable insights</strong> generated from raw data</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 style="font-size:26px; font-weight:700; color:var(--primary-900); margin-bottom:14px;">📊 The Impact Gap</h3>
-                        <div class="card mb-12" style="background: #fef2f2; border-color: #fecaca;">
-                            <div class="card-title" style="color: #991b1b;">❌ Without FAST</div>
-                            <div class="card-text" style="font-size:22px;">
-                                • 3–4 weeks to compile feedback manually<br>
-                                • Low response rates (20–30%)<br>
-                                • Data locked in paper files<br>
-                                • No trend analysis possible<br>
-                                • Accreditation prep is last-minute scramble
-                            </div>
-                        </div>
-                        <div class="card" style="background: #f0fdf4; border-color: #bbf7d0;">
-                            <div class="card-title" style="color: #166534;">✅ With FAST</div>
-                            <div class="card-text" style="font-size:22px;">
-                                • Real-time feedback compilation<br>
-                                • Higher response rates (70–80% target)<br>
-                                • Centralised digital database<br>
-                                • Automated trend & sentiment analysis<br>
-                                • Always accreditation-ready reports
-                            </div>
-                        </div>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Motivation &amp; Need</h2>
+                <p class="slide-subtitle">Feedback is easier to use when the questions and status are consistent.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">Capture useful details</h3>
+                        <p class="card-text">Separate teaching clarity, pace, practice, and support into distinct questions.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Make status visible</h3>
+                        <p class="card-text">Show whether each course is pending, has a saved draft, or has been submitted.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Make review easier</h3>
+                        <p class="card-text">Use one view for course scores and the count of local review flags.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -1685,40 +1683,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="section-label">Section C</div>
-                <div class="slide-title">Literature Survey — Existing Systems</div>
-                <div class="slide-subtitle">Analysis of currently available feedback collection tools and their limitations</div>
-                <div class="slide-divider"></div>
-
-                <div class="content-grid cols-2" style="flex:1">
-                    <div class="card accent-border">
-                        <div class="card-title">📝 Paper-Based Feedback</div>
-                        <div class="card-text">
-                            Traditional method used in most Indian institutions. Forms are distributed in class, filled manually, and collected. Data entry is done by staff into spreadsheets.<br><br>
-                            <span class="tag red">No Analytics</span> <span class="tag red">Error-Prone</span> <span class="tag amber">High Labour</span>
-                        </div>
-                    </div>
-                    <div class="card accent-border">
-                        <div class="card-title">📊 Google Forms</div>
-                        <div class="card-text">
-                            Free, widely used for basic surveys. Supports multiple question types and auto-collects responses in Google Sheets. However, lacks education-specific features.<br><br>
-                            <span class="tag green">Free</span> <span class="tag amber">Basic Analytics</span> <span class="tag red">No Role-Based Access</span>
-                        </div>
-                    </div>
-                    <div class="card accent-border">
-                        <div class="card-title">🏢 ERP Feedback Modules</div>
-                        <div class="card-text">
-                            Large ERP systems (e.g., Tally ERP for Education, MasterSoft) include feedback modules. Feature-rich but expensive (₹5–15L/year) and complex to customise.<br><br>
-                            <span class="tag green">Feature-Rich</span> <span class="tag red">Expensive</span> <span class="tag red">Complex Setup</span>
-                        </div>
-                    </div>
-                    <div class="card accent-border">
-                        <div class="card-title">📋 SurveyMonkey / Typeform</div>
-                        <div class="card-text">
-                            Commercial survey platforms with advanced features, conditional logic, and analytics. Paid plans required for institutional use. Not NAAC-specific.<br><br>
-                            <span class="tag green">Good UX</span> <span class="tag amber">Paid</span> <span class="tag red">Not Education-Specific</span>
-                        </div>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Existing approaches</h2>
+                <p class="slide-subtitle">Different formats serve different needs.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">Paper forms</h3>
+                        <p class="card-text">Easy to distribute in class, with manual collection and tallying.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Online forms</h3>
+                        <p class="card-text">A general-purpose way to publish questions and collect responses.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">FAST demo</h3>
+                        <p class="card-text">A course-specific workflow that links the form, receipt, and summary in one interface.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -1743,91 +1723,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="slide-title">Comparative Analysis</div>
-                <div class="slide-subtitle">Feature comparison of existing systems vs. proposed FAST platform</div>
-                <div class="slide-divider"></div>
-
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th style="width:20%">Feature</th>
-                            <th>Paper-Based</th>
-                            <th>Google Forms</th>
-                            <th>SurveyMonkey</th>
-                            <th>ERP Modules</th>
-                            <th style="background:var(--accent)">FAST (Proposed)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Multi-Stakeholder</strong></td>
-                            <td class="cross">✗</td>
-                            <td class="partial">◐ Manual</td>
-                            <td class="partial">◐ Partial</td>
-                            <td class="check">✓</td>
-                            <td class="check">✓ 6 Roles</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Real-Time Analytics</strong></td>
-                            <td class="cross">✗</td>
-                            <td class="partial">◐ Basic</td>
-                            <td class="check">✓</td>
-                            <td class="check">✓</td>
-                            <td class="check">✓ Advanced</td>
-                        </tr>
-                        <tr>
-                            <td><strong>NAAC/NBA Compliance</strong></td>
-                            <td class="cross">✗</td>
-                            <td class="cross">✗</td>
-                            <td class="cross">✗</td>
-                            <td class="partial">◐ Partial</td>
-                            <td class="check">✓ Built-In</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Sentiment Analysis</strong></td>
-                            <td class="cross">✗</td>
-                            <td class="cross">✗</td>
-                            <td class="partial">◐ Paid</td>
-                            <td class="cross">✗</td>
-                            <td class="check">✓</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Solution Generation</strong></td>
-                            <td class="cross">✗</td>
-                            <td class="cross">✗</td>
-                            <td class="cross">✗</td>
-                            <td class="cross">✗</td>
-                            <td class="check">✓ AI-Driven</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Report Export</strong></td>
-                            <td class="cross">✗</td>
-                            <td class="partial">◐ CSV</td>
-                            <td class="check">✓ PDF</td>
-                            <td class="check">✓</td>
-                            <td class="check">✓ PDF/Excel</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Cost</strong></td>
-                            <td class="check">Free</td>
-                            <td class="check">Free</td>
-                            <td class="cross">₹25K+/yr</td>
-                            <td class="cross">₹5–15L/yr</td>
-                            <td class="check">Free / Open</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Customisable</strong></td>
-                            <td class="cross">✗</td>
-                            <td class="partial">◐ Limited</td>
-                            <td class="partial">◐ Limited</td>
-                            <td class="partial">◐ Vendor</td>
-                            <td class="check">✓ Fully</td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <div class="highlight-box green mt-16">
-                    <p><strong>Key Insight:</strong> No existing solution offers a free, NAAC-compliant, multi-stakeholder feedback platform with built-in analytics AND automated solution generation — this is the gap FAST fills.</p>
+                <h2 class="slide-title" tabindex="-1">Workflow comparison</h2>
+                <p class="slide-subtitle">The dedicated course workflow is the main difference in this demo.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">Paper form</h3>
+                        <p class="card-text">Complete ratings and hand them in. Course status depends on a separate record.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">General online form</h3>
+                        <p class="card-text">Fill a configurable survey and use the platform’s response tools.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">FAST</h3>
+                        <p class="card-text">Choose a course, resume a local draft, submit once through the demo UI, and revisit its receipt.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -1852,39 +1763,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="slide-title">Literature Survey — Research Review</div>
-                <div class="slide-subtitle">Key research papers and studies on feedback systems in higher education</div>
-                <div class="slide-divider"></div>
-
-                <div class="flex flex-col gap-12" style="flex:1">
-                    <div class="card accent-border">
-                        <div class="card-title">📄 Student Feedback Analysis Using NLP Techniques</div>
-                        <div class="card-text">
-                            <em>Rana & Jain (2022), International Journal of Engineering Research & Technology</em><br>
-                            Proposed a sentiment analysis model using NLP for analysing student feedback on teaching quality. Achieved 85% accuracy using Naive Bayes classifier on textual feedback data. Highlights the potential of automated text analysis in education.
-                        </div>
-                    </div>
-                    <div class="card accent-border">
-                        <div class="card-title">📄 Online Feedback Management System for Higher Education</div>
-                        <div class="card-text">
-                            <em>Sharma et al. (2021), IEEE Conference on Information Technology</em><br>
-                            Designed a web-based feedback system with role-based access for students and faculty. Used PHP/MySQL stack. Concluded that digital feedback improves response rates by 40–60% over paper-based methods.
-                        </div>
-                    </div>
-                    <div class="card accent-border">
-                        <div class="card-title">📄 NAAC Accreditation and Quality Assessment in Indian HEIs</div>
-                        <div class="card-text">
-                            <em>UGC-NAAC Manual (2024 Revised Framework)</em><br>
-                            Criterion 1.4 explicitly requires structured feedback from students, teachers, employers, and alumni on curriculum. Action-taken reports must demonstrate closed-loop feedback processes.
-                        </div>
-                    </div>
-                    <div class="card accent-border">
-                        <div class="card-title">📄 Data-Driven Decision Making in Educational Institutions</div>
-                        <div class="card-text">
-                            <em>Gupta & Verma (2023), Journal of Educational Technology Systems</em><br>
-                            Found that institutions using automated feedback analytics showed 25% faster response to quality issues and improved student satisfaction scores by 15–20% over two academic years.
-                        </div>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Design references</h2>
+                <p class="slide-subtitle">Related work informed the design and the limits of the demo.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">Survey structure</h3>
+                        <p class="card-text">Numerical teaching questions provide comparable ratings. Optional text captures details that a score cannot express.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Sentiment research</h3>
+                        <p class="card-text">VADER is an example from published research. FAST uses a small English keyword preview and reports no accuracy estimate.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Browser storage</h3>
+                        <p class="card-text">The HTML Standard defines localStorage. FAST uses it for persistence across reloads in the same browser and origin.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -1909,37 +1803,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="section-label">Section D</div>
-                <div class="slide-title">Problem Statement</div>
-                <div class="slide-subtitle">Core challenges identified through literature survey and institutional observation</div>
-                <div class="slide-divider"></div>
-
-                <div class="highlight-box mb-20" style="background: #fef2f2; border-color: #fecaca;">
-                    <p>Educational institutions in India, including SGSITS, currently lack a <strong>unified, automated, and intelligent feedback management system</strong> that can collect structured feedback from multiple stakeholders, perform real-time assessment, and generate <strong>actionable solution recommendations</strong> — all while maintaining compliance with <strong>NAAC/NBA accreditation standards</strong>.</p>
-                </div>
-
-                <div class="content-grid cols-2" style="flex:1">
-                    <div>
-                        <h3 style="font-size:26px; font-weight:700; color:var(--primary-900); margin-bottom:14px;">Identified Problems</h3>
-                        <ul class="bullet-list">
-                            <li><strong>Fragmented Collection:</strong> Feedback from different stakeholders is collected through different, disconnected channels (paper, email, Google Forms)</li>
-                            <li><strong>Manual Processing:</strong> Data compilation and analysis require significant manual effort, taking 3–4 weeks per feedback cycle</li>
-                            <li><strong>No Actionable Output:</strong> Raw feedback data is collected but rarely analysed to produce meaningful, targeted improvement recommendations</li>
-                            <li><strong>Low Participation:</strong> Lack of user-friendly interfaces and reminder systems results in poor response rates (typically 20–30%)</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 style="font-size:26px; font-weight:700; color:var(--primary-900); margin-bottom:14px;">Accreditation Gaps</h3>
-                        <ul class="bullet-list" style="margin-bottom:20px">
-                            <li><strong>NAAC Criterion 1.4:</strong> Requires documented feedback from 4+ stakeholder groups with action-taken reports — currently done ad-hoc</li>
-                            <li><strong>NBA Self-Assessment:</strong> Demands evidence of continuous quality improvement through systematic feedback loops</li>
-                            <li><strong>IQAC Compliance:</strong> Internal Quality Assurance Cell needs regular, structured feedback reports that are difficult to produce manually</li>
-                        </ul>
-
-                        <div class="highlight-box green">
-                            <p><strong>FAST addresses all these gaps</strong> through a single, integrated platform.</p>
-                        </div>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Problem Statement</h2>
+                <p class="slide-subtitle">How can a department demonstrate the feedback loop in a small, working project?</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">Collection</h3>
+                        <p class="card-text">Let a student complete a structured evaluation for a named course.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Acknowledgement</h3>
+                        <p class="card-text">Provide a stable receipt only after a local write succeeds.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Visibility</h3>
+                        <p class="card-text">Show results calculated from the submitted ratings so a reviewer can follow the workflow end to end.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -1964,29 +1843,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="slide-title">Objectives</div>
-                <div class="slide-subtitle">What FAST aims to achieve</div>
-                <div class="slide-divider"></div>
-
-                <div class="content-grid cols-2" style="flex:1">
-                    <div>
-                        <h3 style="font-size:24px; font-weight:700; color:var(--primary-500); margin-bottom:14px; text-transform:uppercase; letter-spacing:1px; font-size:20px;">Primary Objectives</h3>
-                        <ol class="numbered-list">
-                            <li><strong>Design & develop a unified web platform</strong> for multi-stakeholder feedback collection covering Students, Faculty, Alumni, Examiners, Employers, and Parents</li>
-                            <li><strong>Implement role-based access control</strong> ensuring each stakeholder type has customised forms, dashboards, and data visibility</li>
-                            <li><strong>Build an automated analytics engine</strong> for real-time feedback assessment including statistical analysis, trend detection, and visual dashboards</li>
-                            <li><strong>Develop an AI-powered recommendation module</strong> that generates actionable solution reports from feedback patterns</li>
-                        </ol>
-                    </div>
-                    <div>
-                        <h3 style="font-size:24px; font-weight:700; color:var(--accent); margin-bottom:14px; text-transform:uppercase; letter-spacing:1px; font-size:20px;">Secondary Objectives</h3>
-                        <ol class="numbered-list" style="counter-reset: item 4">
-                            <li><strong>Ensure NAAC/NBA compliance</strong> with pre-built feedback templates aligned to accreditation criteria</li>
-                            <li><strong>Generate exportable reports</strong> in PDF and Excel formats for committee review and accreditation submission</li>
-                            <li><strong>Implement notification system</strong> with automated email/SMS reminders to improve stakeholder response rates</li>
-                            <li><strong>Create a scalable architecture</strong> that can be deployed across multiple departments and institutions</li>
-                        </ol>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Objectives</h2>
+                <p class="slide-subtitle">The project is scoped to a repeatable demonstration.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">Build the complete path</h3>
+                        <p class="card-text">Support course selection, ratings, comments, drafts, submission, and review.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Keep setup simple</h3>
+                        <p class="card-text">Run the project from a static local server using plain web technologies.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Verify behavior</h3>
+                        <p class="card-text">Test required fields, reload persistence, score calculation, printing, and a narrow viewport.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -2011,67 +1883,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="slide-title">Scope of the Project</div>
-                <div class="slide-subtitle">Boundaries, stakeholders, and functional scope of FAST</div>
-                <div class="slide-divider"></div>
-
-                <div class="content-grid cols-2" style="flex:1; align-items:start">
-                    <div>
-                        <h3 style="font-size:24px; font-weight:700; color:var(--primary-900); margin-bottom:16px;">🎯 In Scope</h3>
-                        <ul class="bullet-list green mb-20">
-                            <li>Web-based responsive application accessible from any device</li>
-                            <li>Feedback forms for all 6 stakeholder categories</li>
-                            <li>Admin panel for form creation, management & user control</li>
-                            <li>Analytics dashboard with charts, graphs & trend analysis</li>
-                            <li>Automated report generation (PDF/Excel)</li>
-                            <li>Sentiment analysis on text-based feedback</li>
-                            <li>Solution recommendation engine</li>
-                            <li>Email notification system</li>
-                        </ul>
-
-                        <h3 style="font-size:24px; font-weight:700; color:var(--text-muted); margin-bottom:16px;">🚫 Out of Scope (Phase-1)</h3>
-                        <ul class="bullet-list" style="opacity:0.7">
-                            <li>Mobile native application (Android/iOS)</li>
-                            <li>Integration with existing college ERP</li>
-                            <li>Multi-language support</li>
-                            <li>Biometric-based authentication</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 style="font-size:24px; font-weight:700; color:var(--primary-900); margin-bottom:16px;">👥 Stakeholders</h3>
-                        <div class="stakeholder-grid">
-                            <div class="stakeholder-card">
-                                <div class="s-icon">🎓</div>
-                                <div class="s-name">Students</div>
-                                <div class="s-desc">Course, faculty & infrastructure feedback</div>
-                            </div>
-                            <div class="stakeholder-card">
-                                <div class="s-icon">👨‍🏫</div>
-                                <div class="s-name">Faculty</div>
-                                <div class="s-desc">Curriculum, resources & admin feedback</div>
-                            </div>
-                            <div class="stakeholder-card">
-                                <div class="s-icon">🎓</div>
-                                <div class="s-name">Alumni</div>
-                                <div class="s-desc">Programme relevance & career impact</div>
-                            </div>
-                            <div class="stakeholder-card">
-                                <div class="s-icon">📝</div>
-                                <div class="s-name">Examiners</div>
-                                <div class="s-desc">Exam process & evaluation quality</div>
-                            </div>
-                            <div class="stakeholder-card">
-                                <div class="s-icon">🏢</div>
-                                <div class="s-name">Employers</div>
-                                <div class="s-desc">Graduate readiness & skill assessment</div>
-                            </div>
-                            <div class="stakeholder-card">
-                                <div class="s-icon">👨‍👩‍👦</div>
-                                <div class="s-name">Parents</div>
-                                <div class="s-desc">Institutional satisfaction & communication</div>
-                            </div>
-                        </div>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Scope of the Project</h2>
+                <p class="slide-subtitle">The current build is a local classroom demonstration with sample data.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">Implemented</h3>
+                        <p class="card-text">Course feedback, draft persistence, receipt printing, keyword preview, and a feedback summary.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Data boundary</h3>
+                        <p class="card-text">Three sample courses and one submitted evaluation per course in the current browser. Use sample text without personal details.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Institutional extension</h3>
+                        <p class="card-text">Accounts, shared storage, private grievance handling, and official reporting would require a separate implementation.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -2096,79 +1923,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="section-label">Section E — Design</div>
-                <div class="slide-title">System Architecture</div>
-                <div class="slide-subtitle">Three-tier architecture with analytics and recommendation layers</div>
-                <div class="slide-divider"></div>
-
-                <div class="arch-diagram" style="flex:1; justify-content:center;">
-                    <!-- Stakeholder Layer -->
-                    <div style="text-align:center; margin-bottom:4px;">
-                        <span class="tag blue" style="font-size:18px; font-weight:700;">STAKEHOLDER LAYER</span>
-                    </div>
-                    <div class="arch-layer">
-                        <div class="arch-box"><div class="ab-title">🎓 Student</div></div>
-                        <div class="arch-box"><div class="ab-title">👨‍🏫 Faculty</div></div>
-                        <div class="arch-box"><div class="ab-title">🎓 Alumni</div></div>
-                        <div class="arch-box"><div class="ab-title">📝 Examiner</div></div>
-                        <div class="arch-box"><div class="ab-title">🏢 Employer</div></div>
-                        <div class="arch-box"><div class="ab-title">👨‍👩‍👦 Parent</div></div>
-                    </div>
-
-                    <div class="arch-arrow">⬇</div>
-
-                    <!-- Presentation Layer -->
-                    <div style="text-align:center; margin-bottom:4px;">
-                        <span class="tag green" style="font-size:18px; font-weight:700;">PRESENTATION LAYER</span>
-                    </div>
-                    <div class="arch-layer">
-                        <div class="arch-box blue" style="flex:1; max-width:600px;">
-                            <div class="ab-title">Web Application (React.js)</div>
-                            <div class="ab-sub">Responsive UI · Role-Based Dashboards · Feedback Forms · Analytics Views</div>
-                        </div>
-                    </div>
-
-                    <div class="arch-arrow">⬇ REST API ⬇</div>
-
-                    <!-- Application Layer -->
-                    <div style="text-align:center; margin-bottom:4px;">
-                        <span class="tag amber" style="font-size:18px; font-weight:700;">APPLICATION LAYER</span>
-                    </div>
-                    <div class="arch-layer">
-                        <div class="arch-box primary">
-                            <div class="ab-title">Auth Service</div>
-                            <div class="ab-sub">JWT · RBAC</div>
-                        </div>
-                        <div class="arch-box primary">
-                            <div class="ab-title">Feedback Engine</div>
-                            <div class="ab-sub">Forms · Collection</div>
-                        </div>
-                        <div class="arch-box primary">
-                            <div class="ab-title">Analytics Engine</div>
-                            <div class="ab-sub">Stats · Trends</div>
-                        </div>
-                        <div class="arch-box accent">
-                            <div class="ab-title">Solution Engine</div>
-                            <div class="ab-sub">AI · NLP · Reports</div>
-                        </div>
-                    </div>
-
-                    <div class="arch-arrow">⬇</div>
-
-                    <!-- Data Layer -->
-                    <div style="text-align:center; margin-bottom:4px;">
-                        <span class="tag gray" style="font-size:18px; font-weight:700;">DATA LAYER</span>
-                    </div>
-                    <div class="arch-layer">
-                        <div class="arch-box" style="background:var(--surface-2)">
-                            <div class="ab-title">MySQL Database</div>
-                            <div class="ab-sub">Users · Feedback · Reports</div>
-                        </div>
-                        <div class="arch-box" style="background:var(--surface-2)">
-                            <div class="ab-title">File Storage</div>
-                            <div class="ab-sub">PDFs · Exports</div>
-                        </div>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">System Architecture</h2>
+                <p class="slide-subtitle">The page, application logic, and storage all run in the browser.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">Interface · HTML and CSS</h3>
+                        <p class="card-text">Course cards, labeled form controls, native receipt dialog, and a printable summary.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Logic · JavaScript</h3>
+                        <p class="card-text">Form validation, keyword counting, receipt creation, and score calculation.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Persistence · localStorage</h3>
+                        <p class="card-text">One browser-side draft or submitted record per course. Refreshing the page restores saved records.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -2193,64 +1963,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="slide-title">Data Flow Diagram</div>
-                <div class="slide-subtitle">How feedback data flows through the FAST system</div>
-                <div class="slide-divider"></div>
-                <div style="display:flex; gap:12px; flex:1; align-items:center; justify-content:space-between; margin:14px 0;">
-                    <!-- Step 1 -->
-                    <div class="card" style="flex:1; padding:22px 14px; display:flex; flex-direction:column; align-items:center; text-align:center; height:100%; justify-content:center; border-top:4px solid var(--primary-500);">
-                        <div style="width:72px; height:72px; border-radius:50%; background:var(--primary-100); display:flex; align-items:center; justify-content:center; font-size:32px; margin-bottom:12px;">📨</div>
-                        <div style="font-size:22px; font-weight:800; color:var(--primary-900); margin-bottom:8px;">1. Collection</div>
-                        <div style="font-size:18px; color:var(--text-secondary); line-height:1.45;">Stakeholders fill role-specific feedback forms via web portal</div>
-                    </div>
-
-                    <div style="font-size:32px; font-weight:900; color:var(--primary-500); opacity:0.8;">➔</div>
-
-                    <!-- Step 2 -->
-                    <div class="card" style="flex:1; padding:22px 14px; display:flex; flex-direction:column; align-items:center; text-align:center; height:100%; justify-content:center; border-top:4px solid var(--primary-500);">
-                        <div style="width:72px; height:72px; border-radius:50%; background:var(--primary-100); display:flex; align-items:center; justify-content:center; font-size:32px; margin-bottom:12px;">💾</div>
-                        <div style="font-size:22px; font-weight:800; color:var(--primary-900); margin-bottom:8px;">2. Storage</div>
-                        <div style="font-size:18px; color:var(--text-secondary); line-height:1.45;">Responses stored in structured MySQL database with metadata</div>
-                    </div>
-
-                    <div style="font-size:32px; font-weight:900; color:var(--primary-500); opacity:0.8;">➔</div>
-
-                    <!-- Step 3 -->
-                    <div class="card" style="flex:1; padding:22px 14px; display:flex; flex-direction:column; align-items:center; text-align:center; height:100%; justify-content:center; border-top:4px solid var(--accent);">
-                        <div style="width:72px; height:72px; border-radius:50%; background:var(--accent-light); display:flex; align-items:center; justify-content:center; font-size:32px; margin-bottom:12px;">⚙️</div>
-                        <div style="font-size:22px; font-weight:800; color:var(--primary-900); margin-bottom:8px;">3. Processing</div>
-                        <div style="font-size:18px; color:var(--text-secondary); line-height:1.45;">Analytics engine computes statistics & sentiment scores</div>
-                    </div>
-
-                    <div style="font-size:32px; font-weight:900; color:var(--accent); opacity:0.8;">➔</div>
-
-                    <!-- Step 4 -->
-                    <div class="card" style="flex:1; padding:22px 14px; display:flex; flex-direction:column; align-items:center; text-align:center; height:100%; justify-content:center; border-top:4px solid var(--accent);">
-                        <div style="width:72px; height:72px; border-radius:50%; background:var(--accent-light); display:flex; align-items:center; justify-content:center; font-size:32px; margin-bottom:12px;">📊</div>
-                        <div style="font-size:22px; font-weight:800; color:var(--primary-900); margin-bottom:8px;">4. Visualisation</div>
-                        <div style="font-size:18px; color:var(--text-secondary); line-height:1.45;">Results displayed on interactive dashboards with charts & graphs</div>
-                    </div>
-
-                    <div style="font-size:32px; font-weight:900; color:var(--warning); opacity:0.8;">➔</div>
-
-                    <!-- Step 5 -->
-                    <div class="card" style="flex:1; padding:22px 14px; display:flex; flex-direction:column; align-items:center; text-align:center; height:100%; justify-content:center; border-top:4px solid var(--warning);">
-                        <div style="width:72px; height:72px; border-radius:50%; background:#fef3c7; display:flex; align-items:center; justify-content:center; font-size:32px; margin-bottom:12px;">💡</div>
-                        <div style="font-size:22px; font-weight:800; color:var(--primary-900); margin-bottom:8px;">5. Solutions</div>
-                        <div style="font-size:18px; color:var(--text-secondary); line-height:1.45;">AI module generates targeted recommendations & priority action items</div>
-                    </div>
-
-                    <div style="font-size:32px; font-weight:900; color:var(--danger); opacity:0.8;">➔</div>
-
-                    <!-- Step 6 -->
-                    <div class="card" style="flex:1; padding:22px 14px; display:flex; flex-direction:column; align-items:center; text-align:center; height:100%; justify-content:center; border-top:4px solid var(--danger);">
-                        <div style="width:72px; height:72px; border-radius:50%; background:#fee2e2; display:flex; align-items:center; justify-content:center; font-size:32px; margin-bottom:12px;">📄</div>
-                        <div style="font-size:22px; font-weight:800; color:var(--primary-900); margin-bottom:8px;">6. Reporting</div>
-                        <div style="font-size:18px; color:var(--text-secondary); line-height:1.45;">NAAC-compliant reports exported as PDF/Excel for review</div>
-                    </div>
-                </div>
-<div class="highlight-box mt-20">
-                    <p><strong>Closed-Loop Feedback:</strong> The solution reports feed back into institutional action plans, which are tracked in the next feedback cycle — creating a continuous quality improvement loop as required by NAAC.</p>
+                <h2 class="slide-title" tabindex="-1">Data Flow</h2>
+                <p class="slide-subtitle">Drafts and submissions follow separate paths.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">1 · Fill</h3>
+                        <p class="card-text">Select a course and enter the four teaching ratings. Add optional feedback as needed.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">2 · Save</h3>
+                        <p class="card-text">Save Draft stores incomplete answers. Submit requires all four ratings and saves the final response.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">3 · Review</h3>
+                        <p class="card-text">The receipt reads that saved response. The summary uses submitted records and excludes drafts.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -2275,55 +2003,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="slide-title">Technology Stack</div>
-                <div class="slide-subtitle">Tools, frameworks, and technologies powering FAST</div>
-                <div class="slide-divider"></div>
-
-                <div class="tech-grid" style="flex:1">
-                    <div class="tech-card">
-                        <div class="tc-icon">⚛️</div>
-                        <div class="tc-name">React.js</div>
-                        <div class="tc-role">Frontend UI Framework</div>
-                    </div>
-                    <div class="tech-card">
-                        <div class="tc-icon">🟢</div>
-                        <div class="tc-name">Node.js</div>
-                        <div class="tc-role">Backend Runtime</div>
-                    </div>
-                    <div class="tech-card">
-                        <div class="tc-icon">🚂</div>
-                        <div class="tc-name">Express.js</div>
-                        <div class="tc-role">REST API Framework</div>
-                    </div>
-                    <div class="tech-card">
-                        <div class="tc-icon">🐬</div>
-                        <div class="tc-name">MySQL</div>
-                        <div class="tc-role">Relational Database</div>
-                    </div>
-                    <div class="tech-card">
-                        <div class="tc-icon">📊</div>
-                        <div class="tc-name">Chart.js</div>
-                        <div class="tc-role">Data Visualisation</div>
-                    </div>
-                    <div class="tech-card">
-                        <div class="tc-icon">🐍</div>
-                        <div class="tc-name">Python (Flask)</div>
-                        <div class="tc-role">NLP & Analytics API</div>
-                    </div>
-                    <div class="tech-card">
-                        <div class="tc-icon">🔑</div>
-                        <div class="tc-name">JWT</div>
-                        <div class="tc-role">Authentication & RBAC</div>
-                    </div>
-                    <div class="tech-card">
-                        <div class="tc-icon">📧</div>
-                        <div class="tc-name">Nodemailer</div>
-                        <div class="tc-role">Email Notifications</div>
-                    </div>
-                </div>
-
-                <div class="highlight-box mt-16">
-                    <p><strong>Why this stack?</strong> MERN (MySQL variant) + Python gives us a modern, full-stack JavaScript ecosystem for rapid UI development, with Python's mature NLP libraries (NLTK, TextBlob) for sentiment analysis — all using <strong>free, open-source technologies</strong>.</p>
+                <h2 class="slide-title" tabindex="-1">Technology Stack</h2>
+                <p class="slide-subtitle">A static web app with no package installation or build step.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">HTML</h3>
+                        <p class="card-text">Semantic course cards, native radio groups, form validation, and a dialog.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">CSS</h3>
+                        <p class="card-text">SGSITS branding, responsive layout, and print styling.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">JavaScript and Web Storage</h3>
+                        <p class="card-text">Manage interactions and write records to browser storage. A local Python HTTP server serves the files.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -2348,92 +2043,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="slide-title">Database Design — ER Diagram</div>
-                <div class="slide-subtitle">Core entities and relationships in the FAST database</div>
-                <div class="slide-divider"></div>
-
-                <div class="er-diagram" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; flex:1; align-items:stretch;">
-                    <div class="er-entity">
-                        <div class="er-name">USERS</div>
-                        <div class="er-attrs">
-                            <span class="pk">🔑 user_id (PK)</span><br>
-                            name<br>
-                            email<br>
-                            password_hash<br>
-                            role<br>
-                            enrollment_no<br>
-                            department<br>
-                            created_at
-                        </div>
-                    </div>
-
-                    <div class="er-entity">
-                        <div class="er-name">FEEDBACK_FORMS</div>
-                        <div class="er-attrs">
-                            <span class="pk">🔑 form_id (PK)</span><br>
-                            title<br>
-                            description<br>
-                            target_role<br>
-                            semester<br>
-                            academic_year<br>
-                            <span class="fk">🔗 created_by (FK)</span><br>
-                            status<br>
-                            deadline
-                        </div>
-                    </div>
-
-                    <div class="er-entity">
-                        <div class="er-name">QUESTIONS</div>
-                        <div class="er-attrs">
-                            <span class="pk">🔑 question_id (PK)</span><br>
-                            <span class="fk">🔗 form_id (FK)</span><br>
-                            question_text<br>
-                            question_type<br>
-                            category<br>
-                            options (JSON)<br>
-                            is_required<br>
-                            order_index
-                        </div>
-                    </div>
-
-                    <div class="er-entity">
-                        <div class="er-name">RESPONSES</div>
-                        <div class="er-attrs">
-                            <span class="pk">🔑 response_id (PK)</span><br>
-                            <span class="fk">🔗 form_id (FK)</span><br>
-                            <span class="fk">🔗 user_id (FK)</span><br>
-                            <span class="fk">🔗 question_id (FK)</span><br>
-                            answer_value<br>
-                            answer_text<br>
-                            submitted_at
-                        </div>
-                    </div>
-
-                    <div class="er-entity">
-                        <div class="er-name">ANALYTICS</div>
-                        <div class="er-attrs">
-                            <span class="pk">🔑 analytics_id (PK)</span><br>
-                            <span class="fk">🔗 form_id (FK)</span><br>
-                            avg_rating<br>
-                            response_count<br>
-                            sentiment_score<br>
-                            category_scores<br>
-                            computed_at
-                        </div>
-                    </div>
-
-                    <div class="er-entity">
-                        <div class="er-name">SOLUTIONS</div>
-                        <div class="er-attrs">
-                            <span class="pk">🔑 solution_id (PK)</span><br>
-                            <span class="fk">🔗 analytics_id (FK)</span><br>
-                            category<br>
-                            problem_summary<br>
-                            recommendation<br>
-                            priority<br>
-                            status
-                        </div>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Local Data Model</h2>
+                <p class="slide-subtitle">A course code identifies its saved record in this browser.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">Draft</h3>
+                        <p class="card-text">Ratings entered so far, optional lab rating, optional comment, and review flag.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Submission</h3>
+                        <p class="card-text">The same answers plus a receipt reference and submission time. All four teaching ratings are required.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Summary</h3>
+                        <p class="card-text">Counts and averages are calculated from submitted records whenever the summary is shown.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -2458,67 +2083,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="slide-title">Use Case Diagram</div>
-                <div class="slide-subtitle">Key actors and their interactions with the FAST system</div>
-                <div class="slide-divider"></div>
-
-                <div class="content-grid cols-2" style="flex:1">
-                    <!-- Actors -->
-                    <div>
-                        <h3 style="font-size:24px; font-weight:700; color:var(--primary-900); margin-bottom:16px;">Actors & Use Cases</h3>
-
-                        <div class="card accent-border mb-12">
-                            <div class="card-title">🔧 Admin</div>
-                            <div class="card-text" style="font-size:22px;">
-                                • Create & manage feedback forms<br>
-                                • Manage user accounts & roles<br>
-                                • View all analytics & reports<br>
-                                • Configure notification schedules<br>
-                                • Export NAAC-compliant reports<br>
-                                • Review AI-generated solutions
-                            </div>
-                        </div>
-
-                        <div class="card accent-border mb-12">
-                            <div class="card-title">🎓 Stakeholder (Student / Faculty / Alumni / etc.)</div>
-                            <div class="card-text" style="font-size:22px;">
-                                • Register / Login to portal<br>
-                                • View assigned feedback forms<br>
-                                • Submit feedback responses<br>
-                                • View personal submission history<br>
-                                • Receive email reminders
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Use case visual -->
-                    <div>
-                        <div style="background:var(--surface); border:2px solid var(--border-dark); border-radius:var(--radius-lg); padding:24px; height:100%;">
-                            <div style="text-align:center; font-size:22px; font-weight:700; color:var(--primary-900); margin-bottom:16px; text-transform:uppercase; letter-spacing:1px;">FAST System — Use Cases</div>
-
-                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                                <div style="background:var(--primary-50); border:1px solid var(--primary-100); border-radius:20px; padding:8px 14px; text-align:center; font-size:20px; font-weight:600; color:var(--primary-700);">Register / Login</div>
-                                <div style="background:var(--primary-50); border:1px solid var(--primary-100); border-radius:20px; padding:8px 14px; text-align:center; font-size:20px; font-weight:600; color:var(--primary-700);">Submit Feedback</div>
-                                <div style="background:var(--primary-50); border:1px solid var(--primary-100); border-radius:20px; padding:8px 14px; text-align:center; font-size:20px; font-weight:600; color:var(--primary-700);">View Dashboard</div>
-                                <div style="background:var(--primary-50); border:1px solid var(--primary-100); border-radius:20px; padding:8px 14px; text-align:center; font-size:20px; font-weight:600; color:var(--primary-700);">Create Forms</div>
-                                <div style="background:var(--accent-light); border:1px solid #86efac; border-radius:20px; padding:8px 14px; text-align:center; font-size:20px; font-weight:600; color:var(--accent-dark);">View Analytics</div>
-                                <div style="background:var(--accent-light); border:1px solid #86efac; border-radius:20px; padding:8px 14px; text-align:center; font-size:20px; font-weight:600; color:var(--accent-dark);">Generate Reports</div>
-                                <div style="background:#fef3c7; border:1px solid #fde68a; border-radius:20px; padding:8px 14px; text-align:center; font-size:20px; font-weight:600; color:#92400e;">Sentiment Analysis</div>
-                                <div style="background:#fef3c7; border:1px solid #fde68a; border-radius:20px; padding:8px 14px; text-align:center; font-size:20px; font-weight:600; color:#92400e;">Solution Generation</div>
-                                <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:20px; padding:8px 14px; text-align:center; font-size:20px; font-weight:600; color:var(--text-secondary);">Manage Users</div>
-                                <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:20px; padding:8px 14px; text-align:center; font-size:20px; font-weight:600; color:var(--text-secondary);">Send Notifications</div>
-                                <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:20px; padding:8px 14px; text-align:center; font-size:20px; font-weight:600; color:var(--text-secondary);">Export Data</div>
-                                <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:20px; padding:8px 14px; text-align:center; font-size:20px; font-weight:600; color:var(--text-secondary);">Track Actions</div>
-                            </div>
-
-                            <div style="margin-top:12px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-                                <div style="display:flex; align-items:center; gap:4px; font-size:18px; color:var(--text-muted);"><div style="width:10px; height:10px; border-radius:50%; background:var(--primary-100);"></div> All Users</div>
-                                <div style="display:flex; align-items:center; gap:4px; font-size:18px; color:var(--text-muted);"><div style="width:10px; height:10px; border-radius:50%; background:var(--accent-light);"></div> Analytics</div>
-                                <div style="display:flex; align-items:center; gap:4px; font-size:18px; color:var(--text-muted);"><div style="width:10px; height:10px; border-radius:50%; background:#fef3c7;"></div> AI Module</div>
-                                <div style="display:flex; align-items:center; gap:4px; font-size:18px; color:var(--text-muted);"><div style="width:10px; height:10px; border-radius:50%; background:var(--surface-2);"></div> Admin Only</div>
-                            </div>
-                        </div>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Use Cases</h2>
+                <p class="slide-subtitle">Two views support the demonstration.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">Student View</h3>
+                        <p class="card-text">Start an evaluation, save and reopen a draft, submit, and view the saved receipt.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Feedback Summary</h3>
+                        <p class="card-text">Review counts, see each course’s teaching score, and print the summary.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Local review flag</h3>
+                        <p class="card-text">Shows how a response can be marked for review in the demo. The summary displays the number marked.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -2543,43 +2123,23 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="slide-title">Frontend Prototype — Student Portal & Dashboard</div>
-                <div class="slide-subtitle">Functional client-side interface built for SGSITS Electrical Engineering Department</div>
-                <div class="slide-divider"></div>
-
-                <div class="content-grid" style="grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; flex: 1;">
-                    <!-- Real Tool Screenshot -->
-                    <div class="prototype-window">
-                        <div class="prototype-bar">
-                            <span class="p-dot red"></span>
-                            <span class="p-dot yellow"></span>
-                            <span class="p-dot green"></span>
-                            <span class="p-url">https://fast.sgsits.ac.in/student/portal</span>
-                            <span class="p-status-badge">⚡ Live Prototype</span>
-                        </div>
-                        <img src="assets/tool_student_dashboard.png" alt="FAST Student Dashboard Prototype" class="p-screenshot">
-                    </div>
-
-                    <!-- Highlights & Engineering Notes -->
-                    <div>
-                        <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
-                            <span class="tag green" style="font-size:18px; padding:6px 14px; font-weight:800;">✓ Frontend Implemented</span>
-                            <span class="tag blue" style="font-size:18px; padding:6px 14px; font-weight:800;">⚙️ Phase-2: Backend API & DB</span>
-                        </div>
-                        
-                        <h3 style="font-size:26px; font-weight:800; color:var(--primary-900); margin-bottom:12px;">Implemented Interface Features</h3>
-                        <ul class="bullet-list">
-                            <li><strong>Institutional Branding:</strong> Official SGSITS emblem, department header, and semester notice banners.</li>
-                            <li><strong>Context-Aware Profile:</strong> Pre-authenticated student session (Utkarsh Gupta · 0801EE231109 · 4th Year EE).</li>
-                            <li><strong>Active Course Tracking:</strong> Live evaluation cards for EE-401 (Power Systems), EE-402 (Control Systems), and EE-403 (Machines Lab).</li>
-                            <li><strong>Demonstration Mode:</strong> One-click switcher across Student View, Faculty Analytics, and HoD Compliance.</li>
-                        </ul>
-
-                        <div class="integration-box">
-                            <h4>⚙️ Backend & Database Work In-Progress</h4>
-                            <p>Connecting course registration models to Node.js/Express REST endpoints (`/api/v1/evaluations`) and PostgreSQL database tables in Phase 2.</p>
-                        </div>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Live Demo — Student View</h2>
+                <p class="slide-subtitle">Start from a clean browser profile to show all three sample courses.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="demo-layout">
+                  <div class="demo-captures">
+                    <img class="demo-image" src="assets/tool_student_dashboard.png" alt="Student View showing three course cards and a count of zero submitted.">
+                  </div>
+                  <div class="demo-notes">
+                    <article class="card current-card">
+                        <h3 class="card-title">Choose a course</h3>
+                        <p class="card-text">Start an evaluation from the EE-401, EE-402, or EE-403 card.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Follow progress</h3>
+                        <p class="card-text">A card changes from Pending to Draft saved or Submitted.</p>
+                    </article>
+                  </div>
                 </div>
             </div>
             <div class="slide-footer">
@@ -2604,43 +2164,23 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="slide-title">Frontend Prototype — Multi-Criteria Feedback Form</div>
-                <div class="slide-subtitle">Granular assessment interface with automated 100% student anonymity guarantee</div>
-                <div class="slide-divider"></div>
-
-                <div class="content-grid" style="grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; flex: 1;">
-                    <!-- Real Tool Screenshot -->
-                    <div class="prototype-window">
-                        <div class="prototype-bar">
-                            <span class="p-dot red"></span>
-                            <span class="p-dot yellow"></span>
-                            <span class="p-dot green"></span>
-                            <span class="p-url">https://fast.sgsits.ac.in/feedback/EE-401</span>
-                            <span class="p-status-badge">⚡ Live Prototype</span>
-                        </div>
-                        <img src="assets/tool_feedback_form.png" alt="FAST Feedback Form Prototype" class="p-screenshot">
-                    </div>
-
-                    <!-- Highlights & Engineering Notes -->
-                    <div>
-                        <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
-                            <span class="tag green" style="font-size:18px; padding:6px 14px; font-weight:800;">🔒 100% Anonymized</span>
-                            <span class="tag amber" style="font-size:18px; padding:6px 14px; font-weight:800;">⭐ Interactive Rating Engine</span>
-                        </div>
-                        
-                        <h3 style="font-size:26px; font-weight:800; color:var(--primary-900); margin-bottom:12px;">Evaluation Mechanisms</h3>
-                        <ul class="bullet-list">
-                            <li><strong>Dynamic Likert Ratings:</strong> Interactive 5-star rating widgets assessing concept clarity, pace, numericals, and mentorship.</li>
-                            <li><strong>Laboratory Exposure Matrix:</strong> Radio matrix covering test equipment health, software licenses (MATLAB/PSCAD), and safety guidance.</li>
-                            <li><strong>Cryptographic Anonymity:</strong> Identity stripped via SHA-256 salt — faculties only receive aggregate statistical distributions.</li>
-                            <li><strong>Client-Side Validation:</strong> Enforces complete criteria coverage before allowing submission.</li>
-                        </ul>
-
-                        <div class="integration-box">
-                            <h4>⚙️ Backend & Database Work In-Progress</h4>
-                            <p>Developing Express.js payload decryption middleware and atomic transaction handlers to prevent duplicate evaluations while preserving anonymity.</p>
-                        </div>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Live Demo — Course Evaluation</h2>
+                <p class="slide-subtitle">Four required teaching ratings use a 1 to 5 scale.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="demo-layout">
+                  <div class="demo-captures">
+                    <img class="demo-image" src="assets/tool_feedback_form.png" alt="EE-401 evaluation form showing four labeled rating groups.">
+                  </div>
+                  <div class="demo-notes">
+                    <article class="card current-card">
+                        <h3 class="card-title">Rate the course</h3>
+                        <p class="card-text">Score clarity, pace, practice, and support. EE-403 also offers an optional lab rating.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Save Draft</h3>
+                        <p class="card-text">Return to the same URL in the same browser to resume saved answers.</p>
+                    </article>
+                  </div>
                 </div>
             </div>
             <div class="slide-footer">
@@ -2665,43 +2205,23 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="slide-title">Frontend Prototype — Real-Time Sentiment Analysis</div>
-                <div class="slide-subtitle">AI-assisted qualitative feedback parsing with live topic detection and grievance escalation</div>
-                <div class="slide-divider"></div>
-
-                <div class="content-grid" style="grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; flex: 1;">
-                    <!-- Real Tool Screenshot -->
-                    <div class="prototype-window">
-                        <div class="prototype-bar">
-                            <span class="p-dot red"></span>
-                            <span class="p-dot yellow"></span>
-                            <span class="p-dot green"></span>
-                            <span class="p-url">https://fast.sgsits.ac.in/feedback/nlp-preview</span>
-                            <span class="p-status-badge">⚡ Live Prototype</span>
-                        </div>
-                        <img src="assets/tool_sentiment_engine.png" alt="FAST Sentiment Engine Prototype" class="p-screenshot">
-                    </div>
-
-                    <!-- Highlights & Engineering Notes -->
-                    <div>
-                        <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
-                            <span class="tag green" style="font-size:18px; padding:6px 14px; font-weight:800;">🧠 Real-Time NLP Preview</span>
-                            <span class="tag red" style="font-size:18px; padding:6px 14px; font-weight:800;">🛡️ Grievance Escalation</span>
-                        </div>
-                        
-                        <h3 style="font-size:26px; font-weight:800; color:var(--primary-900); margin-bottom:12px;">NLP & Grievance Architecture</h3>
-                        <ul class="bullet-list">
-                            <li><strong>Live Sentiment Scoring:</strong> Client-side NLP analyzer detects sentiment polarity (Positive 88%) as students type suggestions.</li>
-                            <li><strong>Automated Topic Extraction:</strong> Identifies core subjects (`#insightful`, `#structured`, `#tutorials`, `#derivations`).</li>
-                            <li><strong>Departmental Grievance Escalation:</strong> Optional flag confidentially routes pressing lab/academic issues to the HoD & committee.</li>
-                            <li><strong>Constructive Guidance:</strong> Motivates students to submit clear, actionable improvement ideas.</li>
-                        </ul>
-
-                        <div class="integration-box">
-                            <h4>⚙️ Backend & Database Work In-Progress</h4>
-                            <p>Integrating a dedicated Python microservice (VADER / TextBlob / RoBERTa) to execute asynchronous sentiment indexing in Phase 2.</p>
-                        </div>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Live Demo — Suggestions &amp; Review Flag</h2>
+                <p class="slide-subtitle">The optional text field has a simple keyword preview.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="demo-layout">
+                  <div class="demo-captures">
+                    <img class="demo-image" src="assets/tool_sentiment_engine.png" alt="Sample suggestion with the keyword preview and the local review flag selected.">
+                  </div>
+                  <div class="demo-notes">
+                    <article class="card current-card">
+                        <h3 class="card-title">Review the preview</h3>
+                        <p class="card-text">Recognized English terms can produce a Positive, Constructive, or Mixed preview.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Mark for review</h3>
+                        <p class="card-text">The flag contributes to the local summary count. Use synthetic examples.</p>
+                    </article>
+                  </div>
                 </div>
             </div>
             <div class="slide-footer">
@@ -2726,43 +2246,20 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="slide-title">Frontend Prototype — Faculty Analytics & Receipts</div>
-                <div class="slide-subtitle">Actionable intelligence for faculty/HoD and cryptographic student submission receipts</div>
-                <div class="slide-divider"></div>
-
-                <div class="content-grid" style="grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; flex: 1;">
-                    <!-- Real Tool Screenshot -->
-                    <div class="prototype-window">
-                        <div class="prototype-bar">
-                            <span class="p-dot red"></span>
-                            <span class="p-dot yellow"></span>
-                            <span class="p-dot green"></span>
-                            <span class="p-url">https://fast.sgsits.ac.in/faculty/analytics</span>
-                            <span class="p-status-badge">⚡ Live Prototype</span>
-                        </div>
-                        <img src="assets/tool_analytics_dashboard.png" alt="FAST Analytics Dashboard Prototype" class="p-screenshot">
-                    </div>
-
-                    <!-- Highlights & Engineering Notes -->
-                    <div>
-                        <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
-                            <span class="tag green" style="font-size:18px; padding:6px 14px; font-weight:800;">📊 Faculty Intelligence</span>
-                            <span class="tag blue" style="font-size:18px; padding:6px 14px; font-weight:800;">📜 Verifiable Receipts</span>
-                        </div>
-                        
-                        <h3 style="font-size:26px; font-weight:800; color:var(--primary-900); margin-bottom:12px;">Analytics & Verification Highlights</h3>
-                        <ul class="bullet-list">
-                            <li><strong>Department Benchmarks:</strong> Aggregates 1,247 responses across EE courses (Average rating: 4.38/5.0).</li>
-                            <li><strong>Course-Wise Attainment:</strong> Direct visual comparison of course delivery vs. 4.0 target for NBA compliance.</li>
-                            <li><strong>Action-Taken Report (ATR):</strong> Tracks corrective initiatives (e.g., tutorial problem sets and oscilloscope calibration).</li>
-                            <li><strong>Cryptographic Receipt Token:</strong> Students receive verified token (`FAST-2026-EE401-9042`) proving participation.</li>
-                        </ul>
-
-                        <div class="integration-box">
-                            <h4>⚙️ Backend & Database Work In-Progress</h4>
-                            <p>Developing PostgreSQL analytical views, aggregated indexing jobs, and automated NBA Criterion-3 PDF export generation in Phase 2.</p>
-                        </div>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Live Demo — Receipt &amp; Feedback Summary</h2>
+                <p class="slide-subtitle">The receipt and summary both use the submitted record.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="demo-layout demo-pair">
+                  <div class="demo-captures">
+                    <img class="demo-image" src="assets/tool_analytics_dashboard.png" alt="Feedback Summary for one synthetic submission.">
+                    <img class="demo-image" src="assets/tool_receipt_modal.png" alt="Submission receipt for the same synthetic EE-401 evaluation.">
+                  </div>
+                  <div class="demo-notes">
+                    <article class="card current-card">
+                        <h3 class="card-title">Receipt</h3>
+                        <p class="card-text">The reference persists after reload, and both views can be printed.</p>
+                    </article>
+                  </div>
                 </div>
             </div>
             <div class="slide-footer">
@@ -2786,96 +2283,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="section-label">Section F</div>
-                <div class="slide-title">Project Timeline</div>
-                <div class="slide-subtitle">Phase-wise development plan with milestones</div>
-                <div class="slide-divider"></div>
-
-                <div class="content-grid cols-2" style="flex:1">
-                    <div>
-                        <div class="timeline">
-                            <div class="timeline-item done">
-                                <div class="tl-date">Aug – Sep 2026</div>
-                                <div class="tl-title">Phase 1: Research & Planning</div>
-                                <div class="tl-desc">Literature survey, problem identification, system design, technology selection, ER diagrams, architecture planning</div>
-                            </div>
-                            <div class="timeline-item current">
-                                <div class="tl-date">Oct – Nov 2026</div>
-                                <div class="tl-title">Phase 2: Core Development</div>
-                                <div class="tl-desc">Database setup, authentication system, feedback form engine, role-based dashboards, REST API development</div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="tl-date">Dec 2026 – Jan 2027</div>
-                                <div class="tl-title">Phase 3: Analytics & AI</div>
-                                <div class="tl-desc">Analytics dashboard, Chart.js visualisation, sentiment analysis (Python NLP), solution recommendation engine</div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="tl-date">Feb – Mar 2027</div>
-                                <div class="tl-title">Phase 4: Testing & Deployment</div>
-                                <div class="tl-desc">User testing with sample data, bug fixing, report generation, documentation, final presentation</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h3 style="font-size:24px; font-weight:700; color:var(--primary-900); margin-bottom:14px;">Module-Wise Task Breakdown</h3>
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Module</th>
-                                    <th>Timeline</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>Literature Survey</strong></td>
-                                    <td>Aug–Sep</td>
-                                    <td><span class="tag green">Done</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>System Design</strong></td>
-                                    <td>Sep</td>
-                                    <td><span class="tag green">Done</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>UI/UX Design</strong></td>
-                                    <td>Sep–Oct</td>
-                                    <td><span class="tag amber">In Progress</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Database + Auth</strong></td>
-                                    <td>Oct</td>
-                                    <td><span class="tag gray">Planned</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Feedback Engine</strong></td>
-                                    <td>Oct–Nov</td>
-                                    <td><span class="tag gray">Planned</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Analytics Dashboard</strong></td>
-                                    <td>Dec</td>
-                                    <td><span class="tag gray">Planned</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>AI / NLP Module</strong></td>
-                                    <td>Jan</td>
-                                    <td><span class="tag gray">Planned</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Report Generator</strong></td>
-                                    <td>Feb</td>
-                                    <td><span class="tag gray">Planned</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Testing & Deploy</strong></td>
-                                    <td>Feb–Mar</td>
-                                    <td><span class="tag gray">Planned</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Project Workflow</h2>
+                <p class="slide-subtitle">How the working demo was assembled and checked.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">Design</h3>
+                        <p class="card-text">Defined sample courses, the rating scale, and the two views.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Implement</h3>
+                        <p class="card-text">Connected form inputs to browser storage, then rendered receipts and course scores from the saved response.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Verify</h3>
+                        <p class="card-text">Exercised storage persistence, print layouts, error handling, and a 320 px mobile viewport in Edge.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -2900,64 +2323,22 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="section-label">Section G</div>
-                <div class="slide-title">Expected Results & Outcomes</div>
-                <div class="slide-subtitle">Anticipated impact of the FAST platform on institutional feedback processes</div>
-                <div class="slide-divider"></div>
-
-                <div class="content-grid cols-2" style="flex:1">
-                    <div class="flex flex-col gap-12">
-                        <div class="result-card">
-                            <div class="rc-icon">⚡</div>
-                            <div class="rc-text">
-                                <div class="rc-title">Faster Processing</div>
-                                <div class="rc-desc">Reduce feedback compilation time from weeks to real-time automated processing</div>
-                            </div>
-                            <div class="rc-metric">~80%↓</div>
-                        </div>
-                        <div class="result-card">
-                            <div class="rc-icon">📈</div>
-                            <div class="rc-text">
-                                <div class="rc-title">Higher Response Rates</div>
-                                <div class="rc-desc">User-friendly digital forms with reminders targeting 70–80% participation</div>
-                            </div>
-                            <div class="rc-metric">70%+</div>
-                        </div>
-                        <div class="result-card">
-                            <div class="rc-icon">🎯</div>
-                            <div class="rc-text">
-                                <div class="rc-title">Actionable Insights</div>
-                                <div class="rc-desc">AI-generated solution reports with prioritised recommendations per cycle</div>
-                            </div>
-                            <div class="rc-metric">Auto</div>
-                        </div>
-                    </div>
-                    <div class="flex flex-col gap-12">
-                        <div class="result-card">
-                            <div class="rc-icon">📋</div>
-                            <div class="rc-text">
-                                <div class="rc-title">NAAC Readiness</div>
-                                <div class="rc-desc">Always-ready accreditation reports covering all mandatory stakeholder criteria</div>
-                            </div>
-                            <div class="rc-metric">100%</div>
-                        </div>
-                        <div class="result-card">
-                            <div class="rc-icon">🔄</div>
-                            <div class="rc-text">
-                                <div class="rc-title">Closed-Loop System</div>
-                                <div class="rc-desc">Track action-taken on previous recommendations in next feedback cycle</div>
-                            </div>
-                            <div class="rc-metric">Loop</div>
-                        </div>
-                        <div class="result-card">
-                            <div class="rc-icon">🏫</div>
-                            <div class="rc-text">
-                                <div class="rc-title">Institutional Scalability</div>
-                                <div class="rc-desc">Deployable across all departments of SGSITS with multi-tenant architecture</div>
-                            </div>
-                            <div class="rc-metric">Scale</div>
-                        </div>
-                    </div>
+                <h2 class="slide-title" tabindex="-1">Verified Results &amp; Limitations</h2>
+                <p class="slide-subtitle">A working local feedback loop tested with synthetic entries.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">19 browser checks passed</h3>
+                        <p class="card-text">Covered required fields, drafts across reloads, stable receipts, correct score and flag counts, printing, narrow layouts, and save failure recovery.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Transparent calculation</h3>
+                        <p class="card-text">Teaching score = the mean of four ratings. For example, 5, 4, 3, and 4 produce 4.00 out of 5.</p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">Deployment limit</h3>
+                        <p class="card-text">The model is for a classroom demonstration. It does not collect feedback across devices or provide institutional accreditation reports.</p>
+                    </article>
                 </div>
             </div>
             <div class="slide-footer">
@@ -2982,23 +2363,23 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="section-label">Section H</div>
-                <div class="slide-title">References</div>
-                <div class="slide-subtitle">Research papers, standards, and resources consulted</div>
-                <div class="slide-divider"></div>
-
-                <ol class="ref-list" style="display:grid; grid-template-columns:1fr 1fr; gap:16px 28px; flex:1">
-                    <li>Rana, S. & Jain, R. (2022). "Student Feedback Analysis Using Natural Language Processing Techniques." <em>International Journal of Engineering Research & Technology</em>, Vol. 11, Issue 5, pp. 234–241.</li>
-                    <li>Sharma, P., Kumar, A. & Singh, N. (2021). "Design and Implementation of an Online Feedback Management System for Higher Education Institutions." <em>IEEE Conference on Information Technology</em>, pp. 145–150.</li>
-                    <li>Gupta, M. & Verma, K. (2023). "Data-Driven Decision Making in Educational Institutions: A Comprehensive Review." <em>Journal of Educational Technology Systems</em>, Vol. 52, Issue 2, pp. 112–128.</li>
-                    <li>National Assessment and Accreditation Council (NAAC). (2024). <em>Revised Accreditation Framework — Manual for Self-Study Report</em>. Bangalore: NAAC.</li>
-                    <li>National Board of Accreditation (NBA). (2023). <em>Self-Assessment Report Format for Tier-I Engineering Programmes</em>. New Delhi: NBA.</li>
-                    <li>Pandey, V. & Mishra, S. (2020). "Sentiment Analysis of Student Feedback for Quality Improvement in Higher Education." <em>International Journal of Computer Applications</em>, Vol. 175, Issue 12, pp. 18–24.</li>
-                    <li>AICTE. (2025). <em>Approval Process Handbook 2025–26</em>. All India Council for Technical Education, New Delhi.</li>
-                    <li>Bird, S., Klein, E. & Loper, E. (2009). <em>Natural Language Processing with Python</em>. O'Reilly Media. (For NLTK-based sentiment analysis implementation)</li>
-                    <li>React.js Official Documentation. (2026). <em>React — A JavaScript Library for Building User Interfaces</em>. https://react.dev</li>
-                    <li>Express.js Official Documentation. (2026). <em>Fast, Unopinionated, Minimalist Web Framework for Node.js</em>. https://expressjs.com</li>
-                </ol>
+                <h2 class="slide-title" tabindex="-1">References</h2>
+                <p class="slide-subtitle">Implementation and related technical reading.</p>
+                <div class="slide-divider" aria-hidden="true"></div>
+                <div class="current-grid">
+                    <article class="card current-card">
+                        <h3 class="card-title">FAST project repository</h3>
+                        <p class="card-text"><a href="https://github.com/utkxh7/FAST-App">Source code and project materials</a></p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">WHATWG HTML Standard</h3>
+                        <p class="card-text"><a href="https://html.spec.whatwg.org/multipage/webstorage.html">Web Storage and localStorage</a></p>
+                    </article>
+                    <article class="card current-card">
+                        <h3 class="card-title">W3C and related research</h3>
+                        <p class="card-text"><a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">W3C modal dialog pattern</a><br><a href="https://doi.org/10.1609/icwsm.v8i1.14550">Hutto and Gilbert, VADER (2014)</a></p>
+                    </article>
+                </div>
             </div>
             <div class="slide-footer">
                 <span>SGSITS, Indore — Dept. of Electrical Engineering</span>
@@ -3022,26 +2403,12 @@
                 </div>
             </div>
             <div class="slide-body">
-                <div class="ty-main">Thank You</div>
-                <div class="ty-sub">We welcome your questions and feedback</div>
-
-                <div style="margin-bottom:32px;">
-                    <div style="font-size:24px; font-weight:700; opacity:0.75; margin-bottom:8px; letter-spacing:1.5px; text-transform:uppercase;">Batch E11 — Team Members</div>
-                    <div style="font-size:28px; line-height:2; opacity:0.95; font-weight:500;">
-                        Utkarsh Gupta &nbsp;·&nbsp; Yash Dwivedi &nbsp;·&nbsp; Karan Sankhla &nbsp;·&nbsp; Ayush Malviya
-                    </div>
-                </div>
-
-                <div style="margin-bottom:32px;">
-                    <div style="font-size:24px; font-weight:700; opacity:0.75; margin-bottom:6px; letter-spacing:1.5px; text-transform:uppercase;">Project Supervisors</div>
-                    <div style="font-size:34px; font-weight:700; opacity:0.95;">Prof. Arun Parakh &nbsp;·&nbsp; Prof. Sheela Singh Saini</div>
-                    <div style="font-size:24px; opacity:0.75; margin-top:2px;">Department of Electrical Engineering, SGSITS, Indore</div>
-                </div>
-
+                <h2 class="ty-main" tabindex="-1">Thank You</h2>
+                <p class="ty-sub">Feedback Assessment &amp; Solution Tool</p>
+                <p class="ty-sub">Questions and live demonstration</p>
                 <div class="ty-contacts">
-                    <div class="ty-contact">📋 FAST — Feedback Assessment & Solution Tool</div>
-                    <div class="ty-contact">🏛️ UG Major Project · 2026–27</div>
-                    <div class="ty-contact">🎓 B.Tech EE — 4th Year</div>
+                    <div class="ty-contact">Utkarsh Gupta · Yash Dwivedi · Ayush Malviya</div>
+                    <div class="ty-contact">Batch E11 · SGSITS Electrical Engineering</div>
                 </div>
             </div>
             <div class="slide-footer">
@@ -3066,7 +2433,7 @@
         </div>
 
         <!-- Scale Toast Notification -->
-        <div id="scaleToast" style="position:fixed; top:28px; left:50%; transform:translateX(-50%); background:rgba(15, 23, 42, 0.92); color:white; padding:12px 28px; border-radius:30px; font-size:20px; font-weight:700; z-index:999; backdrop-filter:blur(8px); box-shadow:var(--shadow-lg); opacity:0; pointer-events:none; transition:opacity 0.3s ease, transform 0.3s ease;">
+        <div id="scaleToast" aria-live="polite" style="position:fixed; top:28px; left:50%; transform:translateX(-50%); background:rgba(15, 23, 42, 0.92); color:white; padding:12px 28px; border-radius:30px; font-size:20px; font-weight:700; z-index:999; backdrop-filter:blur(8px); box-shadow:var(--shadow-lg); opacity:0; pointer-events:none; transition:opacity 0.3s ease, transform 0.3s ease;">
             Faculty Distance Mode: 100%
         </div>
 
@@ -3081,7 +2448,7 @@
         const totalSlides = slides.length;
         let currentSlide = 0;
 
-        function updateSlide(direction = 'next') {
+        function updateSlide() {
             slides.forEach((s, i) => {
                 s.classList.remove('active', 'prev');
                 if (i < currentSlide) s.classList.add('prev');
@@ -3093,14 +2460,14 @@
         function nextSlide() {
             if (currentSlide < totalSlides - 1) {
                 currentSlide++;
-                updateSlide('next');
+                updateSlide();
             }
         }
 
         function prevSlide() {
             if (currentSlide > 0) {
                 currentSlide--;
-                updateSlide('prev');
+                updateSlide();
             }
         }
 
@@ -3160,6 +2527,7 @@
 
         // Keyboard navigation
         document.addEventListener('keydown', (e) => {
+            if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('button, a')) return;
             switch(e.key) {
                 case 'ArrowRight':
                 case 'ArrowDown':

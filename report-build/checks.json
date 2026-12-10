@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-07T20:41:17.844Z",
+  "results": [
+    {
+      "name": "Fresh profile shows three pending courses",
+      "pass": true,
+      "detail": "0 of 3 submitted | Pending,Pending,Pending"
+    },
+    {
+      "name": "Optional lab rating appears only for EE-403",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Submit is blocked while a teaching question is unanswered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Saved draft is restored after reload",
+      "pass": true,
+      "detail": "5,4"
+    },
+    {
+      "name": "Keyword preview for the sample comment",
+      "pass": true,
+      "detail": "Keyword preview · Mixed · clear, more"
+    },
+    {
+      "name": "Receipt shows teaching score 4.00 / 5 for ratings 5, 4, 3, 4",
+      "pass": true,
+      "detail": "4.00 / 5"
+    },
+    {
+      "name": "Receipt reference follows FAST-<course>-<time> pattern",
+      "pass": true,
+      "detail": "FAST-EE-401-MXDQJOLT"
+    },
+    {
+      "name": "Same receipt reference after reload, form not reopened",
+      "pass": true,
+      "detail": "FAST-EE-401-MXDQJOLT"
+    },
+    {
+      "name": "EE-403 receipt shows score 4.50 / 5 and lab rating 5 / 5",
+      "pass": true,
+      "detail": "5 / 5"
+    },
+    {
+      "name": "Summary: 2 submitted, mean 4.25 / 5, 1 marked for review",
+      "pass": true,
+      "detail": "2 | 4.25 / 5 | 1"
+    },
+    {
+      "name": "Keyword preview: 8 sample phrases give the expected label",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Invalid saved record shows a warning and disables course actions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "No horizontal scrolling at 320 px width",
+      "pass": true,
+      "detail": "overflow 0 px"
+    }
+  ],
+  "phraseRows": [
+    {
+      "text": "The lectures were clear and helpful",
+      "expect": "Positive",
+      "out": "Keyword preview · Positive · clear, helpful",
+      "pass": true
+    },
+    {
+      "text": "The pace was too fast",
+      "expect": "Constructive",
+      "out": "Keyword preview · Constructive · fast",
+      "pass": true
+    },
+    {
+      "text": "The lectures were not helpful",
+      "expect": "Constructive",
+      "out": "Keyword preview · Constructive · helpful",
+      "pass": true
+    },
+    {
+      "text": "Clear explanations. More practice examples would help.",
+      "expect": "Mixed",
+      "out": "Keyword preview · Mixed · clear, more",
+      "pass": true
+    },
+    {
+      "text": "Excellent labs but the derivations were confusing",
+      "expect": "Mixed",
+      "out": "Keyword preview · Mixed · excellent, confusing",
+      "pass": true
+    },
+    {
+      "text": "It wasn't useful",
+      "expect": "Constructive",
+      "out": "Keyword preview · Constructive · useful",
+      "pass": true
+    },
+    {
+      "text": "Thank you",
+      "expect": "No matching terms",
+      "out": "Keyword preview · No matching terms",
+      "pass": true
+    },
+    {
+      "text": "",
+      "expect": "will appear here",
+      "out": "Keyword preview will appear here.",
+      "pass": true
+    }
+  ]
+}

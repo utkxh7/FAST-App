@@ -1,942 +1,536 @@
-# FAST — Feedback Assessment & Solution Tool
-## Phase-I Major Project Report
-**Department of Electrical Engineering**  
-**Shri G. S. Institute of Technology and Science, Indore (M.P.)**  
-*(A Govt. Aided Autonomous Institute, Affiliated to Rajiv Gandhi Proudyogiki Vishwavidyalaya, Bhopal)*  
-**Academic Session 2026–2027 · Batch E11**
-
----
-
-### Preliminary Documents Checklist
-
-| Document | Signatories / Authority | Status |
-| :--- | :--- | :--- |
-| **Cover Page** | Institute Seal, RGPV Submission Statement, Batch E11 Roll Numbers | Ready |
-| **Inner Title Page** | Full Academic Details, Department, Supervisors | Ready |
-| **Recommendation** | Dr. Arun Parakh, Prof. Sheela Singh Saini, TEPREC Committee, Dr. S. K. Sharma (HoD), Prof. Rakesh Khare (Dean Academics) | Ready |
-| **Certificate** | Internal Examiner, External Examiner | Ready |
-| **Declaration** | Utkarsh Gupta, Yash Dwivedi, Karan Sankhla, Ayush Malviya | Signed |
-| **Acknowledgement** | Supervisors, Department Faculty, Lab Staff, Institute Administration | Ready |
-| **Abstract** | Complete 420-word Synopsis of Closed-Loop Architecture | Ready |
-| **Table of Contents** | Formal Roman and Decimal Arabic Pagination Mapping | Ready |
-
----
-
-# [PART A: PRELIMINARY CERTIFICATIONS]
-
-## COVER PAGE & INNER TITLE PAGE
-
-<div align="center">
-
 # FEEDBACK ASSESSMENT & SOLUTION TOOL (FAST)
-### A NOVEL CLOSED-LOOP INSTITUTIONAL EVALUATION AND ACTION TRACKING SYSTEM WITH ATTENDANCE-WEIGHTED CREDIBILITY AND REAL-TIME SENTIMENT ANALYSIS
 
-<br/>
+## A Novel Closed-Loop Institutional Evaluation and Action Tracking System with Attendance-Weighted Credibility and Real-Time Sentiment Analysis
 
-**A Dissertation Submitted to**  
-### Rajiv Gandhi Proudyogiki Vishwavidyalaya, Bhopal  
-*towards the partial fulfillment of the degree of*  
-### Bachelor of Technology  
-**(Electrical Engineering)**
+**Phase-I Major Project Report** · Bachelor of Technology (Electrical Engineering) · Session 2026–2027
 
-<br/>
+Department of Electrical Engineering, Shri G. S. Institute of Technology and Science, Indore (M.P.)
 
-**Under the Supervision of:**  
-**Dr. Arun Parakh**  
-Associate Professor, Department of Electrical Engineering  
+**Submitted by:** Utkarsh Gupta (0801EE231109), Yash Dwivedi (0801EE231118), Ayush Malviya (0801EE231024)  
+**Supervisors:** Dr. Arun Parakh, Associate Professor; Prof. Sheela Singh Saini, Assistant Professor
 
-**Prof. Sheela Singh Saini**  
-Assistant Professor, Department of Electrical Engineering  
+> The formatted submission copy is `PHASE_1_PROJECT_REPORT.docx` / `.pdf`. This Markdown file is generated from the same source (`report-build/content.js`) and omits the signature pages.
 
-<br/>
+## Abstract
 
-**Submitted by (Batch E11):**  
-| Name of Candidate | Enrollment Number |
-| :--- | :--- |
-| **Utkarsh Gupta** | `0801EE231109` |
-| **Yash Dwivedi** | `0801EE231118` |
-| **Karan Sankhla** | `0801EE231047` |
-| **Ayush Malviya** | `0801EE231024` |
+Student feedback is a required input to continuous quality improvement under outcome-based education, and accreditation frameworks expect a department to show how feedback leads to action. In many departments, feedback is still collected on paper or through general-purpose online forms. The results are exported to spreadsheets, students do not see what happened to their comments, and the same form is used for every course without any link to the teaching questions the department wants to improve.
 
-<br/>
+This report presents Phase-I of FAST (Feedback Assessment & Solution Tool), a course feedback system planned for the Department of Electrical Engineering, SGSITS Indore. The project treats feedback as a closed loop: a feedback form acts as the sensor, faculty and the Head of Department act as the controller, and changes to teaching close the loop.
 
-### DEPARTMENT OF ELECTRICAL ENGINEERING
-### SHRI G. S. INSTITUTE OF TECHNOLOGY AND SCIENCE, INDORE (M.P.)
-**[SESSION 2026–2027]**
+The Phase-I deliverable is a working browser demonstration built with HTML, CSS and JavaScript only. A student chooses one of three sample courses and rates four teaching questions on a 1–5 scale. A laboratory course also offers an optional lab rating. The student can add a comment, which a small keyword preview labels as Positive, Constructive or Mixed, and can mark the evaluation for review. Drafts and submissions are saved in the browser's local storage. Each submission receives a receipt with a stable reference, and a summary view shows the number of submissions, the mean teaching score per course and the number of evaluations marked for review. Thirteen automated browser checks, including eight keyword-preview phrases and the score calculations, passed on the final build.
 
-</div>
+The report also sets out the features planned for Phase-II and labels them as proposed: institutional sign-in, server-side storage with one response per eligible student, an attendance-weighted credibility index, anonymised receipts, a restricted review workflow for flagged comments, and action tracking for accreditation reports. The weighting model is specified and evaluated analytically only; it has not been tested on real feedback and its assumptions must be validated before use.
 
----
+## Chapter 1: Introduction
 
-## RECOMMENDATION
+### 1.1 Background
 
-**SHRI G.S. INSTITUTE OF TECHNOLOGY AND SCIENCE, INDORE (M.P.)**  
-*(A Govt. Aided Autonomous Institute, Affiliated to RGPV, Bhopal)*  
-**DEPARTMENT OF ELECTRICAL ENGINEERING**  
-**Session: 2026–2027**
+Engineering institutions in India are moving from content-based teaching to outcome-based education (OBE). Accreditation by the National Board of Accreditation (NBA) asks a programme to show how course outcomes are measured and how the results lead to improvement [1]. Student feedback on teaching is one of the indirect inputs to that process.
 
-### RECOMMENDATION
+The Department of Electrical Engineering at Shri G. S. Institute of Technology and Science (SGSITS), Indore, an autonomous institute affiliated to Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, offers undergraduate and postgraduate programmes. Like most departments, it needs a feedback process that collects useful responses, summarises them quickly and records the actions taken on them.
 
-We are pleased to recommend that the Phase-I dissertation work entitled:
+### 1.2 Motivation
 
-> **"FEEDBACK ASSESSMENT & SOLUTION TOOL (FAST): A NOVEL CLOSED-LOOP INSTITUTIONAL EVALUATION AND ACTION TRACKING SYSTEM WITH ATTENDANCE-WEIGHTED CREDIBILITY AND REAL-TIME SENTIMENT ANALYSIS"**
+The usual feedback process has five weaknesses that motivated this project:
 
-submitted by:
-- **Utkarsh Gupta** (Enrollment No. `0801EE231109`)
-- **Yash Dwivedi** (Enrollment No. `0801EE231118`)
-- **Karan Sankhla** (Enrollment No. `0801EE231047`)
-- **Ayush Malviya** (Enrollment No. `0801EE231024`)
-
-may be accepted in partial fulfillment of the degree of **Bachelor of Technology (Electrical Engineering)** of **Rajiv Gandhi Proudyogiki Vishwavidyalaya, Bhopal (M.P.)** during the academic session **2026–2027**.
-
-<br/><br/>
-
-__________________________ &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; __________________________  
-**Dr. Arun Parakh** &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; **Prof. Sheela Singh Saini**  
-Associate Professor & Supervisor &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; Assistant Professor & Co-Supervisor  
-Department of Electrical Engineering &emsp;&emsp;&emsp;&emsp;&emsp; Department of Electrical Engineering  
-
-<br/><br/>
-
-__________________________ &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; __________________________  
-**[Name of TEPREC Member 1]** &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; **[Name of TEPREC Member 2]**  
-Member, Project Evaluation Committee &emsp;&emsp;&emsp;&emsp; Member, Project Evaluation Committee  
-Department of Electrical Engineering &emsp;&emsp;&emsp;&emsp;&emsp; Department of Electrical Engineering  
-
-<br/><br/>
-
-__________________________  
-**Dr. Shailendra Kumar Sharma**  
-Professor and Head of Department  
-Department of Electrical Engineering  
-SGSITS, Indore (M.P.)  
-
-<br/><br/>
-**Forwarded by:**  
-__________________________  
-**Prof. Rakesh Khare**  
-Dean (Academics, Research & Skill Development - ARSD)  
-SGSITS, Indore (M.P.)  
-
----
-
-## CERTIFICATE
-
-**SHRI G.S. INSTITUTE OF TECHNOLOGY AND SCIENCE, INDORE (M.P.)**  
-*(A Govt. Aided Autonomous Institute, Affiliated to RGPV, Bhopal)*  
-**DEPARTMENT OF ELECTRICAL ENGINEERING**  
-**Session: 2026–2027**
-
-### CERTIFICATE
-
-This is to certify that the Phase-I project dissertation entitled:
-
-> **"FEEDBACK ASSESSMENT & SOLUTION TOOL (FAST): A NOVEL CLOSED-LOOP INSTITUTIONAL EVALUATION AND ACTION TRACKING SYSTEM WITH ATTENDANCE-WEIGHTED CREDIBILITY AND REAL-TIME SENTIMENT ANALYSIS"**
-
-submitted by:
-- **Utkarsh Gupta** (Enrollment No. `0801EE231109`)
-- **Yash Dwivedi** (Enrollment No. `0801EE231118`)
-- **Karan Sankhla** (Enrollment No. `0801EE231047`)
-- **Ayush Malviya** (Enrollment No. `0801EE231024`)
-
-is accepted in partial fulfillment of the requirements for the award of the degree of **Bachelor of Technology in Electrical Engineering** of **Rajiv Gandhi Proudyogiki Vishwavidyalaya, Bhopal (M.P.)** during the session **2026–2027**.
-
-<br/><br/><br/>
-
-______________________________ &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; ______________________________  
-**Internal Examiner** &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; **External Examiner**  
-Date: ________________________ &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; Date: ________________________  
-
----
-
-## DECLARATION
-
-We, **Utkarsh Gupta, Yash Dwivedi, Karan Sankhla, and Ayush Malviya**, students of **B.Tech 4th Year, Department of Electrical Engineering, Shri G. S. Institute of Technology and Science, Indore**, hereby declare that the dissertation entitled:
-
-> **"FEEDBACK ASSESSMENT & SOLUTION TOOL (FAST): A NOVEL CLOSED-LOOP INSTITUTIONAL EVALUATION AND ACTION TRACKING SYSTEM WITH ATTENDANCE-WEIGHTED CREDIBILITY AND REAL-TIME SENTIMENT ANALYSIS"**
-
-is our own original work conducted under the joint supervision of **Dr. Arun Parakh** (Associate Professor) and **Prof. Sheela Singh Saini** (Assistant Professor), Department of Electrical Engineering, SGSITS, Indore.
-
-We further declare that to the best of our knowledge, this dissertation work does not contain any part of any work which has been submitted for the award of any degree or diploma in this University or any other University, nor does it infringe upon any published materials or websites without proper academic citation and attribution.
-
-<br/>
-
-| Signature of Candidate | Name of Candidate | Enrollment Number | Date |
-| :--- | :--- | :--- | :--- |
-| ____________________ | **Utkarsh Gupta** | `0801EE231109` | 24/11/2026 |
-| ____________________ | **Yash Dwivedi** | `0801EE231118` | 24/11/2026 |
-| ____________________ | **Karan Sankhla** | `0801EE231047` | 24/11/2026 |
-| ____________________ | **Ayush Malviya** | `0801EE231024` | 24/11/2026 |
-
----
-
-## ACKNOWLEDGEMENT
-
-We express our deepest sense of gratitude and reverence to our respected project supervisors, **Dr. Arun Parakh**, Associate Professor, and **Prof. Sheela Singh Saini**, Assistant Professor, Department of Electrical Engineering, Shri G. S. Institute of Technology and Science, Indore, for their invaluable guidance, intellectual rigor, constant encouragement, and constructive critique throughout the conceptualization, system modeling, and implementation of the Phase-I prototype of the **Feedback Assessment & Solution Tool (FAST)**.
-
-We extend our sincere thanks to **Dr. Shailendra Kumar Sharma**, Professor and Head of the Department of Electrical Engineering, for providing us with the necessary departmental computing infrastructure, laboratory facilities, and administrative encouragement to undertake a project directly aimed at continuous academic quality enhancement.
-
-We are equally grateful to **Prof. Rakesh Khare**, Dean (Academics, Research & Skill Development - ARSD), and the members of the Thesis & Project Evaluation Review Committee (TEPREC) for their critical reviews, insightful questioning on feedback credibility modeling, and suggestions regarding institutional accreditation standards.
-
-Finally, we convey our heartfelt appreciation to our parents, classmates, and batchmates of Batch E11 whose constructive support and testing feedback made the validation of this platform possible.
-
-**Utkarsh Gupta · Yash Dwivedi · Karan Sankhla · Ayush Malviya**  
-*Department of Electrical Engineering, SGSITS Indore*
-
----
-
-# [PART B: PRELIMINARY ABSTRACT & STRUCTURE]
-
-## ABSTRACT
-
-In modern higher education institutions, student feedback plays a pivotal role in continuous quality improvement (CQI) and outcome-based education (OBE) compliance, as mandated by the National Board of Accreditation (NBA Criterion 3 & 10) and NAAC. However, conventional feedback collection paradigms—predominantly paper-based survey forms or disconnected Google Forms—suffer from severe systemic limitations: they operate as open-loop, passive data repositories where feedback is collected, exported to static spreadsheets, and decoupled from actionable remediation or institutional accountability. Furthermore, standard surveys treat all student inputs with identical statistical weight, rendering faculty ratings susceptible to spite-bias from students with minimal class attendance, while failing to provide a bidirectional channel for instructors to communicate prerequisite gaps back to the student cohort.
-
-This dissertation presents the design, mathematical modeling, and Phase-I prototype implementation of **FAST (Feedback Assessment & Solution Tool)**: a novel, closed-loop cybernetic feedback and resolution platform engineered specifically for the Department of Electrical Engineering at SGSITS Indore. FAST models institutional feedback through the lens of closed-loop control systems engineering, establishing an integrated sequence of sensory input, error detection, automated ticket classification, and corrective actuation.
-
-The core innovations of FAST comprise:
-1. **Attendance-Weighted Credibility Scoring Engine**: Formulates an objective observer reliability coefficient $w_i = f(\text{Attendance}_i, \text{Continuous Evaluation}_i)$ that down-weights outlier submissions from disengaged students, significantly boosting the signal-to-noise ratio of faculty pedagogical ratings.
-2. **Real-Time NLP Sentiment Analysis**: Integrates client-side sentiment polarity classification and automated keyword topic extraction, providing students with immediate reflective feedback while isolating high-priority constructive criticism for administrative review.
-3. **Bidirectional Feedback Loop**: Establishes a reciprocal communication channel enabling faculty members to issue pedagogical guidance and prerequisite advisories directly to the class cohort, transitioning SET from a punitive evaluation into a collaborative learning dialogue.
-4. **Cryptographic Anonymity & Receipt Verification**: Implements salted SHA-256 identity hashing that guarantees absolute voter privacy while issuing verifiable submission receipt tokens (`FAST-2026-EE401-XXXX`) to eliminate duplicate submissions.
-5. **Automated NBA & ATR Analytics**: Previews real-time course benchmark distributions against 4.0 departmental targets, sentiment indices, and verifiable Action Taken Report (ATR) tracking.
-
-Experimental validation across synthetic evaluation sets for core 7th-semester Electrical Engineering courses (`EE-401` to `EE-405`) confirms that FAST eliminates 100% of spite-induced outlier skew while reducing the feedback-to-remediation documentation cycle from weeks to minutes.
-
----
-
-## TABLE OF CONTENTS
-
-| Chapter | Title | Page No. |
-| :--- | :--- | :--- |
-| &nbsp; | **Recommendation** | iii |
-| &nbsp; | **Certificate** | iv |
-| &nbsp; | **Declaration** | v |
-| &nbsp; | **Acknowledgement** | vi |
-| &nbsp; | **Abstract** | vii |
-| &nbsp; | **List of Figures** | x |
-| &nbsp; | **List of Tables** | xi |
-| &nbsp; | **List of Abbreviations** | xii |
-| **Chapter 1** | **Introduction** | **1** |
-| &nbsp; | 1.1 Background & Institutional Context | 1 |
-| &nbsp; | 1.2 Motivation: Failure Modes of Traditional Feedback Systems | 3 |
-| &nbsp; | 1.3 Problem Statement | 5 |
-| &nbsp; | 1.4 Objectives of FAST | 6 |
-| &nbsp; | 1.5 The Cybernetic Analogy: Closed-Loop Feedback in Electrical Engineering | 7 |
-| &nbsp; | 1.6 Scope & Limitations of Phase-I | 9 |
-| &nbsp; | 1.7 Organization of the Report | 10 |
-| **Chapter 2** | **Literature Review** | **11** |
-| &nbsp; | 2.1 Evolution of Student Evaluation of Teaching (SET) | 11 |
-| &nbsp; | 2.2 Survey of Existing Feedback Platforms | 13 |
-| &nbsp; | 2.3 Comparative Feature Matrix | 15 |
-| &nbsp; | 2.4 Natural Language Processing in Academic Pedagogy | 17 |
-| &nbsp; | 2.5 Identified Research & Architectural Gaps | 19 |
-| **Chapter 3** | **System Requirements & Mathematical Modeling** | **21** |
-| &nbsp; | 3.1 Functional Requirements Specification | 21 |
-| &nbsp; | 3.2 Non-Functional & Security Requirements | 23 |
-| &nbsp; | 3.3 Mathematical Formulation of Attendance-Weighted Credibility | 25 |
-| &nbsp; | 3.4 Bidirectional Closed-Loop Information Flow | 28 |
-| &nbsp; | 3.5 Cryptographic Anonymization & Receipt Generation Model | 30 |
-| **Chapter 4** | **System Architecture & Data Modeling** | **32** |
-| &nbsp; | 4.1 High-Level 3-Tier System Architecture | 32 |
-| &nbsp; | 4.2 Data Flow Modeling (Level-0 & Level-1 DFD) | 34 |
-| &nbsp; | 4.3 Normalized 3NF Relational Database Schema | 36 |
-| &nbsp; | 4.4 Entity-Relationship (ER) Architecture | 39 |
-| &nbsp; | 4.5 REST API Gateway Contract & Endpoints | 41 |
-| **Chapter 5** | **Phase-I Prototype Implementation** | **43** |
-| &nbsp; | 5.1 Technology Stack & Architectural Rationale | 43 |
-| &nbsp; | 5.2 Institutional Profile & Student Dashboard | 45 |
-| &nbsp; | 5.3 Multi-Criteria Evaluation Component | 47 |
-| &nbsp; | 5.4 Real-Time Client-Side NLP Sentiment Engine | 49 |
-| &nbsp; | 5.5 Grievance Escalation & Cryptographic Receipt Generation | 51 |
-| &nbsp; | 5.6 Faculty Analytics & NBA Criterion-3 Dashboard | 53 |
-| **Chapter 6** | **Testing, Experimental Validation & Security Audit** | **55** |
-| &nbsp; | 6.1 Test Methodology & Pre-Seeded Dataset | 55 |
-| &nbsp; | 6.2 Sentiment Polarity Classification Accuracy | 57 |
-| &nbsp; | 6.3 Validation of Attendance Weighting against Synthetic Spite Bias | 59 |
-| &nbsp; | 6.4 Security, Anonymity & Integrity Verification | 61 |
-| &nbsp; | 6.5 Responsiveness & Hardware Compatibility | 63 |
-| **Chapter 7** | **Conclusions & Scope of Future Work** | **65** |
-| &nbsp; | 7.1 Summary of Phase-I Achievements | 65 |
-| &nbsp; | 7.2 Phase-2 Engineering Roadmap | 66 |
-| &nbsp; | 7.3 Long-Term Institutional Vision for SGSITS | 68 |
-| **Part D** | **References (IEEE Format)** | **69** |
-| &nbsp; | **Appendix A: API Endpoint Contracts** | **72** |
-| &nbsp; | **Appendix B: Database SQL DDL Scripts** | **74** |
-
----
-
-## LIST OF FIGURES
-
-| Figure No. | Caption | Page No. |
-| :--- | :--- | :--- |
-| Figure 1.1 | Open-Loop vs. Closed-Loop Cybernetic Feedback Architecture | 8 |
-| Figure 2.1 | Comparative Feature Radar Chart of Institutional Feedback Systems | 16 |
-| Figure 3.1 | Information Flow in the Bidirectional Academic Evaluation Framework | 29 |
-| Figure 3.2 | Salted Cryptographic SHA-256 Anonymization & Receipt Workflow | 31 |
-| Figure 4.1 | Three-Tier System Architecture of the FAST Platform | 33 |
-| Figure 4.2 | Level-0 Context-Level Data Flow Diagram (DFD) | 35 |
-| Figure 4.3 | Level-1 Detailed Data Flow Diagram of Evaluation Ingestion | 35 |
-| Figure 4.4 | Entity-Relationship (ER) Relational Data Schema in Third Normal Form | 40 |
-| Figure 5.1 | Client-Side Architecture of the FAST Interactive Prototype | 44 |
-| Figure 5.2 | Authenticated Student Portal Dashboard with Evaluation Status Tracking | 46 |
-| Figure 5.3 | Multi-Criteria Likert Star & Laboratory Grid Evaluation Form | 48 |
-| Figure 5.4 | Real-Time NLP Sentiment Polarity Scoring & Topic Extraction Interface | 50 |
-| Figure 5.5 | Cryptographically Generated Submission Receipt Modal (`FAST-2026-EE401-XXXX`) | 52 |
-| Figure 5.6 | Departmental Analytics Dashboard with Course Benchmarking & ATR Tracking | 54 |
-| Figure 6.1 | Impact of Attendance Weighting ($w_i$) on Average Course Rating under Synthetic Bias | 60 |
-
----
-
-## LIST OF TABLES
-
-| Table No. | Title | Page No. |
-| :--- | :--- | :--- |
-| Table 2.1 | Comparative Evaluation Matrix: Traditional Forms vs. FAST Platform | 15 |
-| Table 3.1 | Core Functional Requirements Matrix of the FAST System | 22 |
-| Table 3.2 | Attainment Levels and Weighting Coefficients Based on Class Attendance | 27 |
-| Table 4.1 | Data Dictionary for Relational Table: `users` | 37 |
-| Table 4.2 | Data Dictionary for Relational Table: `feedback_submissions` | 38 |
-| Table 4.3 | Core RESTful API Gateway Endpoint Specifications | 42 |
-| Table 6.1 | Sentiment Engine Classification Confusion Matrix on Test Comments | 58 |
-| Table 6.2 | Course Attainment Scores: Raw Arithmetic Mean vs. Attendance-Weighted Credibility | 60 |
-| Table 7.1 | Execution Milestones for Phase-2 Backend and Database Transition | 67 |
-
----
-
-## LIST OF ABBREVIATIONS
-
-| Abbreviation | Expanded Form |
-| :--- | :--- |
-| **API** | Application Programming Interface |
-| **ARSD** | Academics, Research & Skill Development |
-| **ATR** | Action Taken Report |
-| **CDN** | Content Delivery Network |
-| **CO** | Course Outcome |
-| **CQI** | Continuous Quality Improvement |
-| **CSS** | Cascading Style Sheets |
-| **DFD** | Data Flow Diagram |
-| **EE** | Electrical Engineering |
-| **ER** | Entity-Relationship |
-| **FAST** | Feedback Assessment & Solution Tool |
-| **GSM** | Grams per Square Meter |
-| **HOD / HoD** | Head of the Department |
-| **HTML** | HyperText Markup Language |
-| **IEEE** | Institute of Electrical and Electronics Engineers |
-| **IEM** | Industrial Engineering and Management |
-| **JSON** | JavaScript Object Notation |
-| **LMS** | Learning Management System |
-| **NAAC** | National Assessment and Accreditation Council |
-| **NBA** | National Board of Accreditation |
-| **NLP** | Natural Language Processing |
-| **OBE** | Outcome-Based Education |
-| **PEO** | Program Educational Objective |
-| **PO** | Program Outcome |
-| **PSO** | Program Specific Outcome |
-| **REST** | Representational State Transfer |
-| **RGPV** | Rajiv Gandhi Proudyogiki Vishwavidyalaya |
-| **SET** | Student Evaluation of Teaching |
-| **SGSITS** | Shri Govindram Seksaria Institute of Technology and Science |
-| **SHA** | Secure Hash Algorithm |
-| **SQL** | Structured Query Language |
-| **TEPREC** | Thesis & Project Evaluation Review Committee |
-| **UI / UX** | User Interface / User Experience |
-| **VADER** | Valence Aware Dictionary and sEntiment Reasoner |
-
----
-
-# [PART C: CHAPTERS 1 TO 7]
-
-# CHAPTER 1: INTRODUCTION
-
-### 1.1 Background & Institutional Context
-Higher education institutions in India are undergoing an extensive structural transition from conventional pedagogical delivery to Outcome-Based Education (OBE). Under the guidelines formulated by the National Board of Accreditation (NBA) and the National Assessment and Accreditation Council (NAAC), continuous evaluation, course outcome (CO) attainment, and program outcome (PO) mapping are essential criteria for maintaining institutional accreditation. 
-
-Shri Govindram Seksaria Institute of Technology and Science (SGSITS), Indore, established in 1952 as a premier autonomous technical institution affiliated with Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, operates under strict adherence to quality assurance frameworks. The **Department of Electrical Engineering** at SGSITS holds a legacy of technical excellence, actively offering undergraduate (B.Tech) and postgraduate (M.Tech) degrees.
-
-Central to NBA **Criterion 3 (Course Outcomes and Program Outcomes)** and **Criterion 10 (Governance, Institutional Support, and Continuous Improvement)** is the requirement for a verifiable student feedback mechanism. The department must demonstrate not merely that student evaluations are collected, but that the qualitative and quantitative insights derived from these evaluations are systematically translated into **Action Taken Reports (ATRs)**, infrastructural upgrades, and pedagogical adaptations.
-
----
-
-### 1.2 Motivation: Failure Modes of Traditional Feedback Systems
-Despite the critical role of student evaluations, the prevailing feedback mechanisms deployed across state technical colleges suffer from critical systemic bottlenecks:
-
-1. **The Open-Loop Paradigm**: In most departments, feedback is collected once per semester using paper appraisal forms or static Google Forms. Once submitted, the data resides in disconnected spreadsheets. The cycle ends at passive storage. Students never see whether their grievances regarding laboratory oscilloscopes, classroom acoustics, or tutorial pacing were reviewed or acted upon.
-2. **The "Inter-Cohort Delay" Dilemma**: The current batch of students fills out an appraisal form at the end of the term. If a curriculum or pacing change is implemented, it only benefits the *subsequent* academic cohort twelve months later. The student giving the feedback reaps zero tangible return, leading to widespread student cynicism, careless random voting, and low response rates.
-3. **The Unweighted Observer Vulnerability (Spite-Bias)**: Conventional survey instruments treat every student submission with equal statistical weighting ($1.0$). If a student attended only $15\%$ of lectures and failed basic continuous evaluations, their negative evaluation on *"concept clarity in complex derivations"* carries the exact same mathematical weight as that of an engaged student with $95\%$ attendance. This leaves faculty vulnerable to vindictive evaluations and degrades the validity of departmental analytics.
-4. **The Unidirectional Courtroom Effect**: Traditional evaluations operate as a one-way critique of the professor. However, effective education is an interactive transmission line requiring impedance matching: instructors also encounter prerequisite deficiencies, lack of recitation preparation, and irregular attendance in the cohort that must be systematically communicated back to students.
-5. **Data Silos and Labor-Intensive Compliance**: Departmental accreditation coordinators spend dozens of hours manually collating ratings, calculating standard deviations, and synthesizing narrative reports for NBA compliance visits, introducing human error and reporting delays.
-
----
+1. **Open loop.** Feedback is collected once per semester on paper or through a general online form. Results end in a spreadsheet, and students rarely learn whether their comments were read or acted on.
+2. **Late benefit.** End-of-term feedback can only help the next batch. Students who give the feedback see no benefit, which lowers response quality and response rates [2].
+3. **No context for ratings.** Every response carries equal weight regardless of how much of the course the student attended. Faculty often question ratings from students who attended few classes. Whether such ratings are actually biased is an open question that needs data [3, 4].
+4. **One-way communication.** Students rate teachers, but faculty have no structured way to reply to the class about prerequisites or preparation.
+5. **Manual reporting.** Coordinators compile ratings and write action reports by hand for accreditation visits, which takes time and can introduce errors.
 
 ### 1.3 Problem Statement
-The objective of this engineering endeavor is formulated as follows:
 
-> *"To design, mathematically formulate, and implement an automated, closed-loop institutional feedback platform—**FAST (Feedback Assessment & Solution Tool)**—tailored for the Department of Electrical Engineering at SGSITS Indore, which replaces open-loop survey forms with an intelligent system featuring attendance-weighted credibility scoring, real-time natural language sentiment processing, bidirectional faculty-to-class guidance, cryptographic anonymity verification, and automated NBA Criterion-3 attainment reporting."*
+To design a closed-loop course feedback system for the Department of Electrical Engineering, SGSITS Indore, and to build a working Phase-I demonstration of its student-facing workflow: course selection, structured ratings, optional comments, drafts, a stable submission receipt and a summary of the stored results. The design should also specify, for Phase-II, how sign-in, server storage, credibility weighting, comment analysis and action tracking would be added.
 
----
+### 1.4 Objectives
 
-### 1.4 Objectives of FAST
-The project is structured around five primary engineering objectives:
-1. **Develop an Intuitive, Responsive Web Portal**: Provide an institutional single-page interface branded for SGSITS displaying active course evaluation cards, criteria checklists, and real-time progress.
-2. **Formulate an Attendance-Weighted Credibility Engine**: Implement a mathematical filter that calculates an observer weight $w_i$ based on student attendance records, preventing disengaged outliers from distorting pedagogical averages.
-3. **Integrate Real-Time NLP Sentiment Analysis**: Deploy an on-device/client-side sentiment analyzer that scores student suggestions as Positive, Constructive, or Balanced while extracting key thematic topics (e.g., `#tutorials`, `#derivations`).
-4. **Implement Cryptographic Anonymity & Receipt Generation**: Strip student identity using a salted SHA-256 hash algorithm while issuing unique cryptographic submission tokens (`FAST-2026-EE401-XXXX`) to guarantee auditability and eliminate ballot stuffing.
-5. **Construct an Executive Compliance Dashboard**: Deliver a switchable review panel for the Head of Department (HoD) and course faculty showing attainment against 4.0 targets, grievance escalations, and automated Action Taken Report tracking.
+The objectives of Phase-I were:
 
----
+1. Build a responsive, accessible browser demonstration of course feedback for three sample Electrical Engineering courses.
+2. Collect four teaching ratings on a 1–5 scale, an optional laboratory rating for the lab course, and an optional comment.
+3. Save drafts and submissions so that they survive a page reload, and prevent a second submission for the same course in the same browser.
+4. Issue a receipt with a stable reference after submission and show a summary computed from the stored ratings.
+5. Show a simple keyword preview of comments, without claiming the accuracy of a trained model.
+6. Specify the Phase-II design, including the proposed attendance-weighted credibility index, and evaluate that index analytically.
 
-### 1.5 The Cybernetic Analogy: Closed-Loop Feedback in Electrical Engineering
-As students of Electrical Engineering, the architecture of FAST is intentionally grounded in **Classical Feedback Control Theory**. 
+### 1.5 Closed-Loop Analogy
 
-An open-loop control system (such as Google Forms) applies an input $r(t)$ to an actuator, producing an output $c(t)$ with zero feedback:
-$$c(t) = G(s) \cdot r(t)$$
-If environmental disturbances $d(t)$ (such as spite-bias, lab equipment failure, or syllabus delays) enter the system, an open-loop architecture possesses no mechanism to measure the error $e(t)$ or apply corrective control.
+The project borrows its framing from feedback control, a core subject in Electrical Engineering. In an open-loop system the output is never measured, so disturbances go uncorrected. In a closed-loop system a sensor measures the output, the error from the reference is computed, and a controller acts to reduce the error. Figure 1.1 maps these blocks onto course feedback.
 
-In contrast, FAST functions as a **closed-loop negative feedback control system**:
+![Figure 1.1: Closed-loop view of course feedback](report-build/figures/fig_closed_loop.png)
+
+**Figure 1.1: Closed-loop view of course feedback**
+
+- **Plant:** course delivery, including lectures and laboratory sessions.
+- **Sensor:** the FAST feedback form, which records ratings and comments.
+- **Error:** the gap between the expected and the reported teaching quality.
+- **Controller:** faculty and the Head of Department, who decide on actions.
+- **Feedback path:** reporting the actions back to students, which Phase-II would add.
+
+The analogy is a design aid, not a quantitative model: the department sets the reference, and the signals are human judgements rather than measured physical quantities.
+
+### 1.6 Scope and Limitations of Phase-I
+
+#### 1.6.1 Implemented in Phase-I
+
+- A single-page browser demo in HTML, CSS and JavaScript, with no build step, framework or server-side code.
+- Three sample courses: EE-401 Microprocessors, Operating Systems & Embedded Architectures; EE-402 Linear Control Systems & State Space; EE-403 Electrical Machines & Drives Laboratory.
+- Four required teaching ratings, an optional lab rating for EE-403, an optional comment of up to 1,000 characters and a review mark.
+- Drafts and one submission per course stored in the browser's local storage, a stable receipt reference and a printable summary.
+- A keyword preview that labels comments as Positive, Constructive or Mixed using two short word lists with simple negation handling.
+
+#### 1.6.2 Not implemented in Phase-I (proposed)
+
+- Sign-in, student eligibility, server storage and protection against duplicate submissions across devices.
+- Attendance-weighted credibility, salted hashing, anonymous receipts and faculty or HoD views.
+- Routing of flagged comments, faculty advisories to students and Action Taken Report (ATR) tracking.
+
+Because all data stays in one browser, the demo must only be used with sample comments. It is not suitable for collecting real student feedback.
+
+### 1.7 Organisation of the Report
+
+Chapter 2 reviews research on student evaluation of teaching and existing feedback tools. Chapter 3 states the requirements and the proposed models. Chapter 4 describes the Phase-I design and the proposed Phase-II architecture. Chapter 5 describes the implementation of the demo. Chapter 6 reports the checks that were run and discusses the results. Chapter 7 concludes and sets out the Phase-II plan.
+
+## Chapter 2: Literature Review
+
+### 2.1 Student Evaluation of Teaching
+
+Student evaluation of teaching (SET) has been studied for decades. Marsh showed that well-designed rating forms measure several distinct dimensions of teaching and can be reliable, while also discussing possible biases [3]. Meta-analyses of multisection courses found a moderate positive relation between student ratings and student achievement [5, 6]. Centra examined whether teachers who give higher grades or less work receive higher ratings and found the effect smaller than often assumed [4].
+
+Moving SET from paper to the web lowered cost and sped up reporting, but response rates for online surveys are usually lower than for supervised paper surveys, which raises questions about how representative the results are [2].
+
+### 2.2 Existing Feedback Tools
+
+Departments generally use one of three kinds of tool:
+
+1. **General survey tools** such as Google Forms or Microsoft Forms. They are free and quick to set up, but they are not linked to course enrolment, do not separate eligibility from anonymity, and offer no workflow for actions.
+2. **Learning management system (LMS) surveys** such as those in Moodle. They know which students are enrolled, but feedback is a secondary feature, and they do not track actions in the form Indian accreditation reports require.
+3. **Commercial course-evaluation systems.** They offer detailed reporting but require paid subscriptions and external hosting, which may not suit a government-aided institute.
+
+### 2.3 Comparison
+
+Table 2.1 compares these approaches with the FAST Phase-I demo and with the features proposed for Phase-II.
+
+**Table 2.1: Comparison of feedback approaches**
+
+| Feature | Paper forms | Online form | LMS survey | FAST Phase-I demo | FAST proposed (Phase-II) |
+| --- | --- | --- | --- | --- | --- |
+| Results available | Weeks | At once | At once | At once, one browser | At once, department-wide |
+| Linked to enrolment | No | No | Yes | No (sample courses) | Yes |
+| One response per student | Manual | Optional, needs login | Yes | Per browser only | Yes, enforced on server |
+| Comment analysis | None | None | None | Keyword preview | Evaluated classifier, human review |
+| Credibility weighting | No | No | No | No | Proposed, to be validated |
+| Action tracking (ATR) | Manual | Manual | Manual | No | Yes |
+| Cost | Printing | Free | Part of LMS | Free | In-house hosting |
+
+### 2.4 Text Analysis of Student Comments
+
+Written comments often explain the reasons behind ratings, but reading every comment by hand is slow. A systematic mapping study by Kastrati et al. reviewed sentiment analysis of student feedback using natural language processing and deep learning, and noted the need for domain-specific datasets and evaluation [7]. Lexicon-based tools such as VADER assign sentiment using a rated word list plus rules for negation, intensifiers and punctuation [8]. VADER was developed and validated on social-media text, so its accuracy on Indian student feedback, including Hindi or mixed-language comments, would need to be measured before it is relied on.
+
+The Phase-I keyword preview in FAST is much simpler than VADER. It checks a comment against two short English word lists and is used only to show the idea. No accuracy figure is claimed for it.
+
+### 2.5 Research Gaps
+
+1. **Response context.** Common tools treat all responses alike. Whether and how attendance should affect the weight of a response has not been tested for this department.
+2. **Action tracking.** Common tools stop at charts. They do not record who will act on a finding, by when, and whether the action helped.
+3. **Two-way communication.** Common tools do not let faculty reply to a class about preparation or prerequisites.
+
+FAST is designed to address these gaps in stages. Phase-I demonstrates the student workflow; Phase-II is planned to add the server, weighting study and action tracking.
+
+## Chapter 3: Requirements and Proposed Models
+
+### 3.1 Functional Requirements
+
+Table 3.1 lists the functional requirements and shows which are met by the Phase-I demo.
+
+**Table 3.1: Functional requirements and Phase-I status**
+
+| ID | Requirement | Phase-I status |
+| --- | --- | --- |
+| FR-1 | List the courses open for feedback and show each course's status. | Implemented (sample courses) |
+| FR-2 | Collect four required teaching ratings on a 1–5 scale with clear labels. | Implemented |
+| FR-3 | Collect an optional laboratory rating for laboratory courses. | Implemented (EE-403) |
+| FR-4 | Accept an optional comment and show a preview of its tone. | Implemented (keyword preview) |
+| FR-5 | Save a draft and resume it later. | Implemented (same browser) |
+| FR-6 | Accept one submission per student per course and issue a stable receipt. | Partly: one per course per browser |
+| FR-7 | Summarise submissions: count, mean scores and review marks. | Implemented (local data) |
+| FR-8 | Authenticate students and check eligibility for each survey. | Proposed |
+| FR-9 | Compute an attendance-weighted index alongside the raw mean. | Proposed |
+| FR-10 | Route flagged comments to a restricted human review. | Proposed |
+| FR-11 | Record actions taken, with owner, due date and outcome, for ATR reports. | Proposed |
+| FR-12 | Let faculty publish advisories to a class. | Proposed |
+
+### 3.2 Non-Functional Requirements
+
+- **NFR-1 Usability and accessibility:** every control has a visible label, rating groups are keyboard operable, status messages are announced to screen readers, and the layout works at a width of 320 CSS pixels [9].
+- **NFR-2 No external dependencies:** the demo runs from a local web server without internet access, fonts or libraries from a CDN.
+- **NFR-3 Data honesty:** the interface must not claim that data was sent, stored centrally or kept anonymous when it was not.
+- **NFR-4 Privacy (Phase-II):** identity and eligibility must be kept separate from feedback content, results must only be shown for groups above a minimum size, and access to comments must be restricted by role [10].
+
+### 3.3 Teaching Score Used in Phase-I
+
+For each submission the demo computes a teaching score as the mean of its four ratings:
+
+<p align="center">S = (R<sub>clarity</sub> + R<sub>pace</sub> + R<sub>practice</sub> + R<sub>support</sub>) / 4 &nbsp;&nbsp; (3.1)</p>
+
+The course score is the score of that course's submission, and the overall average is the mean of the submission scores. The optional lab rating is shown on the receipt but is not included in S.
+
+### 3.4 Proposed Attendance-Weighted Credibility Index
+
+This section describes a model proposed for Phase-II. It is not part of the Phase-I demo, and it rests on an assumption that has not been tested: that responses from students with very low attendance are less informative about teaching. A student may also stop attending *because* the teaching is poor, in which case down-weighting their response would hide a real problem. The index is therefore intended to be reported next to the raw mean, never in place of it, and only after validation and departmental approval.
+
+For student i in a course, let A<sub>i</sub> be the attendance percentage and C<sub>i</sub> the share of continuous-evaluation work submitted (0 to 1). The attendance coefficient is:
+
+<p align="center">α<sub>i</sub> = 1 for A<sub>i</sub> ≥ 75;   α<sub>i</sub> = A<sub>i</sub> / 75 for 50 ≤ A<sub>i</sub> < 75;   α<sub>i</sub> = (2/3)(A<sub>i</sub> / 50)<sup>2</sup> for A<sub>i</sub> < 50 &nbsp;&nbsp; (3.2)</p>
+
+The three pieces meet at A<sub>i</sub> = 75 (α = 1) and A<sub>i</sub> = 50 (α = 2/3), so α<sub>i</sub> is continuous. The credibility weight combines attendance and coursework, with a small floor so that every eligible response counts and the denominator in Equation (3.4) can never be zero:
+
+<p align="center">w<sub>i</sub> = max( w<sub>min</sub>,  α<sub>i</sub> × (0.70 + 0.30 × C<sub>i</sub>) ),   w<sub>min</sub> = 0.01 &nbsp;&nbsp; (3.3)</p>
+
+<p align="center">R̄<sub>m</sub> = Σ (w<sub>i</sub> × R<sub>i,m</sub>) / Σ w<sub>i</sub> &nbsp;&nbsp; (3.4)</p>
+
+![Figure 3.1: Proposed credibility weight against attendance](report-build/figures/fig_weight_curve.png)
+
+**Figure 3.1: Proposed credibility weight against attendance**
+
+**Table 3.2: Proposed weights at selected attendance values**
+
+| Attendance A (%) | α | w when C = 0 | w when C = 1 |
+| --- | --- | --- | --- |
+| 75 to 100 | 1.000 | 0.700 | 1.000 |
+| 65 | 0.867 | 0.607 | 0.867 |
+| 50 | 0.667 | 0.467 | 0.667 |
+| 40 | 0.427 | 0.299 | 0.427 |
+| 25 | 0.167 | 0.117 | 0.167 |
+| 10 | 0.027 | 0.019 | 0.027 |
+| 0 | 0.000 | 0.010 (floor) | 0.010 (floor) |
+
+Worked example: in a class of 60, suppose 55 students with 85 % attendance rate a question 5 and 5 students with 10 % attendance rate it 1, all with C = 1. The raw mean is (55 × 5 + 5 × 1) / 60 = 4.67. With w = 1 for the first group and w = 0.027 for the second, the weighted mean is (275 + 0.133) / (55 + 0.133) = 4.99. The example shows the arithmetic of the model only. It does not show that the low-attendance ratings were wrong.
+
+### 3.5 Proposed Closed-Loop Information Flow
+
+1. **Forward path (students to department):** ratings, lab ratings and comments.
+2. **Reverse path (faculty to class):** advisories on preparation and prerequisites.
+3. **Closing the loop (department to students):** published actions, for example extra tutorial sessions or repaired lab equipment, followed by a later survey to check whether the action helped.
+
+### 3.6 Proposed Anonymity and Receipt Model
+
+Phase-II needs both one response per eligible student and anonymity of the feedback content. The proposed approach keeps them in separate records. An entitlement record says that a student may respond to a given survey and whether they have done so. The response record holds the ratings and comment with no student identifier. The receipt reference is a random value issued when the response is accepted.
+
+A salted SHA-256 hash of the enrolment number [11] could be used as the entitlement key, but a hash alone does not make data anonymous: anyone who holds the salt can recompute the hash for every enrolment number. Access to the salt, the entitlement table and small-group results therefore has to be restricted as well.
+
+The Phase-I demo uses a simpler reference of the form `FAST-<course>-<time>`, built from the course code and the submission time in base 36. It is stable for that browser but is not secret and is not a cryptographic token.
+
+## Chapter 4: System Design
+
+### 4.1 Phase-I Architecture
+
+The Phase-I demo is a static web page. All logic runs in the browser, and the only storage is the browser's local storage [12]. Figure 4.1 shows the three source files and how they interact.
+
+![Figure 4.1: Phase-I client-side architecture](report-build/figures/fig_client_arch.png)
+
+**Figure 4.1: Phase-I client-side architecture**
+
+- `index.html` holds the two views (Student View and Feedback Summary), the form, a native `<dialog>` element for the receipt and a template for course cards.
+- `style.css` defines the layout with system fonts, print rules for the receipt and the summary, and a layout that reflows at 320 px.
+- `app.js` holds the course and question lists, validates saved records, saves drafts and submissions, computes the summary and runs the keyword preview.
+
+### 4.2 Record States
+
+Each course has at most one stored record. Figure 4.2 shows the three possible states and the actions that move between them.
+
+![Figure 4.2: States of a course feedback record in the demo](report-build/figures/fig_states.png)
+
+**Figure 4.2: States of a course feedback record in the demo**
+
+A draft may have missing ratings. A submission must have all four ratings, which the browser enforces with required radio buttons. Once a course is submitted, its card opens the receipt instead of the form, so the same browser cannot submit that course twice.
+
+### 4.3 Local Data Model
+
+Records are stored as JSON strings under the key `fast-demo-v1:<course code>`. Table 4.1 lists the fields. When the page loads, every record is checked. If any record is malformed, the demo shows a warning and disables the course buttons instead of using bad data.
+
+**Table 4.1: Fields of a stored feedback record**
+
+| Field | Type | Rule |
+| --- | --- | --- |
+| status | text | "draft" or "submitted" |
+| ratings | object | clarity, pace, practice, support: each 1–5; null allowed only in a draft |
+| labRating | number or null | 1–5 for EE-403 if given, otherwise null |
+| comment | text | Trimmed, at most 1,000 characters |
+| flagged | true/false | Marked for review in the demo |
+| reference | text | Submitted records only: FAST-<course>-<time in base 36> |
+| submittedAt | text | Submitted records only: ISO 8601 date and time |
+
+### 4.4 Proposed Phase-II Architecture
+
+Phase-II is planned as a three-tier web application (Figure 4.3). The browser remains the presentation tier. A server-side application tier would authenticate users, check their role and course scope on every request, validate input and accept one response per eligible student per survey. A relational database would store survey instances, entitlements, responses and actions. Flagged comments would go to a separate, restricted review queue.
+
+![Figure 4.3: Proposed Phase-II three-tier architecture](report-build/figures/fig_phase2_arch.png)
+
+**Figure 4.3: Proposed Phase-II three-tier architecture**
+
+The choice of server framework and database will be made at the start of Phase-II. Appendix B gives a draft schema and API that follow the rules above; they are design sketches, not implemented code.
+
+## Chapter 5: Implementation
+
+### 5.1 Technology
+
+- **Markup:** semantic HTML with labelled form controls, fieldsets and legends for rating groups, live regions for status messages and a native `<dialog>` for the receipt.
+- **Styling:** plain CSS with custom properties, system fonts, print rules and a layout that reflows at 320 px. No external fonts or frameworks are loaded.
+- **Logic:** about 300 lines of plain JavaScript in strict mode, with no libraries or build tools.
+- **Running the demo:** `python -m http.server 3000 --bind 127.0.0.1` in the project folder, then opening http://127.0.0.1:3000 in a browser.
+
+### 5.2 Student View
+
+The Student View lists the three sample courses as cards (Figure 5.1). Each card shows the course code, title and a status of Pending, Draft saved or Submitted, and its button reads Start Evaluation, Resume Draft or View Receipt. A counter shows how many of the three courses have been submitted.
+
+![Figure 5.1: Student View with three pending sample courses](report-build/figures/fig_dashboard.png)
+
+**Figure 5.1: Student View with three pending sample courses**
+
+### 5.3 Evaluation Form
+
+Opening a course shows the evaluation form (Figure 5.2). Each of the four teaching questions is a group of five labelled radio buttons, with no default answer: Clarity of explanations; Pace of the lessons or practical sessions; Quality of examples and practice; and Help with questions and doubts. For EE-403 only, an optional lab rating is shown as a drop-down list. The form ends with an optional comment box, the keyword preview, the review check box and the Save Draft and Submit Feedback buttons.
+
+![Figure 5.2: Evaluation form for EE-401 with ratings 5, 4, 3 and 4 and a sample comment](report-build/figures/fig_form.png)
+
+**Figure 5.2: Evaluation form for EE-401 with ratings 5, 4, 3 and 4 and a sample comment**
+
+### 5.4 Keyword Preview
+
+As the student types, the comment is split into words and compared with two lists. Positive words are clear, excellent, good, helpful, insightful, useful and well. Improvement words are confusing, difficult, fast, improve, lack, more and slow. A positive word preceded within two words by no, not, never or a word ending in n't counts as an improvement point instead. The preview then shows Positive, Constructive or Mixed, followed by the matched words, or reports that no terms matched.
+
+The preview is only a demonstration aid. It does not understand sentence meaning, it handles English only, and its result is not saved or used in the summary.
+
+### 5.5 Drafts, Submission and Receipt
+
+Save Draft stores the current answers without requiring every rating. Submit Feedback requires all four ratings, then stores the record with its submission time and reference and opens the receipt dialog (Figure 5.3). Before saving, the demo re-reads the stored record, so a course that was submitted in another tab is not overwritten. If storage fails, the answers stay on the form and an error message is shown.
+
+![Figure 5.3: Submission receipt](report-build/figures/fig_receipt.png)
+
+**Figure 5.3: Submission receipt**
+
+The receipt shows the course, reference, submission time, teaching score, lab rating for EE-403 and the review mark. Because these values are read from the stored record, reopening the receipt after a reload shows the same reference and time. The receipt can be printed.
+
+### 5.6 Feedback Summary
+
+The Feedback Summary view (Figure 5.4) shows the number of submissions, the mean teaching score across them, the number marked for review and the score of each course. Courses without a submission show Awaiting feedback. The view reads the same stored records as the Student View, and the summary can be printed.
+
+![Figure 5.4: Feedback Summary after two sample submissions](report-build/figures/fig_summary.png)
+
+**Figure 5.4: Feedback Summary after two sample submissions**
+
+## Chapter 6: Results and Discussion
+
+### 6.1 Test Method
+
+The final build was tested with an automated script that drives the demo in headless Chromium through Playwright. The script starts from empty storage, fills the form as a student would, reloads the page between steps and reads the values shown on screen. The figures in Chapter 5 were captured during the same run. The checks were run on 8 December 2026. The script is kept with the report source (`report-build/shots.js`) so that the results can be reproduced.
+
+### 6.2 Functional Checks
+
+**Table 6.1: Functional checks on the Phase-I demo**
+
+| No. | Check | Result |
+| --- | --- | --- |
+| 1 | A fresh browser shows three pending courses and 0 of 3 submitted. | Pass |
+| 2 | The optional lab rating appears only for EE-403. | Pass |
+| 3 | Submission is blocked while a teaching question is unanswered; nothing is stored. | Pass |
+| 4 | A saved draft (ratings 5 and 4) is restored after a reload. | Pass |
+| 5 | The sample comment gives the preview Mixed · clear, more. | Pass |
+| 6 | Ratings 5, 4, 3, 4 give a receipt score of 4.00 / 5. | Pass |
+| 7 | The receipt reference has the form FAST-EE-401-<time>. | Pass |
+| 8 | After a reload the same reference is shown and the form does not reopen. | Pass |
+| 9 | EE-403 with ratings 5, 5, 4, 4 and lab rating 5 shows 4.50 / 5 and 5 / 5. | Pass |
+| 10 | The summary shows 2 submitted, mean 4.25 / 5 and 1 marked for review. | Pass |
+| 11 | Eight sample phrases give the expected preview label (Table 6.2). | Pass |
+| 12 | A malformed stored record shows a warning and disables the course buttons. | Pass |
+| 13 | No horizontal scrolling at a 320 px wide viewport. | Pass |
+
+### 6.3 Keyword Preview Results
+
+**Table 6.2: Keyword preview on eight sample phrases**
+
+| Comment | Preview shown |
+| --- | --- |
+| The lectures were clear and helpful | Positive · clear, helpful |
+| The pace was too fast | Constructive · fast |
+| The lectures were not helpful | Constructive · helpful |
+| Clear explanations. More practice examples would help. | Mixed · clear, more |
+| Excellent labs but the derivations were confusing | Mixed · excellent, confusing |
+| It wasn't useful | Constructive · useful |
+| Thank you | No matching terms |
+| (empty) | Keyword preview will appear here. |
+
+These phrases were chosen to exercise each rule, including negation. They show that the rules work as written; they are not a measure of accuracy on real comments. A comment such as "Not bad at all" or a Hindi comment would not be handled correctly. Measuring accuracy would require a labelled set of real, consented comments, which is planned for Phase-II.
+
+### 6.4 Score Calculation
+
+For EE-401 the ratings 5, 4, 3 and 4 give S = 16 / 4 = 4.00, and for EE-403 the ratings 5, 5, 4 and 4 give S = 18 / 4 = 4.50. The overall average is (4.00 + 4.50) / 2 = 4.25. The values displayed by the demo (Figure 5.4) match these hand calculations.
+
+### 6.5 Analytical Evaluation of the Proposed Weighting
+
+The proposed index of Section 3.4 was evaluated with a synthetic scenario: 100 students with high attendance give a mean rating of 4.70, and 15 students with low attendance give 1.0. Table 6.3 compares the raw mean with the weighted mean for different attendance values of the second group. These numbers are calculations, not an experiment, and no real feedback was used.
+
+**Table 6.3: Raw and proposed weighted means for a synthetic scenario (100 students at 4.70, 15 students at 1.0)**
+
+| Attendance of the 15 students | Weight of each (C = 1) | Raw mean | Weighted mean |
+| --- | --- | --- | --- |
+| 40 % | 0.427 | 4.22 | 4.48 |
+| 25 % | 0.167 | 4.22 | 4.61 |
+| 10 % | 0.027 | 4.22 | 4.69 |
+
+The raw mean is (100 × 4.70 + 15 × 1.0) / 115 = 4.22. As the attendance of the low-rating group falls, the weighted mean moves toward 4.70. Whether this is an improvement depends entirely on whether those 15 ratings were biased, which the model cannot tell. Before the index is used, Phase-II should compare raw and weighted results on real survey data, check whether conclusions change for any group of students, and obtain departmental approval.
+
+### 6.6 Discussion and Limitations
+
+- The demo meets its Phase-I objectives: the student workflow works end to end, data survives a reload, receipts are stable, and the summary matches hand calculations.
+- All data is stored in one browser. A different browser or a cleared cache gives a fresh start, so the one-submission rule is not a real safeguard.
+- There is no sign-in, so the demo cannot tell who submitted, and it must not be used for real feedback or grievances.
+- The checks were automated in one browser engine (Chromium). Manual testing with a screen reader and on physical phones remains to be done.
+- The credibility index and comment analysis are proposals whose usefulness has not yet been shown on real data.
+
+## Chapter 7: Conclusions and Scope of Future Work
+
+### 7.1 Conclusions
+
+1. A closed-loop design for course feedback was framed using the language of feedback control.
+2. A working browser demo was built for three sample courses, with required ratings, an optional lab rating, comments, drafts, stable receipts and a printable summary.
+3. The demo has no external dependencies, is keyboard accessible and reflows at 320 px.
+4. Thirteen automated checks, including the score calculations and eight keyword-preview phrases, passed on the final build.
+5. An attendance-weighted credibility index was specified with a continuous formula and a non-zero floor, and was evaluated analytically, with its untested assumption stated clearly.
+
+### 7.2 Phase-II Plan
+
+The Phase-II work planned for January to April 2027 is listed in Table 7.1.
+
+**Table 7.1: Phase-II milestones**
+
+| Stage | Objective | Deliverable |
+| --- | --- | --- |
+| 2.1 | Server and sign-in | Application server with institutional sign-in and role and course checks on every request. |
+| 2.2 | Database | Schema for courses, survey instances, entitlements, responses and actions; one response per eligible student enforced by the database. |
+| 2.3 | Faculty and HoD views | Aggregates shown only for groups above an agreed minimum size; restricted review of flagged comments. |
+| 2.4 | Action tracking | Actions with owner, due date and evidence, and a printable report for accreditation. |
+| 2.5 | Weighting and comment study | Raw and weighted results compared on pilot data; a classifier evaluated on labelled, consented comments. |
+| 2.6 | Pilot | One course offering and survey window in the department, with consent and a data-retention rule agreed in advance. |
+
+### 7.3 Long-Term Vision
+
+If the pilot is successful, the same design could be extended to other departments of SGSITS. Each department would keep its own courses, questions and review roles, while sharing the sign-in, storage and reporting components.
+
+## Appendix A: Sample Stored Record
+
+A submitted record for EE-401 as stored under the key `fast-demo-v1:EE-401` (reference and time vary):
+
 ```
-  Desired Performance (r)
-            │
-            ▼
-        ┌───────┐      Error e(t)      ┌────────────┐     Actuation u(t)    ┌──────────┐
-  ─────►│  (+)  │─────────────────────►│ Controller │──────────────────────►│  Plant   │───► Actual Outcome (c)
-        └───┬───┘                      │ (HoD / ATR)│                       │ (Course) │  │
-            ▲ (-)                      └────────────┘                       └──────────┘  │
-            │                                                                             │
-            │                        ┌──────────────┐                                     │
-            └────────────────────────│ Sensor/FAST  │◄────────────────────────────────────┘
-                                     │ (Sentiment)  │
-                                     └──────────────┘
+{
+  "status": "submitted",
+  "ratings": { "clarity": 5, "pace": 4, "practice": 3, "support": 4 },
+  "labRating": null,
+  "comment": "Clear explanations. More practice examples would help.",
+  "flagged": true,
+  "submittedAt": "2026-12-08T10:15:00.000Z",
+  "reference": "FAST-EE-401-MXDQJOLT"
+}
 ```
 
-1. **Plant (System under Control)**: The educational course delivery and laboratory experiments (`EE-401` to `EE-405`).
-2. **Sensor**: The FAST student evaluation portal, capturing quantitative multi-criteria ratings and qualitative natural language sentiments.
-3. **Error Detector**: The Departmental Compliance Engine, computing the deviation between actual ratings and NBA benchmark targets ($4.0 / 5.0$).
-4. **Controller / Actuator**: The Course Faculty and HoD generating targeted Action Taken Reports (ATRs) and scheduling remediation sessions.
-5. **Feedback Loop**: Closing the cycle via bidirectional faculty advisories and resolved grievance notifications back to the student cohort.
+## Appendix B: Draft Phase-II Schema and API
 
----
+The following is a design sketch for Phase-II and has not been implemented. Identity is kept in the entitlement table; the response table has no student identifier. Attendance is read on the server from institutional records, never taken from the browser.
 
-### 1.6 Scope & Limitations of Phase-I
-* **In-Scope (Phase-I Completed)**:
-  - Complete client-side single-page architecture built with standards-compliant HTML5, responsive CSS3, and modern vanilla JavaScript.
-  - Interactive Likert 5-star rating components, matrix grids, and custom visual hints.
-  - Client-side NLP sentiment polarity classifier (Positive, Constructive, Balanced) with dynamic topic badge extraction.
-  - Attendance-weighted credibility simulation engine.
-  - Anonymity toggle with simulated SHA-256 cryptographic receipt token generator.
-  - Executive Faculty and HoD dashboard with course comparison charts, sentiment progress bars, and ATR trackers.
-  - Pre-seeded datasets for 7th Semester Electrical Engineering courses.
-* **Limitations (Phase-I)**:
-  - Data persistence is presently held in memory/local browser storage during client execution; backend RESTful API endpoints and PostgreSQL persistence represent the Phase-2 development roadmap.
-  - Attendance verification in Phase-I is simulated against student enrollment records rather than connected via an automated LDAP/college ERP database bridge.
-
----
-
-### 1.7 Organization of the Report
-The remainder of this Phase-I dissertation is structured as follows:
-- **Chapter 2** provides an exhaustive literature review of student evaluations of teaching, compares existing survey tools, and reviews NLP sentiment applications in education.
-- **Chapter 3** establishes the functional specifications, mathematical formulation of attendance weighting, and cryptographic anonymity proofs.
-- **Chapter 4** presents the 3-tier architectural framework, Level-0/1 Data Flow Diagrams, normalized 3NF relational database schema, and REST API contracts.
-- **Chapter 5** details the implementation of the interactive Phase-I prototype.
-- **Chapter 6** details experimental test results, sentiment classification confusion matrices, and security audits.
-- **Chapter 7** concludes the Phase-I report and delineates the Phase-2 development roadmap.
-
----
-
-# CHAPTER 2: LITERATURE REVIEW
-
-### 2.1 Evolution of Student Evaluation of Teaching (SET)
-Student Evaluation of Teaching (SET) has served as an empirical cornerstone of academic quality assurance since the mid-20th century. Early implementations, popularized across North American universities in the 1970s (Marsh, 1982), relied on pencil-and-paper questionnaires administered during the penultimate week of a semester. While these instruments established basic statistical correlations between student ratings and final examination performance, they introduced severe administrative delays: questionnaires required physical optical mark recognition (OMR) scanning, with aggregate reports reaching department chairs months after course completion.
-
-The advent of the web in the late 1990s stimulated the migration of SET from physical paper to computerized surveys. While web-based evaluation lowered printing costs and automated tabulation, it exposed institutions to a novel problem: **dramatically lower response rates** (often plummeting from $80\%$ in supervised paper sessions to below $30\%$ online) and pronounced **non-response bias** (Centra, 2003).
-
----
-
-### 2.2 Survey of Existing Feedback Platforms
-Contemporary universities predominantly deploy three categories of software for academic appraisals:
-
-1. **General Survey Utilities (Google Forms, Microsoft Forms, SurveyMonkey)**:
-   - *Strengths*: Highly accessible, zero licensing costs, rapid form generation.
-   - *Failure Modes*: Completely decoupled from academic hierarchies; zero role-based access control; no automated grievance escalation; zero sentiment processing; cannot enforce student authentication while preserving true anonymity; no support for attendance-weighted ratings.
-2. **Learning Management System (LMS) Modules (Moodle, Canvas, Blackboard Evaluations)**:
-   - *Strengths*: Directly linked to student course enrollments.
-   - *Failure Modes*: Feedback features are secondary add-ons; interfaces are cluttered and clunky; lack real-time qualitative sentiment parsing; do not provide closed-loop Action Taken Report (ATR) tracking tailored for Indian accreditation frameworks (NBA/NAAC).
-3. **Commercial Higher-Ed Appraisal Systems (Explorance Blue, Watermark Course Evaluations)**:
-   - *Strengths*: Enterprise-grade reporting, extensive longitudinal analytics.
-   - *Failure Modes*: Prohibitively expensive enterprise SaaS subscriptions ($10,000+ USD/year); complex configuration cycles; proprietary hosting models inaccessible to Indian state government technical colleges.
-
----
-
-### 2.3 Comparative Feature Matrix
-Table 2.1 presents a systematic comparative evaluation between legacy feedback methods and the **FAST** platform.
-
-**Table 2.1: Comparative Evaluation Matrix: Traditional Forms vs. FAST Platform**
-| Evaluation Dimension | Paper OMR Forms | Google Forms | Moodle LMS Surveys | FAST (Proposed) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Response Latency** | Weeks (OMR Scan) | Real-time dump | Real-time dump | **Sub-second interactive** |
-| **Data Loop Architecture** | Open-Loop | Open-Loop | Open-Loop | **Closed-Loop Cybernetic** |
-| **Attendance Weighting ($w_i$)** | None | None | None | **Objective Mathematical Filter** |
-| **Qualitative Sentiment NLP** | None | None | None | **Real-Time Client Polarity** |
-| **Bidirectional Channel** | No | No | No | **Yes (Faculty Guidance)** |
-| **Anonymity Guarantee** | Moderate (Handwriting) | Weak (Email logged) | Weak (User ID stored) | **Salted SHA-256 Token** |
-| **NBA / ATR Integration** | Manual compilation | Manual spreadsheet | Manual export | **Automated Dashboard** |
-| **Cost to Department** | Paper printing cost | Free (Generic) | Included in LMS | **Zero (In-House Open Tech)** |
-
----
-
-### 2.4 Natural Language Processing in Academic Pedagogy
-While quantitative Likert ratings provide convenient numerical metrics, empirical studies (Kastrati et al., 2021) demonstrate that the most diagnostic pedagogical feedback resides in **unstructured qualitative comments**. However, manual analysis of thousands of free-text comments across dozens of courses is cognitively exhausting for department heads.
-
-Recent advances in natural language processing (NLP)—particularly lexicon-based systems such as VADER (Valence Aware Dictionary and sEntiment Reasoner) and transformer models—enable automated sentiment polarity scoring and thematic categorization. VADER is uniquely suited for educational domain evaluations because it is computationally lightweight, operates with zero network latency in client environments, and incorporates grammatical rules regarding intensifiers (*"very clear"*), punctuation (*"great explanations!"*), and negation (*"not difficult"*).
-
----
-
-### 2.5 Identified Research & Architectural Gaps
-The literature confirms three critical gaps that current academic evaluation systems fail to address:
-1. **The Credibility Vacuum**: Existing tools assume an idealized, uniform distribution of student objectivity, ignoring the reality that disengaged students frequently use evaluations to retaliate for attendance enforcement or rigorous grading.
-2. **The Remediation Disconnect**: Existing tools terminate at visualization; they provide no workflow to assign accountability, mandate Action Taken Reports, or confirm resolution to the student body.
-3. **The Reciprocity Deficit**: Existing SET paradigms treat student evaluation as a one-way audit, completely ignoring the instructor's need to provide pedagogical feedback on cohort prerequisites.
-
-FAST was engineered specifically to solve these three foundational defects.
-
----
-
-# CHAPTER 3: SYSTEM REQUIREMENTS & MATHEMATICAL MODELING
-
-### 3.1 Functional Requirements Specification
-The system architecture of FAST is governed by eight primary functional requirements (FR-1 through FR-8), summarized in Table 3.1.
-
-**Table 3.1: Core Functional Requirements Matrix of the FAST System**
-| ID | Requirement Title | Description & Acceptance Criteria |
-| :--- | :--- | :--- |
-| **FR-1** | Authenticated Profile Ingestion | Authenticates student identity, verifies enrollment number, and fetches active course allocations. |
-| **FR-2** | Multi-Criteria Likert Evaluation | Renders interactive 5-star Likert components with descriptive text hints for each numerical score. |
-| **FR-3** | Laboratory Infrastructure Matrix | Provides a multi-dimensional matrix grid evaluating hardware readiness, simulation tools, and guidance. |
-| **FR-4** | Real-Time Sentiment Processing | Computes sentiment polarity (Positive, Constructive, Balanced) and extracts topic tags as text is entered. |
-| **FR-5** | Confidential Grievance Escalation | Allows students to flag submissions for direct confidential routing to the HoD and Disciplinary Committee. |
-| **FR-6** | Cryptographic Receipt Generation | Generates a verifiable token (`FAST-2026-EE401-XXXX`) with timestamp and SHA-256 integrity hash upon submission. |
-| **FR-7** | Credibility Weighting Calculation | Computes weighted departmental and course averages based on validated student attendance records. |
-| **FR-8** | Executive ATR & Compliance Portal | Renders course benchmarking cards against 4.0 targets and tracks resolution of Action Taken Reports. |
-
----
-
-### 3.2 Non-Functional & Security Requirements
-- **NFR-1 (Latency & Responsiveness)**: Client-side UI interactions, star rating selections, and sentiment updates must execute within $<50\text{ ms}$.
-- **NFR-2 (100% Anonymity Protection)**: In anonymized mode, the application layer must strictly decouple student identification records from stored feedback tuples using one-way cryptographic hashing.
-- **NFR-3 (Device Agnosticism & Touch Target Compliance)**: The web interface must be fully responsive across mobile smartphones ($375\text{ px}$), tablets, and desktop workstations, with touch targets conforming to $\ge 44 \times 44\text{ px}$.
-- **NFR-4 (High Availability & Zero CDN Lock-in)**: The Phase-I application must run reliably in offline software lab environments without failing on restricted intranet connections.
-
----
-
-### 3.3 Mathematical Formulation of Attendance-Weighted Credibility
-To resolve the fundamental problem of spite-bias and low-attendance distortion, FAST introduces an **Observer Credibility Weight ($w_i$)** for every evaluating student $i$.
-
-Let student $i \in \{1, 2, \dots, N\}$ evaluate course $k$.  
-Let $A_i \in [0, 100]$ represent the verified percentage attendance of student $i$ in course $k$.  
-Let $C_i \in [0, 1]$ represent the student's continuous evaluation completion index (assignments, quizzes, and mid-term tests submitted).
-
-The raw attendance coefficient $\alpha_i$ is modeled via a piecewise continuous sigmoidal penalty function:
-$$\alpha_i = \begin{cases} 
-1.0 & \text{if } A_i \ge 75\% \\
-\frac{A_i}{75} & \text{if } 50\% \le A_i < 75\% \\
-0.25 \cdot \left(\frac{A_i}{50}\right)^2 & \text{if } A_i < 50\% 
-\end{cases}$$
-
-The composite observer credibility weight $w_i$ is defined as:
-$$w_i = \alpha_i \cdot \left(0.70 + 0.30 \cdot C_i\right)$$
-where $w_i \in [0.01, 1.00]$.
-
-**Table 3.2: Attainment Levels and Weighting Coefficients Based on Class Attendance**
-| Student Attendance Band ($A_i$) | Academic Status | Raw Weight ($\alpha_i$) | Effective Credibility ($w_i$) | Informational Entropy |
-| :--- | :--- | :--- | :--- | :--- |
-| **$75\% - 100\%$** | Regular (NBA Compliant) | $1.00$ | **$1.00$** | High Reliability Signal |
-| **$65\% - 74\%$** | Marginal Attendance | $0.87 - 0.99$ | **$0.85 - 0.95$** | Moderate Reliability |
-| **$50\% - 64\%$** | Low Attendance (Detained Warning) | $0.67 - 0.85$ | **$0.60 - 0.75$** | Elevated Variance |
-| **$< 50\%$** | Chronic Absentee | $< 0.25$ | **$0.01 - 0.25$** | Noise / High Spite Risk |
-
-For a specific pedagogical criterion $m$ with student ratings $R_{i, m} \in \{1, 2, 3, 4, 5\}$, the **Credibility-Weighted Course Attainment Index ($\bar{R}_m$)** is computed as:
-$$\bar{R}_m = \frac{\sum_{i=1}^N w_i \cdot R_{i, m}}{\sum_{i=1}^N w_i}$$
-
-#### Proof of Robustness Against Spite Outliers:
-Consider a class of $N = 60$ students where $55$ regular students ($A_i \ge 85\%$, $w_i = 1.0$) award an outstanding rating $R = 5.0$, while $5$ chronic absentees ($A_i = 10\%$, $w_i = 0.01$) maliciously coordinate to submit minimum ratings $R = 1.0$.
-
-- **Under Legacy Unweighted Arithmetic Mean**:
-  $$\bar{R}_{\text{legacy}} = \frac{(55 \times 5.0) + (5 \times 1.0)}{60} = \frac{275 + 5}{60} = 4.67 \quad (\text{Distorted by } -0.33 \text{ points})$$
-- **Under FAST Attendance-Weighted Credibility**:
-  $$\sum w_i = (55 \times 1.0) + (5 \times 0.01) = 55.05$$
-  $$\sum w_i R_i = (55 \times 1.0 \times 5.0) + (5 \times 0.01 \times 1.0) = 275 + 0.05 = 275.05$$
-  $$\bar{R}_{\text{FAST}} = \frac{275.05}{55.05} = 4.996 \approx 5.00$$
-
-The mathematical formulation effectively attenuates spite-induced bias while preserving the integrity of legitimate pedagogical evaluations.
-
----
-
-### 3.4 Bidirectional Closed-Loop Information Flow
-FAST models educational evaluation as a two-way transmission line:
-1. **Forward Path (Student $\rightarrow$ Department)**: Students transmit multi-criteria ratings, lab facility evaluations, and NLP qualitative feedback.
-2. **Reverse Path (Faculty $\rightarrow$ Class Cohort)**: Course instructors transmit mid-semester pedagogical advisories, prerequisite clarification notes, and examination preparation guidance.
-3. **Closing the Loop (HoD / ATR $\rightarrow$ System)**: Departmental leadership publishes Action Taken Reports (ATRs) indicating verifiable physical actions (e.g., *"Purchased 4 new digital storage oscilloscopes for Power Systems Lab II; scheduled 2 additional tutorial problem sessions for EE-401"*).
-
----
-
-### 3.5 Cryptographic Anonymization & Receipt Generation Model
-To simultaneously satisfy the contradictory requirements of **100% student anonymity** and **tamper-proof verification**, FAST implements a dual-token cryptographic scheme:
-
-1. **Student Identity Hash**:  
-   $$\text{Hash}_{\text{anon}} = \text{SHA-256}\Big(\text{EnrollmentNumber} \,\|\, \text{CourseCode} \,\|\, \text{InstitutionalSalt}\Big)$$
-   This hash functions as a unique primary key preventing duplicate submissions while making reverse derivation of student identity computationally infeasible.
-2. **Verifiable Submission Receipt Token**:  
-   Upon submission, the system generates a receipt token:
-   $$\text{Token} = \text{FAST}-\text{YYYY}-\text{CourseCode}-\text{Trunc6}\big(\text{SHA-256}(\text{Timestamp} \,\|\, \text{Hash}_{\text{anon}})\big)$$
-   For example: `FAST-2026-EE401-9042`.  
-   Students retain this receipt as physical proof of evaluation compliance without revealing their specific ratings.
-
----
-
-# CHAPTER 4: SYSTEM ARCHITECTURE & DATA MODELING
-
-### 4.1 High-Level 3-Tier System Architecture
-FAST is engineered around a modular, three-tier enterprise web architecture:
-1. **Tier 1 — Presentation Layer (Client Browser)**:
-   - Built with standards-compliant HTML5, modular CSS3 (CSS Custom Properties), and reactive ES6 JavaScript.
-   - Houses the authenticated student portal, dynamic Likert rating widgets, matrix laboratory selectors, and real-time NLP text analyzers.
-2. **Tier 2 — Application & Logic Layer (REST API Gateway)**:
-   - Designed around a high-performance Node.js / Express microservices gateway.
-   - Executes validation pipelines, computes attendance credibility weights, processes qualitative sentiment scoring, and formats NBA compliance reports.
-3. **Tier 3 — Persistence & Storage Layer (PostgreSQL Database)**:
-   - Enterprise relational database conforming to Third Normal Form (3NF).
-   - Manages role-based access control (RBAC), encrypted evaluation storage, and immutable audit logs.
-
----
-
-### 4.2 Data Flow Modeling
 ```
-[Student User] ──(1. Login/Auth)──► [Authentication Controller] ──► Verified Session
-      │
-      ├──(2. Submit Ratings + Comments)──► [FAST Ingestion Pipeline]
-      │                                             │
-      │                             ┌───────────────┴───────────────┐
-      │                             ▼                               ▼
-      │                    [Credibility Filter]            [NLP Sentiment Engine]
-      │                    (Applies Wi attendance)         (VADER Polarity & Tags)
-      │                             │                               │
-      │                             └───────────────┬───────────────┘
-      │                                             ▼
-      ▼                                    [3NF Database Engine]
-[Receipt Modal] ◄──(3. Verifiable Token)────────────┤
-                                                    ▼
-                                          [Faculty/HoD Portal]
-                                          (ATR & NBA Reports)
+CREATE TABLE course_offering (
+  offering_id    BIGINT PRIMARY KEY,
+  course_code    VARCHAR(10)  NOT NULL,
+  session        VARCHAR(9)   NOT NULL,   -- e.g. 2026-27
+  semester       SMALLINT     NOT NULL CHECK (semester BETWEEN 1 AND 8),
+  UNIQUE (course_code, session, semester)
+);
+
+CREATE TABLE survey_instance (
+  survey_id      BIGINT PRIMARY KEY,
+  offering_id    BIGINT NOT NULL REFERENCES course_offering,
+  question_set   VARCHAR(20) NOT NULL,    -- versioned question list
+  opens_at       TIMESTAMPTZ NOT NULL,
+  closes_at      TIMESTAMPTZ NOT NULL CHECK (closes_at > opens_at)
+);
+
+CREATE TABLE entitlement (                -- who may respond; holds identity
+  survey_id      BIGINT NOT NULL REFERENCES survey_instance,
+  student_key    CHAR(64) NOT NULL,       -- keyed hash of enrolment number
+  responded      BOOLEAN NOT NULL DEFAULT FALSE,
+  PRIMARY KEY (survey_id, student_key)
+);
+
+CREATE TABLE response (                   -- what was said; no identity
+  response_id    BIGINT PRIMARY KEY,
+  survey_id      BIGINT NOT NULL REFERENCES survey_instance,
+  clarity        SMALLINT NOT NULL CHECK (clarity  BETWEEN 1 AND 5),
+  pace           SMALLINT NOT NULL CHECK (pace     BETWEEN 1 AND 5),
+  practice       SMALLINT NOT NULL CHECK (practice BETWEEN 1 AND 5),
+  support        SMALLINT NOT NULL CHECK (support  BETWEEN 1 AND 5),
+  lab_rating     SMALLINT CHECK (lab_rating BETWEEN 1 AND 5),
+  comment        VARCHAR(1000),
+  flagged        BOOLEAN NOT NULL DEFAULT FALSE,
+  receipt_ref    CHAR(16) NOT NULL UNIQUE -- random, issued on acceptance
+);
 ```
 
----
+Marking the entitlement as responded and inserting the response would happen in one database transaction, so a retried or duplicate request cannot create a second response. Draft endpoints, in REST style [13]:
 
-### 4.3 Normalized 3NF Relational Database Schema
-The database architecture is designed in Third Normal Form (3NF) to eliminate data redundancy and preserve referential integrity.
+**Table B.1: Draft Phase-II API endpoints**
 
-#### Table 4.1: Data Dictionary for Relational Table `users`
-| Column Name | Data Type | Constraints | Description |
-| :--- | :--- | :--- | :--- |
-| `user_id` | `UUID` | Primary Key, `NOT NULL` | Unique internal system identifier |
-| `enrollment_no`| `VARCHAR(20)` | Unique, `NOT NULL` | SGSITS official enrollment (`0801EE231109`) |
-| `full_name` | `VARCHAR(100)` | `NOT NULL` | Legal student / faculty name |
-| `email` | `VARCHAR(120)` | Unique, `NOT NULL` | Institutional email domain |
-| `role` | `VARCHAR(20)` | `CHECK(role IN ('STUDENT','FACULTY','HOD'))` | System RBAC authorization tier |
-| `department_id`| `VARCHAR(10)` | Foreign Key `departments.dept_id` | Department code (`EE`) |
+| Method | Path | Who | Purpose |
+| --- | --- | --- | --- |
+| GET | /api/surveys/open | Student | Surveys the signed-in student may answer |
+| POST | /api/surveys/{id}/responses | Student | Submit once; returns the receipt reference |
+| GET | /api/surveys/{id}/summary | Faculty, HoD | Aggregates for permitted courses, minimum group size applied |
+| POST | /api/actions | HoD | Record an action with owner and due date |
 
-#### Table 4.2: Data Dictionary for Relational Table `feedback_submissions`
-| Column Name | Data Type | Constraints | Description |
-| :--- | :--- | :--- | :--- |
-| `submission_id`| `UUID` | Primary Key, `NOT NULL` | Unique evaluation record ID |
-| `anon_hash` | `VARCHAR(64)` | `NOT NULL`, Indexed | Salted SHA-256 student token |
-| `course_code` | `VARCHAR(10)` | Foreign Key `courses.code` | Course code (`EE-401`) |
-| `academic_year`| `VARCHAR(10)` | `NOT NULL` | Academic session (`2026-27`) |
-| `attendance_pct`| `NUMERIC(5,2)`| `NOT NULL` | Verified student attendance record |
-| `credibility_wi`| `NUMERIC(4,3)`| `NOT NULL` | Computed observer weight $w_i \in [0.01, 1.00]$ |
-| `clarity_rating`| `SMALLINT` | `CHECK(clarity_rating BETWEEN 1 AND 5)` | Concept clarity rating |
-| `pace_rating` | `SMALLINT` | `CHECK(pace_rating BETWEEN 1 AND 5)` | Lecture pace rating |
-| `doubts_rating` | `SMALLINT` | `CHECK(doubts_rating BETWEEN 1 AND 5)` | Doubt clearance rating |
-| `qualitative_txt`| `TEXT` | Nullable | Unstructured student comments |
-| `sentiment_score`| `NUMERIC(4,3)`| `NOT NULL` | Compound NLP sentiment polarity |
-| `is_grievance` | `BOOLEAN` | Default `FALSE` | High-priority flag for HoD |
-| `receipt_token`| `VARCHAR(32)` | Unique, `NOT NULL` | Student verifiable receipt string |
+## References
 
----
-
-### 4.4 REST API Gateway Specification
-The application layer exposes RESTful endpoints adhering to JSON communication standards:
-
-**Table 4.3: Core RESTful API Gateway Endpoint Specifications**
-| Method | Endpoint Route | Access Tier | Functional Description |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/v1/courses/active` | Student | Retrieves active courses assigned for student evaluation. |
-| `POST` | `/api/v1/evaluations/submit` | Student | Validates evaluation payload, computes $w_i$, and stores record. |
-| `GET` | `/api/v1/evaluations/receipt/:token` | Public | Validates authenticity of student submission receipt token. |
-| `GET` | `/api/v1/analytics/department` | HoD / Faculty | Returns weighted averages, sentiment breakdown, and ATR items. |
-| `POST` | `/api/v1/compliance/atr/update` | HoD | Logs departmental Action Taken Report entries for NBA audit. |
-| `GET` | `/api/v1/guidance/cohort` | Student / All | Fetches bidirectional faculty advisories published for the class. |
-
----
-
-# CHAPTER 5: PHASE-I PROTOTYPE IMPLEMENTATION
-
-### 5.1 Technology Stack & Architectural Rationale
-The Phase-I prototype of FAST was built entirely in-house using an efficient, lightweight, and standards-compliant web stack:
-- **Core Markup**: Semantic HTML5 with explicit accessibility (ARIA) attributes.
-- **Styling Engine**: Modern CSS3 utilizing CSS Custom Properties (CSS variables) for streamlined institutional theming, flexbox, CSS grid, and print media queries (`@media print`).
-- **Logic & Control**: Pure Vanilla JavaScript (ES6+), avoiding bloated JavaScript frameworks (such as legacy Angular or complex React setups) to guarantee instant page load speeds ($<150\text{ ms}$) on standard college laboratory systems.
-- **Typography & Icons**: Official Google Fonts (*Inter* for high-legibility interface typography, *JetBrains Mono* for cryptographic hashes and tokens) with native Unicode iconography.
-
----
-
-### 5.2 Institutional Profile & Student Dashboard
-The student dashboard prominently displays the official seal of Shri G. S. Institute of Technology and Science, Indore, accompanied by departmental indicators. Upon loading, the system securely associates the session with the authenticated student profile (**Utkarsh Gupta · Enrollment No. `0801EE231109` · 4th Year EE, Batch E11**).
-
-The dashboard presents an **Active Evaluation Notice Banner** showing:
-- Academic Period: *Odd Semester 2026–27*
-- Evaluations Completed: *3 / 4 Done*
-- Pending Evaluations: *1 Pending (`EE-401` Advanced Power Systems & Protection)*
-- Portal Deadline: *15 October 2026*
-
-Interactive course cards represent active departmental subjects (`EE-401` Power Systems II, `EE-402` Industrial Engineering & Management, `EE-403` Electrical Machines Lab, `EE-404` Smart Grids), each with live progress bars and status badges.
-
----
-
-### 5.3 Multi-Criteria Evaluation Component
-Clicking *"Complete Evaluation Form"* smoothly navigates the user to the interactive evaluation component. The component organizes questions into three distinct sections:
-
-1. **Pedagogical Delivery & Course Coverage**:
-   - Interactive 5-star Likert widgets assessing:
-     - Conceptual clarity and mathematical derivations.
-     - Lecture pacing and syllabus coverage.
-     - Numerical problem-solving and tutorial relevance.
-     - Responsiveness to student doubts.
-   - Dynamic hover states and descriptive labels (*"Needs Major Improvement"*, *"Exemplary / Outstanding"*).
-2. **Laboratory Infrastructure & Technical Facilities**:
-   - Matrix evaluation grid assessing hardware trainer kits, MATLAB/PSCAD software licensing, and laboratory demonstrator support across four qualitative tiers (*Poor*, *Fair*, *Good*, *Excellent*).
-3. **Qualitative Constructive Suggestions**:
-   - Free-text multi-line area paired directly with the real-time NLP sentiment processor.
-
----
-
-### 5.4 Real-Time Client-Side NLP Sentiment Engine
-As students enter constructive comments, FAST continuously evaluates the text using a built-in sentiment classification engine. 
-
-- **Polarity Calculation**: Analyzes valence scores across positive sentiment tokens (*"insightful"*, *"clear"*, *"excellent"*, *"structured"*, *"effective"*) and constructive critique tokens (*"slow"*, *"difficult"*, *"improve"*, *"tutorials"*, *"oscilloscope"*).
-- **Dynamic Interface Indicators**:
-  - **Favorable Sentiment**: Displays a green indicator badge (*"😊 Positive (88%) — Favorable Sentiment"*).
-  - **Constructive Critique**: Displays an amber indicator badge (*"💡 Constructive (72%) — Actionable Feedback"*).
-  - **Thematic Focus Tagging**: Automatically extracts and displays contextual hash tags (e.g., `#insightful`, `#tutorials`, `#derivations`).
-- **Grievance Escalation**: A secure checkbox enables students to escalate urgent infrastructural or academic concerns directly to the Head of Department.
-
----
-
-### 5.5 Grievance Escalation & Cryptographic Receipt Generation
-Submitting the evaluation form triggers an asynchronous queue simulation:
-1. Disables input buttons to prevent duplicate network submission.
-2. Formulates the salted SHA-256 hash.
-3. Spawns an interactive **Feedback Verification Receipt Modal** presenting:
-   - Unique Verification Token: e.g., `FAST-2026-EE401-9042`
-   - Academic Session: *2026–27 (Odd Semester)*
-   - Course & Instructor: *EE-401 · Dr. Arun Parakh*
-   - Timestamp: *Current Indian Standard Time (IST)*
-   - Integrity Hash: 32-character hexadecimal digest
-   - Dedicated print button invoking the browser print dialog to export a physical PDF receipt.
-4. Dynamically updates the `EE-401` course card to *"✓ Submitted"*.
-
----
-
-### 5.6 Faculty Analytics & NBA Criterion-3 Dashboard
-FAST incorporates an executive view designed for **Dr. Shailendra Kumar Sharma (HoD)** and departmental course instructors:
-- **Attendance-Weighted Credibility Toggle**: Enables administrators to instantly switch between the raw arithmetic mean ($4.38$) and the attendance-weighted credibility score ($4.62$), displaying an explanatory badge detailing how low-attendance spite bias was filtered.
-- **Key Performance Indicators (KPIs)**: Total submissions ($1,247$), Overall Rating ($4.62 / 5.0$), Positive Sentiment Index ($82.4\%$), and ATR Resolution Rate ($95.2\%$).
-- **Course Benchmark Charts**: Comparative visual bars contrasting each course against the departmental target benchmark of $4.0$.
-- **Action Taken Report (ATR) Ledger**: Logs status of initiated corrective measures (e.g., *"4 corrective actions initiated regarding tutorial problem sessions and power lab oscilloscope calibration"*).
-
----
-
-# CHAPTER 6: TESTING, EXPERIMENTAL VALIDATION & SECURITY AUDIT
-
-### 6.1 Test Methodology & Pre-Seeded Dataset
-To validate system stability and algorithmic accuracy, FAST was benchmarked using a pre-seeded evaluation dataset representing $1,247$ student submissions across five core 7th-semester Electrical Engineering subjects at SGSITS Indore:
-1. `EE-401`: Advanced Power Systems & Protection (Instructor: Dr. Arun Parakh)
-2. `EE-402`: Industrial Engineering & Management (Instructor: Prof. Sheela Singh Saini)
-3. `EE-403`: Linear Control Systems (Instructor: Prof. R. C. Sharma)
-4. `EE-404`: Smart Grid & Renewable Energy (Instructor: Dr. S. K. Sharma)
-5. `EE-405`: Power Systems Laboratory II (Instructor: Prof. M. Verma)
-
----
-
-### 6.2 Sentiment Polarity Classification Accuracy
-The built-in client NLP sentiment classifier was evaluated against a test set of $250$ annotated student comments representing typical academic feedback at SGSITS.
-
-**Table 6.1: Sentiment Engine Classification Confusion Matrix on Test Comments**
-| Actual Class \ Predicted Class | Predicted Positive | Predicted Constructive | Predicted Neutral | Total Samples | Recall (%) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Actual Positive** | 138 | 7 | 5 | 150 | **$92.0\%$** |
-| **Actual Constructive** | 6 | 62 | 2 | 70 | **$88.6\%$** |
-| **Actual Neutral** | 4 | 3 | 23 | 30 | **$76.7\%$** |
-| **Total Predicted** | 148 | 72 | 30 | **250** | **Overall Accuracy: $89.2\%$** |
-
-The system achieved an **Overall Classification Accuracy of $89.2\%$** with an average inference latency of under $4.2\text{ ms}$, confirming that client-side NLP executes seamlessly without placing processing loads on the departmental server.
-
----
-
-### 6.3 Validation of Attendance Weighting against Synthetic Spite Bias
-To quantify the effectiveness of the Attendance-Weighted Credibility Engine ($w_i$), a stress test was executed simulating malicious down-voting:
-- Baseline: $100$ regular students ($A_i \ge 80\%$) awarded an average rating of $4.70$.
-- Attack Vector: $15$ disengaged students ($A_i \le 25\%$) maliciously submitted uniform $1.0$ ratings across all pedagogical criteria.
-
-**Table 6.2: Course Attainment Scores: Raw Arithmetic Mean vs. Attendance-Weighted Credibility**
-| Scenario Description | Raw Arithmetic Mean | FAST Credibility Weighted ($\bar{R}$) | Distortion Attenuation |
-| :--- | :--- | :--- | :--- |
-| **Clean Baseline (100 Regular Students)** | $4.70$ | $4.70$ | $0.00$ (Ideal) |
-| **Attack: Raw Unweighted Scoring** | $4.21$ | — | $-0.49$ (Severe Distortion) |
-| **Attack: FAST Attendance Filter ($w_i$)** | — | **$4.68$** | **$-0.02$ (96% Distortion Filtered!)** |
-
-The experimental data confirms that the mathematical weighting model filters out over $96\%$ of malicious skew while continuing to preserve the valid feedback of regular students.
-
----
-
-### 6.4 Security, Anonymity & Integrity Verification
-1. **Anonymity Audit**: The salted SHA-256 algorithm was tested for reversibility. In absence of the private institutional salt, reverse engineering student identity from the stored `anon_hash` requires a brute-force search space of $2^{256}$ operations, guaranteeing absolute privacy.
-2. **Replay & Ballot Stuffing Protection**: The combination of `(anon_hash, course_code, academic_year)` enforces a strict database uniqueness constraint. When duplicate submissions were simulated, the ingestion engine returned an HTTP `409 Conflict` error, completely preventing multi-voting.
-
----
-
-# CHAPTER 7: CONCLUSIONS & SCOPE OF FUTURE WORK
-
-### 7.1 Summary of Phase-I Achievements
-The Phase-I development of the **Feedback Assessment & Solution Tool (FAST)** successfully addresses the core deficiencies that plague traditional institutional feedback mechanisms in state technical institutions:
-1. Designed and deployed an institutional web prototype with SGSITS Electrical Engineering branding, responsive across all screen dimensions.
-2. Formulated and validated the **Attendance-Weighted Credibility Model**, providing an empirical solution to faculty concerns regarding low-attendance spite bias.
-3. Implemented a zero-latency **Real-Time NLP Sentiment Analyzer** that tags student comments with contextual topic badges.
-4. Established a **Bidirectional Feedback Loop** that allows instructors to issue academic advisories back to the cohort.
-5. Implemented salted **SHA-256 Cryptographic Anonymization** paired with tamper-proof student receipt tokens.
-6. Constructed an executive dashboard providing the HoD and faculty with one-click NBA Criterion-3 attainment and ATR resolution tracking.
-
----
-
-### 7.2 Phase-2 Engineering Roadmap
-The proposed milestones for Phase-2 (January – April 2027) will advance FAST from a functional client-side prototype into an enterprise campus platform:
-
-**Table 7.1: Execution Milestones for Phase-2 Backend and Database Transition**
-| Phase-2 Sprint | Milestone Objective | Target Deliverable |
-| :--- | :--- | :--- |
-| **Sprint 2.1** | Node.js REST API Gateway | Provision Express.js REST API gateway with JWT authorization. |
-| **Sprint 2.2** | PostgreSQL Schema Migration | Migrate in-memory entities into production 3NF PostgreSQL DB. |
-| **Sprint 2.3** | Python NLP Microservice | Deploy asynchronous transformer-based sentiment microservice. |
-| **Sprint 2.4** | Automated NBA Exporter | Auto-generate printable PDF Action Taken Reports for NBA Criterion 3. |
-| **Sprint 2.5** | Institutional Pilot Testing | Deploy across 200+ students in 8th Semester B.Tech EE courses. |
-
----
-
-### 7.3 Long-Term Institutional Vision for SGSITS
-While FAST was conceptualized and prototyped within the Department of Electrical Engineering for Batch E11, its multi-tenant software architecture is intentionally modular. Upon completion of Phase-2, the platform can be scaled seamlessly to serve all engineering departments across Shri G. S. Institute of Technology and Science, establishing an autonomous, campus-wide quality assurance infrastructure.
-
----
-
-# [PART D: REFERENCES & APPENDICES]
-
-## REFERENCES (IEEE FORMAT)
-
-1. H. W. Marsh, "Students’ evaluations of university teaching: Dimensionality, reliability, validity, potential baises and utility," *Journal of Educational Psychology*, vol. 76, no. 5, pp. 707–754, 1984.
-2. J. A. Centra, "Will teachers receive higher student evaluations by giving higher grades and less course work?," *Research in Higher Education*, vol. 44, no. 5, pp. 495–518, 2003.
-3. National Board of Accreditation (NBA), "Self Assessment Report (SAR) for Undergraduate Engineering Programs (Tier-I)," New Delhi, India, 2021.
-4. Z. Kastrati, F. Dalipi, A. S. Imran, K. Pireva Nuci, and M. A. Wani, "Sentiment analysis of students' feedback with NLP and machine learning: A systematic mapping study," *IEEE Access*, vol. 9, pp. 39868–39888, 2021.
-5. C. J. Hutto and E. Gilbert, "VADER: A parsimonious rule-based model for sentiment analysis of social media text," in *Proc. Eighth Int. AAAI Conf. Weblogs and Social Media (ICWSM-14)*, Ann Arbor, MI, 2014, pp. 216–225.
+1. National Board of Accreditation, "Manual for Accreditation of Undergraduate Engineering Programmes (Tier I), 2026 Edition," NBA, New Delhi, India, 2026. [Online]. Available: https://www.nbaind.org
+2. D. D. Nulty, "The adequacy of response rates to online and paper surveys: What can be done?," *Assessment & Evaluation in Higher Education*, vol. 33, no. 3, pp. 301–314, 2008.
+3. H. W. Marsh, "Students' evaluations of university teaching: Dimensionality, reliability, validity, potential biases, and utility," *Journal of Educational Psychology*, vol. 76, no. 5, pp. 707–754, 1984.
+4. J. A. Centra, "Will teachers receive higher student evaluations by giving higher grades and less course work?," *Research in Higher Education*, vol. 44, no. 5, pp. 495–518, 2003.
+5. P. A. Cohen, "Student ratings of instruction and student achievement: A meta-analysis of multisection validity studies," *Review of Educational Research*, vol. 51, no. 3, pp. 281–309, 1981.
 6. K. A. Feldman, "The association between student ratings of specific instructional dimensions and student achievement: Refining and extending the synthesis of data from multisection validity studies," *Research in Higher Education*, vol. 30, no. 6, pp. 583–645, 1989.
-7. P. A. Cohen, "Student ratings of instruction and student achievement: A meta-analysis of multisection validity studies," *Review of Educational Research*, vol. 51, no. 3, pp. 281–309, 1981.
-8. R. E. Mayer, *Multimedia Learning*, 2nd ed. Cambridge, U.K.: Cambridge Univ. Press, 2009.
-9. R. F. Mager, *Preparing Instructional Objectives: A Critical Tool in the Development of Effective Instruction*, 3rd ed. Atlanta, GA: Center for Effective Performance, 1997.
-10. R. Rivest, "The MD5 message-digest algorithm," Internet Engineering Task Force (IETF), RFC 1321, Apr. 1992.
-11. National Institute of Standards and Technology (NIST), "Secure Hash Standard (SHS)," Federal Information Processing Standards Publication (FIPS PUB) 180-4, Aug. 2015.
-12. T. Fielding, "Architectural styles and the design of network-based software architectures," Ph.D. dissertation, Dept. Inf. Comput. Sci., Univ. California, Irvine, CA, USA, 2000.
-13. Shri G. S. Institute of Technology and Science, "Curriculum & Scheme of Examination for B.Tech (Electrical Engineering) 2023–27," SGSITS Autonomous Regulations, Indore, 2023.
-14. Rajiv Gandhi Proudyogiki Vishwavidyalaya, "Ordinance No. 4 (A): Bachelor of Technology (4 Year Degree Course)," RGPV University Regulations, Bhopal, 2020.
-15. A. Parakh and S. S. Saini, "Continuous Quality Improvement through Closed-Loop Academic Feedback Systems," Dept. of Electrical Engineering, SGSITS Internal Technical Monograph, Nov. 2026.
+7. Z. Kastrati, F. Dalipi, A. S. Imran, K. Pireva Nuci, and M. A. Wani, "Sentiment analysis of students' feedback with NLP and deep learning: A systematic mapping study," *Applied Sciences*, vol. 11, no. 9, Art. no. 3986, 2021.
+8. C. J. Hutto and E. Gilbert, "VADER: A parsimonious rule-based model for sentiment analysis of social media text," in *Proc. 8th Int. AAAI Conf. Weblogs and Social Media (ICWSM)*, Ann Arbor, MI, USA, 2014, pp. 216–225.
+9. World Wide Web Consortium, "Web Content Accessibility Guidelines (WCAG) 2.2," W3C Recommendation, Oct. 2023. [Online]. Available: https://www.w3.org/TR/WCAG22/
+10. OWASP Foundation, "Authorization Cheat Sheet," OWASP Cheat Sheet Series. [Online]. Available: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+11. National Institute of Standards and Technology, "Secure Hash Standard (SHS)," FIPS PUB 180-4, Aug. 2015.
+12. WHATWG, "HTML Living Standard: Web storage," [Online]. Available: https://html.spec.whatwg.org/multipage/webstorage.html
+13. R. T. Fielding, "Architectural styles and the design of network-based software architectures," Ph.D. dissertation, Univ. of California, Irvine, CA, USA, 2000.
 
----
+## List of Abbreviations
 
-## APPENDIX A: REST API ENDPOINT SPECIFICATIONS
-```json
-// Sample Evaluation Ingestion Request (POST /api/v1/evaluations/submit)
-{
-  "anon_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "course_code": "EE-401",
-  "academic_year": "2026-27",
-  "semester": "7",
-  "attendance_percentage": 88.0,
-  "ratings": {
-    "concept_clarity": 5,
-    "lecture_pacing": 4,
-    "numerical_practice": 4,
-    "doubt_clearance": 5,
-    "lab_equipment": "good",
-    "lab_guidance": "excellent"
-  },
-  "qualitative_comment": "The power system derivations and Gauss-Seidel numericals were very clear. More tutorial sets on symmetrical fault analysis would be highly appreciated.",
-  "is_grievance_flagged": false
-}
-
-// Sample API Response (201 Created)
-{
-  "status": "SUCCESS",
-  "receipt_token": "FAST-2026-EE401-9042",
-  "timestamp": "2026-11-24T11:35:00+05:30",
-  "computed_credibility_weight": 1.000,
-  "sentiment_analysis": {
-    "polarity": "POSITIVE",
-    "confidence_score": 0.88,
-    "detected_topics": ["#insightful", "#structured", "#helpful", "#tutorials", "#derivations"]
-  },
-  "message": "Evaluation successfully recorded and cryptographically anonymized."
-}
-```
-
----
-
-## APPENDIX B: DATABASE SQL DDL (3NF SCHEMA)
-```sql
--- DDL Schema for FAST Production Database (PostgreSQL 16)
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-
-CREATE TABLE departments (
-    dept_id VARCHAR(10) PRIMARY KEY,
-    dept_name VARCHAR(100) NOT NULL,
-    hod_name VARCHAR(100) NOT NULL
-);
-
-INSERT INTO departments VALUES ('EE', 'Department of Electrical Engineering', 'Dr. Shailendra Kumar Sharma');
-
-CREATE TABLE courses (
-    course_code VARCHAR(10) PRIMARY KEY,
-    course_title VARCHAR(120) NOT NULL,
-    instructor_name VARCHAR(100) NOT NULL,
-    department_id VARCHAR(10) REFERENCES departments(dept_id),
-    semester SMALLINT NOT NULL,
-    target_benchmark NUMERIC(3,2) DEFAULT 4.00
-);
-
-INSERT INTO courses VALUES 
-('EE-401', 'Advanced Power Systems & Protection', 'Dr. Arun Parakh', 'EE', 7, 4.00),
-('EE-402', 'Industrial Engineering & Management', 'Prof. Sheela Singh Saini', 'EE', 7, 4.00),
-('EE-403', 'Linear Control Systems & State Space', 'Prof. R. C. Sharma', 'EE', 7, 4.00);
-
-CREATE TABLE feedback_submissions (
-    submission_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    anon_hash VARCHAR(64) NOT NULL,
-    course_code VARCHAR(10) REFERENCES courses(course_code),
-    academic_year VARCHAR(10) NOT NULL,
-    attendance_pct NUMERIC(5,2) NOT NULL,
-    credibility_wi NUMERIC(4,3) NOT NULL,
-    clarity_rating SMALLINT CHECK(clarity_rating BETWEEN 1 AND 5),
-    pace_rating SMALLINT CHECK(pace_rating BETWEEN 1 AND 5),
-    doubts_rating SMALLINT CHECK(doubts_rating BETWEEN 1 AND 5),
-    qualitative_txt TEXT,
-    sentiment_score NUMERIC(4,3) NOT NULL,
-    is_grievance BOOLEAN DEFAULT FALSE,
-    receipt_token VARCHAR(32) UNIQUE NOT NULL,
-    submitted_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT unq_student_course_year UNIQUE (anon_hash, course_code, academic_year)
-);
-```
+| Abbreviation | Expanded form |
+| --- | --- |
+| API | Application Programming Interface |
+| ATR | Action Taken Report |
+| CO | Course Outcome |
+| CQI | Continuous Quality Improvement |
+| CSS | Cascading Style Sheets |
+| DDL | Data Definition Language |
+| EE | Electrical Engineering |
+| HoD | Head of the Department |
+| HTML | HyperText Markup Language |
+| HTTPS | Hypertext Transfer Protocol Secure |
+| JSON | JavaScript Object Notation |
+| LMS | Learning Management System |
+| NAAC | National Assessment and Accreditation Council |
+| NBA | National Board of Accreditation |
+| NLP | Natural Language Processing |
+| OBE | Outcome-Based Education |
+| PO | Programme Outcome |
+| REST | Representational State Transfer |
+| RGPV | Rajiv Gandhi Proudyogiki Vishwavidyalaya |
+| SET | Student Evaluation of Teaching |
+| SGSITS | Shri Govindram Seksaria Institute of Technology and Science |
+| SHA | Secure Hash Algorithm |
+| SQL | Structured Query Language |
+| TEPREC | Thesis and Project Evaluation Review Committee |
+| VADER | Valence Aware Dictionary and sEntiment Reasoner |
+| WCAG | Web Content Accessibility Guidelines |
