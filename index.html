@@ -3,123 +3,496 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>FAST | Course Feedback</title>
+    <title>SGSITS MPOnline ERP · FAST Course Feedback</title>
     <link rel="icon" href="sgsits_logo.png" type="image/png">
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="app-header">
-        <div class="brand-section">
-            <img src="sgsits_logo.png" alt="SGSITS seal" width="52" height="52" class="brand-logo">
-            <div class="brand-titles">
-                <h1>FAST <span class="brand-badge">Project demo</span></h1>
-                <p>SGSITS Indore · Electrical Engineering</p>
+    <a class="skip-link visually-hidden" href="#mainContent">Skip to main content</a>
+
+    <!-- ==================== STAGE 0: SGSITS ERP LOGIN GATE ==================== -->
+    <section id="loginView" class="login-shell" aria-labelledby="loginTitle">
+        <div class="login-backdrop" aria-hidden="true"></div>
+        <div class="login-card">
+            <header class="login-brand-bar">
+                <img src="sgsits_logo.png" alt="SGSITS Indore seal" width="56" height="56" class="brand-logo">
+                <div>
+                    <span class="erp-kicker">Shri G. S. Institute of Technology &amp; Science, Indore</span>
+                    <h1 id="loginTitle" class="erp-brand-title">SGSITS – MPOnline ERP Solution</h1>
+                    <p class="erp-sub">Session 2026–27 · Department of Electrical Engineering · Integrated FAST Portal</p>
+                </div>
+            </header>
+
+            <div class="login-grid">
+                <form id="loginForm" class="login-form" aria-labelledby="signInHeading">
+                    <div class="login-form-head">
+                        <h2 id="signInHeading">Portal Sign In</h2>
+                        <p>Sign in with your university ID or pick a demo role on the right.</p>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="loginId">Enrollment / Employee ID</label>
+                        <input id="loginId" name="userId" type="text" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" value="0801EE231024" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-row">
+                            <input id="loginPassword" name="password" type="password" autocomplete="current-password" value="sgsits-demo" required>
+                            <button type="button" class="button subtle-toggle pwd-toggle" id="togglePasswordBtn" aria-pressed="false" aria-label="Show password">Show</button>
+                        </div>
+                    </div>
+
+                    <p class="form-error" id="loginError" role="alert" hidden></p>
+                    <button type="submit" class="button primary full-width" id="loginSubmitBtn">Sign In to ERP</button>
+                    <p class="login-footnote">UI prototype for Phase-I Major Project (Batch E11). No live institutional server or real credentials are connected.</p>
+                </form>
+
+                <aside class="demo-roles-box" aria-label="Quick demo logins">
+                    <h3>One-Click Demo Logins</h3>
+                    <p class="field-help">Explore how the same ERP portal adapts for Student, Faculty Guide, and HoD views:</p>
+                    <div class="role-card-list">
+                        <button type="button" class="role-login-btn" data-role-login="student">
+                            <span class="role-pill student">Student</span>
+                            <strong>Ayush Malviya</strong>
+                            <span>0801EE231024 · VII Sem B.Tech EE</span>
+                        </button>
+                        <button type="button" class="role-login-btn" data-role-login="faculty1">
+                            <span class="role-pill faculty">Faculty Guide</span>
+                            <strong>Dr. Arun Parakh</strong>
+                            <span>EED-FAC-01 · Associate Professor</span>
+                        </button>
+                        <button type="button" class="role-login-btn" data-role-login="faculty2">
+                            <span class="role-pill faculty">Faculty Co-Guide</span>
+                            <strong>Prof. Sheela Singh Saini</strong>
+                            <span>EED-FAC-02 · Assistant Professor</span>
+                        </button>
+                        <button type="button" class="role-login-btn" data-role-login="hod">
+                            <span class="role-pill hod">HoD · Admin</span>
+                            <strong>Dr. Shailendra Kumar Sharma</strong>
+                            <span>EED-HOD-01 · Professor &amp; Head</span>
+                        </button>
+                    </div>
+                </aside>
             </div>
         </div>
-        <nav class="header-center-tabs" aria-label="Portal views">
-            <button type="button" class="view-tab-btn" data-view="student" aria-pressed="true">Student View</button>
-            <button type="button" class="view-tab-btn" data-view="analytics" aria-pressed="false">Feedback Summary</button>
-        </nav>
-    </header>
+    </section>
 
-    <main class="app-container" id="main" tabindex="-1">
-        <noscript><p class="notice">Enable JavaScript to use the FAST demo.</p></noscript>
-        <p class="notice" id="storageStatus" aria-live="polite" hidden></p>
-
-        <section id="studentView" aria-labelledby="studentTitle">
-            <div class="notice-banner">
-                <div>
-                    <h2 id="studentTitle" tabindex="-1">Course feedback</h2>
-                    <p>Try a sample evaluation. Drafts, submissions, and review flags stay in this browser. Use sample comments without personal details.</p>
+    <!-- ==================== STAGE 1: LOGGED-IN ERP WORKSPACE ==================== -->
+    <div id="erpShell" class="erp-shell" hidden>
+        <header class="erp-topbar">
+            <div class="topbar-left">
+                <button type="button" class="topbar-icon-btn mobile-menu-btn" id="sidebarToggleBtn" aria-expanded="false" aria-controls="erpSidebar" aria-label="Toggle ERP navigation menu">☰</button>
+                <img src="sgsits_logo.png" alt="SGSITS Indore seal" width="38" height="38" class="brand-logo small">
+                <div class="topbar-titles">
+                    <span class="topbar-lime-title">SGSITS – MPOnline ERP Solution</span>
+                    <span class="topbar-sub">Electrical Engineering · <span id="topbarRoleText">Student Portal</span></span>
                 </div>
-                <p class="notice-meta" id="completion" aria-live="polite">0 of 3 submitted</p>
             </div>
-            <div class="cards-grid" id="courseCards"></div>
 
-            <section class="feedback-form-container" id="feedbackSection" aria-labelledby="formTitle" hidden>
-                <header class="form-header-banner">
-                    <h2 id="formTitle" tabindex="-1">Course evaluation</h2>
-                    <p>Choose one score for each teaching question.</p>
-                </header>
-                <form id="feedbackForm" class="form-body">
-                    <div class="form-section">
-                        <h3>Teaching quality</h3>
-                        <p class="field-help" id="ratingScale">1 means needs improvement. 5 means excellent.</p>
-                        <div id="ratingFields"></div>
-                    </div>
+            <div class="topbar-right">
+                <span class="topbar-chip" title="Academic Session">Session 2026–27</span>
+                <button type="button" class="button ghost-header compact" id="resetDemoBtn">Reset Demo</button>
+                <button type="button" class="topbar-user-pill" id="switchRoleBtn" title="Return to portal login to switch user">
+                    <span class="user-avatar-sm" id="topbarAvatar">AM</span>
+                    <span class="user-meta-col">
+                        <strong id="topbarUserName">Ayush Malviya</strong>
+                        <small id="topbarUserId">0801EE231024</small>
+                    </span>
+                </button>
+                <button type="button" class="button ghost-header compact" id="logoutBtn">Logout</button>
+            </div>
+        </header>
 
-                    <div class="form-section" id="labSection" hidden>
-                        <h3>Laboratory facilities</h3>
-                        <label class="field-label" for="labRating">Equipment and lab guidance (optional)</label>
-                        <select id="labRating" name="labRating">
-                            <option value="">Choose a rating</option>
-                            <option value="1">1 · Needs improvement</option>
-                            <option value="2">2 · Below expectations</option>
-                            <option value="3">3 · Satisfactory</option>
-                            <option value="4">4 · Very good</option>
-                            <option value="5">5 · Excellent</option>
-                        </select>
-                    </div>
-
-                    <div class="form-section">
-                        <label class="field-label" for="comment">Suggestions (optional)</label>
-                        <textarea id="comment" name="comment" rows="4" maxlength="1000" placeholder="What worked well, or what could improve?"></textarea>
-                        <p id="sentiment" class="field-help" aria-live="polite">Keyword preview will appear here.</p>
-                        <label class="check-label">
-                            <input type="checkbox" name="flagged">
-                            Mark for review in this demo
-                        </label>
-                    </div>
-
-                    <p class="form-status" id="formStatus" aria-live="polite"></p>
-                    <div class="form-footer-actions">
-                        <button class="button secondary" type="button" id="saveDraft">Save Draft</button>
-                        <button class="button primary" type="submit" id="submitFeedback">Submit Feedback</button>
-                    </div>
-                </form>
-            </section>
-        </section>
-
-        <section id="analyticsView" aria-labelledby="analyticsTitle" hidden>
-            <div class="notice-banner">
-                <div>
-                    <h2 id="analyticsTitle" tabindex="-1">Feedback summary</h2>
-                    <p>Results from feedback submitted in this browser.</p>
+        <div class="erp-body">
+            <!-- Left MPOnline ERP Sidebar -->
+            <aside id="erpSidebar" class="erp-sidebar" aria-label="ERP Sidebar Navigation">
+                <div class="sidebar-session-head">
+                    <span>Current Session: <strong>2026–27</strong></span>
+                    <span class="sidebar-role-tag" id="sidebarRoleBadge">STUDENT</span>
                 </div>
-                <button class="button secondary" id="printSummary" type="button">Print Summary</button>
-            </div>
-            <div class="kpi-grid">
-                <div class="kpi-card"><span>Submitted</span><strong id="totalSubmitted">0</strong></div>
-                <div class="kpi-card"><span>Average teaching score</span><strong id="overallScore">—</strong></div>
-                <div class="kpi-card"><span>Marked for review</span><strong id="flaggedCount">0</strong></div>
-            </div>
-            <div class="chart-card">
-                <h3>Teaching scores by course</h3>
-                <p class="field-help">Each score is the mean of the four teaching questions.</p>
-                <ul class="course-scores" id="courseScores"></ul>
-            </div>
-        </section>
-    </main>
+                <nav class="sidebar-nav" id="sidebarMenu" aria-label="College ERP modules"></nav>
+                <div class="sidebar-foot-note">
+                    <strong>Prototype Note:</strong>
+                    <span>Only <em>Dashboard</em>, <em>Course Feedback (FAST)</em>, and <em>Notice Board</em> are active for the Phase-I demo. Greyed ERP links stay locked.</span>
+                </div>
+            </aside>
 
-    <dialog class="receipt-dialog" id="receiptDialog" aria-labelledby="receiptTitle">
+            <!-- Main ERP Content Workspace -->
+            <main id="mainContent" class="erp-main" tabindex="-1">
+                <div class="notice warning-banner" id="storageStatus" aria-live="polite" hidden>
+                    <p id="storageMessage"></p>
+                    <button type="button" class="button secondary" id="repairStorageBtn">Clear Saved Data</button>
+                </div>
+
+                <!-- 1. ERP DASHBOARD PANEL (Shared structure adapted per role) -->
+                <section id="panelDashboard" class="erp-panel" aria-labelledby="dashHeading" hidden></section>
+
+                <!-- 2. STUDENT: COURSE FEEDBACK (FAST) MODULE -->
+                <section id="panelStudentFast" class="erp-panel" aria-labelledby="studentFastHeading" hidden>
+                    <div class="module-hero">
+                        <div>
+                            <span class="module-eyebrow">FAST Module · Odd Semester 2026–27</span>
+                            <h1 id="studentFastHeading" tabindex="-1">Course Feedback &amp; Evaluation</h1>
+                            <p>Submit structured teaching ratings and optional feedback. Drafts, receipts, and flags persist locally in this browser; student IDs are stripped from Faculty aggregate views.</p>
+                        </div>
+                        <div class="hero-metrics">
+                            <div class="hero-stat-box">
+                                <span>Submitted</span>
+                                <strong class="tabular" id="completion" aria-live="polite">0 of 3 submitted</strong>
+                            </div>
+                            <div class="hero-stat-box">
+                                <span>Remaining</span>
+                                <strong class="tabular" id="pendingStat">3 Pending</strong>
+                            </div>
+                            <div class="hero-stat-box">
+                                <span>Review Flags</span>
+                                <strong class="tabular" id="flagStat">0 Marked</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cards-grid" id="courseCards"></div>
+
+                    <!-- Evaluation Form -->
+                    <section class="erp-card feedback-form-container" id="feedbackSection" aria-labelledby="formTitle" hidden>
+                        <header class="form-header-banner">
+                            <div class="form-header-row">
+                                <div>
+                                    <span class="eyebrow-tag" id="formCourseTag">Course Evaluation</span>
+                                    <h2 id="formTitle" tabindex="-1">Course evaluation</h2>
+                                    <p>Rate all four teaching dimensions from 1 (Needs improvement) to 5 (Excellent).</p>
+                                </div>
+                                <button type="button" class="button ghost-header" id="closeFormBtn" aria-label="Close evaluation form">Close</button>
+                            </div>
+                        </header>
+
+                        <form id="feedbackForm" class="form-body">
+                            <div class="form-section">
+                                <div class="section-head-bar">
+                                    <div>
+                                        <h3>Teaching Quality Matrix</h3>
+                                        <p class="field-help" id="ratingScale">1 = Needs improvement · 2 = Below expectations · 3 = Satisfactory · 4 = Very good · 5 = Excellent</p>
+                                    </div>
+                                    <span class="live-score-chip tabular" id="liveFormAverage" aria-live="polite">Score preview: 0/4 rated</span>
+                                </div>
+                                <div id="ratingFields"></div>
+                            </div>
+
+                            <div class="form-section" id="labSection" hidden>
+                                <h3>Laboratory &amp; Project Facilities</h3>
+                                <label class="field-label" for="labRating">Hardware equipment, lab readiness and guidance (optional)</label>
+                                <select id="labRating" name="labRating">
+                                    <option value="">Choose a rating</option>
+                                    <option value="1">1 · Needs improvement</option>
+                                    <option value="2">2 · Below expectations</option>
+                                    <option value="3">3 · Satisfactory</option>
+                                    <option value="4">4 · Very good</option>
+                                    <option value="5">5 · Excellent</option>
+                                </select>
+                            </div>
+
+                            <div class="form-section">
+                                <label class="field-label" for="comment">Qualitative Suggestions (optional)</label>
+                                <p class="field-help" id="commentHelp">Try e.g. "Clear explanations. More practice examples would help." Avoid personal names or private details.</p>
+                                <textarea id="comment" name="comment" rows="4" maxlength="1000" aria-describedby="commentHelp sentiment" placeholder="Share constructive feedback on lectures, pace, tutorials, or lab setups..."></textarea>
+
+                                <div class="preview-meta-row">
+                                    <p id="sentiment" class="sentiment-badge neutral" aria-live="polite">Keyword preview will appear here.</p>
+                                    <span class="aid-note">English keyword aid · not a trained classifier</span>
+                                </div>
+
+                                <label class="check-label">
+                                    <input type="checkbox" name="flagged">
+                                    <span>Mark for confidential departmental review <small class="check-hint">(routes issue flag to HoD ATR Desk in this demo)</small></span>
+                                </label>
+                            </div>
+
+                            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                            <div class="form-footer-actions">
+                                <button class="button secondary" type="button" id="saveDraft">Save Draft</button>
+                                <button class="button primary" type="submit" id="submitFeedback">Submit Feedback</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Student's Own Submitted Summary -->
+                    <section class="erp-card section-card" aria-labelledby="studentSummaryTitle">
+                        <div class="card-header-strip">
+                            <div>
+                                <h2 id="studentSummaryTitle">My Submitted Feedback &amp; Receipts</h2>
+                                <p class="field-help">Computed strictly from evaluations you submitted in this browser.</p>
+                            </div>
+                            <button class="button secondary" id="printStudentSummaryBtn" type="button">Print Summary</button>
+                        </div>
+                        <div class="kpi-grid compact-kpi">
+                            <div class="kpi-card"><span class="kpi-label">Submitted</span><strong class="kpi-value tabular" id="totalSubmitted">0</strong></div>
+                            <div class="kpi-card"><span class="kpi-label">Mean Score Given</span><strong class="kpi-value tabular" id="overallScore">—</strong></div>
+                            <div class="kpi-card"><span class="kpi-label">Flagged for Review</span><strong class="kpi-value tabular" id="flaggedCount">0</strong></div>
+                        </div>
+                        <ul class="course-scores" id="studentCourseScores"></ul>
+                    </section>
+                </section>
+
+                <!-- 3. FACULTY: FAST COURSE INSIGHTS & CREDIBILITY SIMULATOR -->
+                <section id="panelFacultyFast" class="erp-panel" aria-labelledby="facultyFastHeading" hidden>
+                    <div class="module-hero">
+                        <div>
+                            <span class="module-eyebrow">Faculty View · Prototype Simulation</span>
+                            <h1 id="facultyFastHeading" tabindex="-1">FAST · Course Analytics &amp; Credibility Model</h1>
+                            <p>Displays anonymized class aggregates without student identifiers. Use the Credibility Simulator below to compare unweighted means against Equations (3.2)–(3.4).</p>
+                        </div>
+                        <div class="hero-actions-col">
+                            <span class="anonymity-badge">Student IDs Stripped</span>
+                            <button class="button secondary" id="printFacultyBtn" type="button">Print Course Report</button>
+                        </div>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <span class="kpi-label">Course Raw Mean</span>
+                            <strong class="kpi-value tabular" id="facRawKpi">4.22 / 5</strong>
+                            <span class="kpi-sub">Sample + local browser data</span>
+                        </div>
+                        <div class="kpi-card accent-emerald">
+                            <span class="kpi-label">Weighted Credibility Index</span>
+                            <strong class="kpi-value tabular" id="facWeightedKpi">4.61 / 5</strong>
+                            <span class="kpi-sub">Continuous α<sub>i</sub>, w<sub>i</sub> model</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">Model Delta</span>
+                            <strong class="kpi-value tabular" id="facDeltaKpi">+0.39</strong>
+                            <span class="kpi-sub">Requires Phase-II validation</span>
+                        </div>
+                    </div>
+
+                    <section class="erp-card section-card credibility-card" aria-labelledby="credibilityTitle">
+                        <div class="card-header-strip">
+                            <div>
+                                <div class="panel-heading-group">
+                                    <span class="preview-chip">Simulation preview · Analytical model</span>
+                                    <h2 id="credibilityTitle">Attendance-Weighted Credibility Simulator (Eqs. 3.2–3.4)</h2>
+                                </div>
+                                <p class="field-help">Computes w<sub>i</sub> = max(0.01, α<sub>i</sub>(0.70 + 0.30 C<sub>i</sub>)). Stated limitation: low attendance can also result from poor teaching, so raw and weighted means always appear side by side.</p>
+                            </div>
+                        </div>
+
+                        <div class="preset-row" role="group" aria-label="Analytical scenario presets">
+                            <button type="button" class="button preset-btn is-active" id="presetSec65">Report Sec. 6.5 (100 @ 4.7 vs 15 @ 1.0)</button>
+                            <button type="button" class="button preset-btn" id="presetSec34">Report Sec. 3.4 (55 @ 5.0 vs 5 @ 1.0)</button>
+                            <button type="button" class="button preset-btn" id="presetLocal">Blend Student Submissions</button>
+                        </div>
+
+                        <div class="sim-grid">
+                            <div class="sim-controls">
+                                <div class="slider-group">
+                                    <div class="slider-label-row">
+                                        <label for="simLowAtt">Low-engagement group attendance A<sub>B</sub></label>
+                                        <strong class="tabular" id="simLowAttVal">25%</strong>
+                                    </div>
+                                    <input type="range" id="simLowAtt" min="0" max="100" step="5" value="25">
+                                </div>
+
+                                <div class="slider-group">
+                                    <div class="slider-label-row">
+                                        <label for="simCoursework">Coursework participation C<sub>i</sub></label>
+                                        <strong class="tabular" id="simCourseworkVal">1.00</strong>
+                                    </div>
+                                    <input type="range" id="simCoursework" min="0" max="1" step="0.1" value="1">
+                                </div>
+
+                                <div class="slider-group">
+                                    <div class="slider-label-row">
+                                        <label for="simHighAtt">High-engagement group attendance A<sub>A</sub></label>
+                                        <strong class="tabular" id="simHighAttVal">85%</strong>
+                                    </div>
+                                    <input type="range" id="simHighAtt" min="50" max="100" step="5" value="85">
+                                </div>
+                            </div>
+
+                            <div class="sim-readouts" aria-live="polite">
+                                <div class="sim-metric">
+                                    <span>Raw Mean (Unweighted)</span>
+                                    <strong class="tabular" id="simRawMean">4.22 / 5</strong>
+                                </div>
+                                <div class="sim-metric highlight">
+                                    <span>Weighted Credibility Index</span>
+                                    <strong class="tabular" id="simWeightedMean">4.61 / 5</strong>
+                                </div>
+                                <div class="sim-metric">
+                                    <span>Group B Coeff α<sub>B</sub> / Weight w<sub>B</sub></span>
+                                    <strong class="tabular" id="simWeightReadout">α = 0.167 · w = 0.167</strong>
+                                </div>
+                                <p class="sim-delta tabular" id="simDeltaNote"></p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="erp-card section-card" aria-labelledby="facCourseTableHeading">
+                        <div class="card-header-strip">
+                            <div>
+                                <h2 id="facCourseTableHeading">EED Course Dimension Breakdown (Illustrative Demo Data)</h2>
+                                <p class="field-help">Combines positive synthetic baseline fixtures with any local submissions from the Student session.</p>
+                            </div>
+                            <span class="local-chip">Zero Student PII</span>
+                        </div>
+                        <ul class="course-scores" id="facultyCourseBreakdown"></ul>
+                    </section>
+                </section>
+
+                <!-- 4. HoD: COMPLIANCE, ATR & NBA CRITERION-3 DESK -->
+                <section id="panelHodFast" class="erp-panel" aria-labelledby="hodFastHeading" hidden>
+                    <div class="module-hero">
+                        <div>
+                            <span class="module-eyebrow">HoD &amp; Coordinator View · EED Compliance</span>
+                            <h1 id="hodFastHeading" tabindex="-1">FAST · Action Taken Report (ATR) &amp; NBA Desk</h1>
+                            <p>Reviews confidential flags submitted in the portal, tracks departmental corrective actions, and closes the feedback loop back to the student Notice Board.</p>
+                        </div>
+                        <div class="hero-actions-col">
+                            <button class="button secondary" id="printHodBtn" type="button">Print ATR / NBA Summary</button>
+                        </div>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><span class="kpi-label">Department Courses</span><strong class="kpi-value tabular">3</strong><span class="kpi-sub">Active Odd-Sem sample</span></div>
+                        <div class="kpi-card"><span class="kpi-label">Local Flagged Queue</span><strong class="kpi-value tabular" id="hodFlaggedCount">0</strong><span class="kpi-sub">Flagged by Student view</span></div>
+                        <div class="kpi-card accent-emerald"><span class="kpi-label">Published ATR Items</span><strong class="kpi-value tabular" id="hodResolvedCount">1</strong><span class="kpi-sub">Visible on Notice Board</span></div>
+                    </div>
+
+                    <section class="erp-card section-card" aria-labelledby="atrQueueHeading">
+                        <div class="card-header-strip">
+                            <div>
+                                <div class="panel-heading-group">
+                                    <span class="preview-chip">Closed-Loop Workflow</span>
+                                    <h2 id="atrQueueHeading">Departmental Review &amp; Action Taken Queue</h2>
+                                </div>
+                                <p class="field-help">Every evaluation flagged in the Student portal appears here without exposing student identity.</p>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="atr-table">
+                                <caption class="visually-hidden">Action Taken Report queue</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Course</th>
+                                        <th scope="col">Observation / Source</th>
+                                        <th scope="col">Departmental Action</th>
+                                        <th scope="col">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="hodAtrTableBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="erp-card section-card" aria-labelledby="atrComposeHeading">
+                        <div class="card-header-strip">
+                            <div>
+                                <h2 id="atrComposeHeading">Record Corrective Action (Publishes to ERP Notice Board)</h2>
+                                <p class="field-help">Demonstrates closing the control loop: departmental action becomes visible to students.</p>
+                            </div>
+                        </div>
+                        <form id="hodActionForm" class="inline-form-grid">
+                            <div class="field-group">
+                                <label for="atrCourseSelect">Subject</label>
+                                <select id="atrCourseSelect" name="courseCode">
+                                    <option value="EE42602T">EE42602T · Electrical &amp; Hybrid Vehicles</option>
+                                    <option value="EE42703T">EE42703T · Smart Grid: Structure &amp; Control</option>
+                                    <option value="EE42498P">EE42498P · Major Project Phase I</option>
+                                </select>
+                            </div>
+                            <div class="field-group span-2">
+                                <label for="atrActionInput">Corrective Action Taken</label>
+                                <input id="atrActionInput" name="actionText" type="text" maxlength="220" placeholder="e.g., Added extra numerical tutorial sheet & scheduled Friday doubt session." required>
+                            </div>
+                            <div class="form-actions-end">
+                                <button type="submit" class="button primary">Publish ATR Update</button>
+                            </div>
+                        </form>
+                        <p class="form-status" id="hodActionStatus" role="status" aria-live="polite"></p>
+                    </section>
+                </section>
+
+                <!-- 5. SHARED: ERP NOTICE BOARD & CLASS ADVISORIES -->
+                <section id="panelNotices" class="erp-panel" aria-labelledby="noticesHeading" hidden>
+                    <div class="module-hero">
+                        <div>
+                            <span class="module-eyebrow">SGSITS ERP · Closed-Loop Feed</span>
+                            <h1 id="noticesHeading" tabindex="-1">Notice Board &amp; Faculty Advisories</h1>
+                            <p>Central feed uniting departmental announcements, faculty preparation advisories, and closed-loop Action Taken notices.</p>
+                        </div>
+                    </div>
+
+                    <!-- Faculty Advisory Composer (visible only to Faculty & HoD roles) -->
+                    <section class="erp-card section-card" id="advisoryComposerCard" aria-labelledby="advisoryComposeHeading" hidden>
+                        <div class="card-header-strip">
+                            <div>
+                                <h2 id="advisoryComposeHeading">Post Faculty-to-Class Advisory</h2>
+                                <p class="field-help">Posts directly to the Student ERP Notice Board in this browser session (FR-12 bidirectional path).</p>
+                            </div>
+                        </div>
+                        <form id="facultyAdvisoryForm" class="inline-form-grid">
+                            <div class="field-group">
+                                <label for="advCourseSelect">Course</label>
+                                <select id="advCourseSelect" name="courseCode">
+                                    <option value="EE42602T">EE42602T · Electrical &amp; Hybrid Vehicles</option>
+                                    <option value="EE42703T">EE42703T · Smart Grid: Structure &amp; Control</option>
+                                    <option value="EE42498P">EE42498P · Major Project Phase I</option>
+                                </select>
+                            </div>
+                            <div class="field-group span-2">
+                                <label for="advMessageInput">Advisory / Preparation Note</label>
+                                <input id="advMessageInput" name="message" type="text" maxlength="240" placeholder="e.g., Review regenerative braking equations before Wednesday tutorial." required>
+                            </div>
+                            <div class="form-actions-end">
+                                <button type="submit" class="button primary">Post Advisory</button>
+                            </div>
+                        </form>
+                        <p class="form-status" id="facultyAdvisoryStatus" role="status" aria-live="polite"></p>
+                    </section>
+
+                    <div class="notice-feed" id="noticeFeedList"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <dialog class="receipt-dialog" id="receiptDialog" closedby="any" aria-labelledby="receiptTitle">
         <div class="form-header-banner">
-            <h2 id="receiptTitle">Submission receipt</h2>
-            <p>Saved in this browser</p>
+            <h1 id="receiptTitle" class="dialog-heading">Submission Receipt</h1>
+            <p>Saved locally in SGSITS FAST Demo</p>
         </div>
         <div class="receipt-body">
             <dl class="receipt-box">
                 <dt>Course</dt><dd id="receiptCourse"></dd>
-                <dt>Reference</dt><dd id="receiptReference"></dd>
+                <dt>Reference</dt><dd id="receiptReference" class="mono"></dd>
                 <dt>Submitted</dt><dd id="receiptDate"></dd>
-                <dt>Teaching score</dt><dd id="receiptScore"></dd>
-                <dt id="receiptLabLabel" hidden>Lab rating</dt><dd id="receiptLab" hidden></dd>
+                <dt>Teaching score</dt><dd id="receiptScore" class="tabular"></dd>
+                <dt id="receiptLabLabel" hidden>Lab / Project rating</dt><dd id="receiptLab" hidden class="tabular"></dd>
                 <dt>Marked for review</dt><dd id="receiptFlag"></dd>
             </dl>
             <div class="form-footer-actions">
                 <button class="button secondary" type="button" id="printReceipt">Print Receipt</button>
                 <form method="dialog"><button class="button primary" type="submit" autofocus>Close</button></form>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Reset Confirmation Modal -->
+    <dialog class="receipt-dialog" id="resetDialog" aria-labelledby="resetTitle">
+        <div class="form-header-banner">
+            <h1 id="resetTitle" class="dialog-heading">Reset Demo Data?</h1>
+            <p>Clears feedback drafts, submissions, custom advisories, and ATR actions in this browser</p>
+        </div>
+        <div class="receipt-body">
+            <p class="dialog-copy">All saved browser records under <code>fast-demo-v1:*</code> will be cleared cleanly back to initial state.</p>
+            <div class="form-footer-actions">
+                <form method="dialog" id="resetForm">
+                    <button class="button secondary" type="submit" value="cancel" autofocus>Cancel</button>
+                    <button class="button danger" type="submit" value="confirm">Reset Data</button>
+                </form>
             </div>
         </div>
     </dialog>
@@ -130,11 +503,15 @@
                 <span class="course-code-tag"></span>
                 <span class="status-pill pending"></span>
             </div>
-            <h3 class="course-name"></h3>
-            <button type="button" class="button primary course-action"></button>
+            <div class="course-card-body">
+                <h3 class="course-name"></h3>
+                <p class="course-meta"></p>
+            </div>
+            <div class="course-card-foot">
+                <span class="course-score-preview tabular">Not evaluated yet</span>
+                <button type="button" class="button primary course-action"></button>
+            </div>
         </article>
     </template>
-
-    <footer class="app-footer">FAST · Feedback Assessment &amp; Solution Tool · Batch E11</footer>
 </body>
 </html>

@@ -1,13 +1,23 @@
 {
-  "date": "2026-12-07T20:41:17.844Z",
+  "date": "2026-12-10T10:12:59.077Z",
   "results": [
     {
-      "name": "Fresh profile shows three pending courses",
+      "name": "ERP login gate displays Ayush Malviya and EED faculty/HoD demo roles",
       "pass": true,
-      "detail": "0 of 3 submitted | Pending,Pending,Pending"
+      "detail": ""
     },
     {
-      "name": "Optional lab rating appears only for EE-403",
+      "name": "Student ERP Dashboard shows Ayush Malviya, VII-Sem EE subjects, and locked non-FAST ERP links",
+      "pass": true,
+      "detail": "locked=11"
+    },
+    {
+      "name": "FAST module opens from ERP sidebar showing 0 of 3 submitted",
+      "pass": true,
+      "detail": "0 of 3 submitted"
+    },
+    {
+      "name": "Optional lab/project rating appears only for EE42498P",
       "pass": true,
       "detail": ""
     },
@@ -17,12 +27,12 @@
       "detail": ""
     },
     {
-      "name": "Saved draft is restored after reload",
+      "name": "ERP session and saved draft survive page reload",
       "pass": true,
       "detail": "5,4"
     },
     {
-      "name": "Keyword preview for the sample comment",
+      "name": "Keyword preview for sample comment returns Mixed",
       "pass": true,
       "detail": "Keyword preview · Mixed · clear, more"
     },
@@ -32,39 +42,59 @@
       "detail": "4.00 / 5"
     },
     {
-      "name": "Receipt reference follows FAST-<course>-<time> pattern",
+      "name": "Receipt reference follows FAST-EE42602T-<time> pattern",
       "pass": true,
-      "detail": "FAST-EE-401-MXDQJOLT"
+      "detail": "FAST-EE42602T-MXHEF881"
     },
     {
-      "name": "Same receipt reference after reload, form not reopened",
+      "name": "Same receipt reference persists after reload; form stays locked",
       "pass": true,
-      "detail": "FAST-EE-401-MXDQJOLT"
+      "detail": "FAST-EE42602T-MXHEF881"
     },
     {
-      "name": "EE-403 receipt shows score 4.50 / 5 and lab rating 5 / 5",
-      "pass": true,
-      "detail": "5 / 5"
-    },
-    {
-      "name": "Summary: 2 submitted, mean 4.25 / 5, 1 marked for review",
+      "name": "Student summary shows 2 submitted, 4.25 / 5 mean, EE42498P lab 5 / 5, and 1 review flag",
       "pass": true,
       "detail": "2 | 4.25 / 5 | 1"
     },
     {
-      "name": "Keyword preview: 8 sample phrases give the expected label",
+      "name": "FAST acronym skips pace warning cleanly",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "Invalid saved record shows a warning and disables course actions",
+      "name": "All 11 sample keyword phrases return expected preview labels",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "No horizontal scrolling at 320 px width",
+      "name": "Faculty Insights strips student IDs and matches Sec. 6.5 (4.22 -> 4.61) & Sec. 3.4 (4.67 -> 4.99)",
       "pass": true,
-      "detail": "overflow 0 px"
+      "detail": "4.22 / 5->4.61 / 5 | 4.67 / 5->4.99 / 5"
+    },
+    {
+      "name": "Faculty publishes class advisory to ERP Notice Board",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Closed-loop verified: Student Notice Board shows both Faculty Advisory and HoD ATR Action",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reset Demo clears local records back to 0 of 3 submitted",
+      "pass": true,
+      "detail": "0 of 3 submitted"
+    },
+    {
+      "name": "Malformed storage record warns cleanly and recovers via Clear Saved Data",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "No horizontal scrolling at 320 px mobile viewport and zero runtime errors",
+      "pass": true,
+      "detail": "overflow=0px, errors=0"
     }
   ],
   "phraseRows": [
@@ -81,9 +111,27 @@
       "pass": true
     },
     {
+      "text": "FAST is helpful",
+      "expect": "Positive",
+      "out": "Keyword preview · Positive · helpful",
+      "pass": true
+    },
+    {
       "text": "The lectures were not helpful",
       "expect": "Constructive",
-      "out": "Keyword preview · Constructive · helpful",
+      "out": "Keyword preview · Constructive · not helpful",
+      "pass": true
+    },
+    {
+      "text": "Not confusing at all",
+      "expect": "Positive",
+      "out": "Keyword preview · Positive · not confusing",
+      "pass": true
+    },
+    {
+      "text": "It wasn't bad",
+      "expect": "Positive",
+      "out": "Keyword preview · Positive · not bad",
       "pass": true
     },
     {
@@ -101,7 +149,7 @@
     {
       "text": "It wasn't useful",
       "expect": "Constructive",
-      "out": "Keyword preview · Constructive · useful",
+      "out": "Keyword preview · Constructive · not useful",
       "pass": true
     },
     {
@@ -116,5 +164,6 @@
       "out": "Keyword preview will appear here.",
       "pass": true
     }
-  ]
+  ],
+  "runtimeErrors": []
 }
