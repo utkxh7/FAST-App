@@ -13,13 +13,13 @@ Department of Electrical Engineering, Shri G. S. Institute of Technology and Sci
 
 ## Abstract
 
-Student feedback is a required input to continuous quality improvement under outcome-based education, and accreditation frameworks expect a department to show how feedback leads to action. In many departments, feedback is still collected on paper or through general-purpose online forms. The results are exported to spreadsheets, students do not see what happened to their comments, and the same form is used for every course without any link to the teaching questions the department wants to improve.
+Student feedback is a required input to continuous quality improvement under outcome-based education, and accreditation frameworks expect a department to show how feedback leads to action. In many departments, feedback is collected on paper or through isolated forms: results sit in static spreadsheets, students never see what happened to their suggestions, and uncontextualized aggregate scores lack traceability back to departmental action.
 
-This report presents Phase-I of FAST (Feedback Assessment & Solution Tool), a course feedback system planned for the Department of Electrical Engineering, SGSITS Indore. The project treats feedback as a closed loop: a feedback form acts as the sensor, faculty and the Head of Department act as the controller, and changes to teaching close the loop.
+This report presents Phase-I of FAST (Feedback Assessment & Solution Tool), an integrated course feedback and closed-loop action system designed for the Department of Electrical Engineering, SGSITS Indore. Treating academic feedback as a control loop, the evaluation form acts as the sensor, faculty and the Head of Department act as the controller, and published advisories and syllabus interventions close the loop.
 
-The Phase-I deliverable is a working browser demonstration built with HTML, CSS and JavaScript only. A student chooses one of three sample courses and rates four teaching questions on a 1–5 scale. A laboratory course also offers an optional lab rating. The student can add a comment, which a small keyword preview labels as Positive, Constructive or Mixed, and can mark the evaluation for review. Drafts and submissions are saved in the browser's local storage. Each submission receives a receipt with a stable reference, and a summary view shows the number of submissions, the mean teaching score per course and the number of evaluations marked for review. Thirteen automated browser checks, including eight keyword-preview phrases and the score calculations, passed on the final build.
+The Phase-I deliverable is a dependency-free browser application implemented in HTML, CSS and JavaScript and embedded inside an authentic SGSITS–MPOnline ERP portal shell. A demo login bar supports four roles—Student (Ayush Malviya), two faculty project guides (Dr. Arun Parakh and Prof. Sheela Singh Saini), and Head of Department (Dr. Shailendra Kumar Sharma)—alongside locked non-FAST legacy ERP links. Students evaluate three active VII-Semester Electrical Engineering courses (EE42602T, EE42703T, EE42498P, with an optional lab/project rating for EE42498P), save recoverable drafts, inspect a deterministic negation-aware keyword preview (skipping uppercase FAST), and receive a persistent printable receipt stored under localStorage. Faculty Insights strips student identifiers and provides an interactive Equations (3.2)–(3.4) Credibility Simulator plus Notice Board advisories, while the HoD desk closes flagged Action Taken Report items back to the Student Notice Board. Nineteen automated Edge checks, including eleven keyword phrases and simulator benchmarks, passed on the final build.
 
-The report also sets out the features planned for Phase-II and labels them as proposed: institutional sign-in, server-side storage with one response per eligible student, an attendance-weighted credibility index, anonymised receipts, a restricted review workflow for flagged comments, and action tracking for accreditation reports. The weighting model is specified and evaluated analytically only; it has not been tested on real feedback and its assumptions must be validated before use.
+Features requiring live institutional deployment are explicitly marked as proposed for Phase-II: server-side authentication and duplicate enforcement across devices, anonymised response tables with salted SHA-256 entitlements, minimum group-size suppression, empirical validation of credibility weighting, and evaluated sentiment classification.
 
 ## Chapter 1: Introduction
 
@@ -74,19 +74,20 @@ The analogy is a design aid, not a quantitative model: the department sets the r
 
 #### 1.6.1 Implemented in Phase-I
 
-- A single-page browser demo in HTML, CSS and JavaScript, with no build step, framework or server-side code.
-- Three sample courses: EE-401 Microprocessors, Operating Systems & Embedded Architectures; EE-402 Linear Control Systems & State Space; EE-403 Electrical Machines & Drives Laboratory.
-- Four required teaching ratings, an optional lab rating for EE-403, an optional comment of up to 1,000 characters and a review mark.
-- Drafts and one submission per course stored in the browser's local storage, a stable receipt reference and a printable summary.
-- A keyword preview that labels comments as Positive, Constructive or Mixed using two short word lists with simple negation handling.
+- An SGSITS–MPOnline ERP portal shell built in plain HTML, CSS and JavaScript with no build step, framework or external runtime dependencies.
+- A role-switched ERP login gate supporting Student (Ayush Malviya, 0801EE231024), Faculty Guides (Dr. Arun Parakh, Prof. Sheela Singh Saini) and HoD (Dr. Shailendra Kumar Sharma), alongside cleanly locked legacy ERP sidebar links.
+- Three active VII-Semester Electrical Engineering courses in FAST—EE42602T Electrical and Hybrid Vehicles; EE42703T Smart Grid: Structure, Monitoring & Control; EE42498P Major Project Phase I (Lab & Viva)—plus read-only semester curriculum summaries on the Student Dashboard.
+- Four required teaching ratings using accessible 1–5 segmented controls, an optional Lab & Viva rating for EE42498P, an optional comment (up to 1,000 characters), a review flag, recoverable drafts, deterministic `FAST-<course>-<time>` receipts and a Reset Demo dialog.
+- A negation-aware keyword preview (`Positive`, `Constructive`, `Mixed`, or `No matching terms`) handling explicit negations within two preceding tokens and skipping uppercase `FAST`.
+- UI prototypes for Faculty Insights (stripping student identifiers, with an interactive Equations (3.2)–(3.4) Credibility Simulator over illustrative baseline cohorts) and a shared ERP Notice Board where Faculty advisories and HoD Action Taken Report (ATR) updates close back to the Student portal.
 
 #### 1.6.2 Not implemented in Phase-I (proposed)
 
-- Sign-in, student eligibility, server storage and protection against duplicate submissions across devices.
-- Attendance-weighted credibility, salted hashing, anonymous receipts and faculty or HoD views.
-- Routing of flagged comments, faculty advisories to students and Action Taken Report (ATR) tracking.
+- Live institutional Single Sign-On, MPOnline student database verification, server-side storage and cross-device duplicate enforcement.
+- Cryptographic token anonymisation (salted hashing), restricted human moderation queues, minimum respondent thresholds and audit logs.
+- Empirical pilot testing of credibility weighting against real class data and formal precision/recall evaluation of an ML sentiment classifier on consented multilingual comments.
 
-Because all data stays in one browser, the demo must only be used with sample comments. It is not suitable for collecting real student feedback.
+Because all Phase-I persistence lives inside one browser via `localStorage` and uses illustrative demo profiles/cohorts, it is intended for workflow validation and demonstration—never for real confidential student grading or live grievance intake.
 
 ### 1.7 Organisation of the Report
 
@@ -117,18 +118,18 @@ Table 2.1 compares these approaches with the FAST Phase-I demo and with the feat
 | Feature | Paper forms | Online form | LMS survey | FAST Phase-I demo | FAST proposed (Phase-II) |
 | --- | --- | --- | --- | --- | --- |
 | Results available | Weeks | At once | At once | At once, one browser | At once, department-wide |
-| Linked to enrolment | No | No | Yes | No (sample courses) | Yes |
-| One response per student | Manual | Optional, needs login | Yes | Per browser only | Yes, enforced on server |
-| Comment analysis | None | None | None | Keyword preview | Evaluated classifier, human review |
-| Credibility weighting | No | No | No | No | Proposed, to be validated |
-| Action tracking (ATR) | Manual | Manual | Manual | No | Yes |
+| Linked to enrolment | No | No | Yes | Simulated ERP persona (local) | Yes (verified SSO) |
+| One response per student | Manual | Optional, needs login | Yes | Per browser origin | Yes, enforced on server |
+| Comment analysis | None | None | None | Negation-aware keyword preview | Evaluated classifier, human review |
+| Credibility weighting | No | No | No | Interactive simulator only | Proposed, to be validated |
+| Action tracking (ATR) | Manual | Manual | Manual | Local Notice Board / ATR UI | Yes (audit-logged) |
 | Cost | Printing | Free | Part of LMS | Free | In-house hosting |
 
 ### 2.4 Text Analysis of Student Comments
 
 Written comments often explain the reasons behind ratings, but reading every comment by hand is slow. A systematic mapping study by Kastrati et al. reviewed sentiment analysis of student feedback using natural language processing and deep learning, and noted the need for domain-specific datasets and evaluation [7]. Lexicon-based tools such as VADER assign sentiment using a rated word list plus rules for negation, intensifiers and punctuation [8]. VADER was developed and validated on social-media text, so its accuracy on Indian student feedback, including Hindi or mixed-language comments, would need to be measured before it is relied on.
 
-The Phase-I keyword preview in FAST is much simpler than VADER. It checks a comment against two short English word lists and is used only to show the idea. No accuracy figure is claimed for it.
+The Phase-I keyword preview in FAST is much simpler than VADER. It evaluates tokenized English text against curated positive and improvement sets with explicit two-word negation checks while skipping uppercase `FAST`. It demonstrates deterministic client previews without claiming ML classification accuracy.
 
 ### 2.5 Research Gaps
 
@@ -136,7 +137,7 @@ The Phase-I keyword preview in FAST is much simpler than VADER. It checks a comm
 2. **Action tracking.** Common tools stop at charts. They do not record who will act on a finding, by when, and whether the action helped.
 3. **Two-way communication.** Common tools do not let faculty reply to a class about preparation or prerequisites.
 
-FAST is designed to address these gaps in stages. Phase-I demonstrates the student workflow; Phase-II is planned to add the server, weighting study and action tracking.
+FAST is designed to address these gaps in stages. Phase-I demonstrates the end-to-end ERP portal UI—student forms, faculty credibility simulation and Notice Board ATR tracking—in one browser; Phase-II adds server persistence, pilot weighting validation and departmental workflow governance.
 
 ## Chapter 3: Requirements and Proposed Models
 
@@ -150,16 +151,16 @@ Table 3.1 lists the functional requirements and shows which are met by the Phase
 | --- | --- | --- |
 | FR-1 | List the courses open for feedback and show each course's status. | Implemented (sample courses) |
 | FR-2 | Collect four required teaching ratings on a 1–5 scale with clear labels. | Implemented |
-| FR-3 | Collect an optional laboratory rating for laboratory courses. | Implemented (EE-403) |
-| FR-4 | Accept an optional comment and show a preview of its tone. | Implemented (keyword preview) |
+| FR-3 | Collect an optional laboratory/project rating for practical courses. | Implemented (EE42498P) |
+| FR-4 | Accept an optional comment and show a preview of its tone. | Implemented (negation preview) |
 | FR-5 | Save a draft and resume it later. | Implemented (same browser) |
 | FR-6 | Accept one submission per student per course and issue a stable receipt. | Partly: one per course per browser |
-| FR-7 | Summarise submissions: count, mean scores and review marks. | Implemented (local data) |
-| FR-8 | Authenticate students and check eligibility for each survey. | Proposed |
-| FR-9 | Compute an attendance-weighted index alongside the raw mean. | Proposed |
-| FR-10 | Route flagged comments to a restricted human review. | Proposed |
-| FR-11 | Record actions taken, with owner, due date and outcome, for ATR reports. | Proposed |
-| FR-12 | Let faculty publish advisories to a class. | Proposed |
+| FR-7 | Summarise submissions: count, mean scores and review marks. | Implemented (Student & Faculty views) |
+| FR-8 | Authenticate users and verify eligibility for each survey. | UI demo gate; server auth Proposed |
+| FR-9 | Compute an attendance-weighted index alongside the raw mean. | Simulator UI; validation Proposed |
+| FR-10 | Route flagged comments to a restricted human review. | HoD ATR table UI; queue Proposed |
+| FR-11 | Record actions taken, with owner, due date and outcome, for ATR reports. | Local Notice Board UI; DB Proposed |
+| FR-12 | Let faculty publish advisories to a class. | Local Notice Board UI; push Proposed |
 
 ### 3.2 Non-Functional Requirements
 
@@ -178,7 +179,7 @@ The course score is the score of that course's submission, and the overall avera
 
 ### 3.4 Proposed Attendance-Weighted Credibility Index
 
-This section describes a model proposed for Phase-II. It is not part of the Phase-I demo, and it rests on an assumption that has not been tested: that responses from students with very low attendance are less informative about teaching. A student may also stop attending *because* the teaching is poor, in which case down-weighting their response would hide a real problem. The index is therefore intended to be reported next to the raw mean, never in place of it, and only after validation and departmental approval.
+This section specifies the analytical weighting model intended for Phase-II validation. While the Phase-I Faculty Insights view includes an interactive browser simulator demonstrating these equations over synthetic presets, the model rests on an assumption that has not yet been tested on live departmental surveys: that responses from students with very low attendance are less informative about teaching. A student may also stop attending *because* the teaching is poor, in which case down-weighting their response would hide a real problem. The index is therefore reported next to the raw mean, never in place of it, pending formal validation and departmental approval.
 
 For student i in a course, let A<sub>i</sub> be the attendance percentage and C<sub>i</sub> the share of continuous-evaluation work submitted (0 to 1). The attendance coefficient is:
 
@@ -232,23 +233,23 @@ The Phase-I demo is a static web page. All logic runs in the browser, and the on
 
 **Figure 4.1: Phase-I client-side architecture**
 
-- `index.html` holds the two views (Student View and Feedback Summary), the form, a native `<dialog>` element for the receipt and a template for course cards.
-- `style.css` defines the layout with system fonts, print rules for the receipt and the summary, and a layout that reflows at 320 px.
-- `app.js` holds the course and question lists, validates saved records, saves drafts and submissions, computes the summary and runs the keyword preview.
+- `index.html` (517 lines) implements the SGSITS–MPOnline ERP login gate, role-adapted ERP topbar and sidebar, Student Dashboard, Student FAST view, Faculty Insights and Credibility Simulator, HoD ATR Desk, Notice Board panel, and native `<dialog>` elements for receipts and demo reset.
+- `style.css` (1,132 lines) defines the MPOnline dark-charcoal/lime palette, locked legacy menu states, segmented 1–5 rating pills, print rules for receipts and summaries, and responsive reflow down to 320 px.
+- `app.js` (1,198 lines) centralises ERP personas, VII-Semester EE courses and presets in a `CONFIG` object, validates stored records, evaluates the negation-aware keyword preview and Equations (3.2)–(3.4) simulator, and coordinates closed-loop advisories and ATR updates.
 
 ### 4.2 Record States
 
-Each course has at most one stored record. Figure 4.2 shows the three possible states and the actions that move between them.
+Each active course (`EE42602T`, `EE42703T` and `EE42498P`) has at most one stored evaluation record per browser. Figure 4.2 shows the three states and the transitions between them.
 
 ![Figure 4.2: States of a course feedback record in the demo](report-build/figures/fig_states.png)
 
 **Figure 4.2: States of a course feedback record in the demo**
 
-A draft may have missing ratings. A submission must have all four ratings, which the browser enforces with required radio buttons. Once a course is submitted, its card opens the receipt instead of the form, so the same browser cannot submit that course twice.
+A draft may have missing ratings. A submission must have all four teaching ratings, enforced via required `radiogroup` controls. Once a course is submitted, its button switches to View Receipt instead of reopening the form, preventing duplicate writes in the same browser until Reset Demo clears storage.
 
 ### 4.3 Local Data Model
 
-Records are stored as JSON strings under the key `fast-demo-v1:<course code>`. Table 4.1 lists the fields. When the page loads, every record is checked. If any record is malformed, the demo shows a warning and disables the course buttons instead of using bad data.
+Evaluations are stored as JSON strings under `fast-demo-v1:<course code>`, while the signed-in ERP persona, faculty advisories and HoD ATR actions use `fast-erp-session-v1`, `fast-demo-v1:advisories` and `fast-demo-v1:atr`. Table 4.1 lists the feedback fields. On load, every record is parsed defensively; malformed JSON displays a recovery banner and allows Reset / Clear Saved Data without crashing.
 
 **Table 4.1: Fields of a stored feedback record**
 
@@ -256,7 +257,7 @@ Records are stored as JSON strings under the key `fast-demo-v1:<course code>`. T
 | --- | --- | --- |
 | status | text | "draft" or "submitted" |
 | ratings | object | clarity, pace, practice, support: each 1–5; null allowed only in a draft |
-| labRating | number or null | 1–5 for EE-403 if given, otherwise null |
+| labRating | number or null | 1–5 for EE42498P if given, otherwise null |
 | comment | text | Trimmed, at most 1,000 characters |
 | flagged | true/false | Marked for review in the demo |
 | reference | text | Submitted records only: FAST-<course>-<time in base 36> |
@@ -276,97 +277,120 @@ The choice of server framework and database will be made at the start of Phase-I
 
 ### 5.1 Technology
 
-- **Markup:** semantic HTML with labelled form controls, fieldsets and legends for rating groups, live regions for status messages and a native `<dialog>` for the receipt.
-- **Styling:** plain CSS with custom properties, system fonts, print rules and a layout that reflows at 320 px. No external fonts or frameworks are loaded.
-- **Logic:** about 300 lines of plain JavaScript in strict mode, with no libraries or build tools.
-- **Running the demo:** `python -m http.server 3000 --bind 127.0.0.1` in the project folder, then opening http://127.0.0.1:3000 in a browser.
+- **Markup:** 517 lines of semantic HTML hosting the ERP login gate, role-adapted sidebar, radiogroup evaluation controls, accessible live regions and native `<dialog>` elements for receipts and reset confirmation.
+- **Styling:** 1,132 lines of vanilla CSS with custom properties, SGSITS–MPOnline charcoal/lime branding, system fonts, print stylesheets and responsive reflow at 320 px—zero external frameworks or CDN fonts.
+- **Logic:** 1,198 lines of strict-mode JavaScript structured around a declarative `CONFIG` object defining personas, courses, simulator presets and keyword lexicons.
+- **Running the demo:** `python -m http.server 3000 --bind 127.0.0.1` in the project folder, then opening `http://127.0.0.1:3000` in a modern browser.
 
-### 5.2 Student View
+### 5.2 ERP Login Gate and Student Portal
 
-The Student View lists the three sample courses as cards (Figure 5.1). Each card shows the course code, title and a status of Pending, Draft saved or Submitted, and its button reads Start Evaluation, Resume Draft or View Receipt. A counter shows how many of the three courses have been submitted.
+Opening the application presents the SGSITS – MPOnline ERP Solution login gate (Figure 5.1) with credential inputs, a password visibility toggle and four instant demo role cards: Student (**Ayush Malviya**, `0801EE231024`), Faculty Project Guides (**Dr. Arun Parakh**, `EED-FAC-01` and **Prof. Sheela Singh Saini**, `EED-FAC-02`), and HoD (**Dr. Shailendra Kumar Sharma**, `EED-HOD-01`).
 
-![Figure 5.1: Student View with three pending sample courses](report-build/figures/fig_dashboard.png)
+![Figure 5.1: SGSITS – MPOnline ERP login gate with Ayush Malviya and EED Faculty/HoD demo cards](report-build/figures/fig_login.png)
 
-**Figure 5.1: Student View with three pending sample courses**
+**Figure 5.1: SGSITS – MPOnline ERP login gate with Ayush Malviya and EED Faculty/HoD demo cards**
+
+Signing in as Ayush Malviya opens the VII-Semester Electrical Engineering ERP Dashboard (Figure 5.2). Sidebar navigation mirrors the live college portal: **Dashboard**, **Course Feedback (FAST)** and **Notice Board** operate live, whereas 11 legacy ERP modules (`My Profile`, `Fees`, `Rebranching`, `Class Timetable`, `Apply Leave`, `Visitor Book`, `Examinations`, `Training & Placements`, `Student Support`, `Value Added Course`, `TLP`) remain visibly locked with `disabled` semantics.
+
+![Figure 5.2: Student ERP Dashboard showing Ayush Malviya, VII-Sem subject progress, and locked legacy links](report-build/figures/fig_dashboard.png)
+
+**Figure 5.2: Student ERP Dashboard showing Ayush Malviya, VII-Sem subject progress, and locked legacy links**
+
+Opening **Course Feedback (FAST)** displays the three evaluable subjects (`EE42602T` Electrical and Hybrid Vehicles; `EE42703T` Smart Grid: Structure, Monitoring & Control; and `EE42498P` Major Project Phase I (Lab & Viva)) with Pending, Draft saved or Submitted badges and a live completion counter (`0 of 3 submitted`).
 
 ### 5.3 Evaluation Form
 
-Opening a course shows the evaluation form (Figure 5.2). Each of the four teaching questions is a group of five labelled radio buttons, with no default answer: Clarity of explanations; Pace of the lessons or practical sessions; Quality of examples and practice; and Help with questions and doubts. For EE-403 only, an optional lab rating is shown as a drop-down list. The form ends with an optional comment box, the keyword preview, the review check box and the Save Draft and Submit Feedback buttons.
+Selecting a course opens the evaluation form (Figure 5.3). Each of the four teaching criteria—Clarity of explanations, Pace of the lessons or practical sessions, Quality of examples and practice, and Help with questions and doubts—uses a five-button segmented pill scale (`1` to `5`) with tactile focus states and no pre-selected default. For `EE42498P` (Major Project Phase I) only, an optional `1–5` Lab & Viva rating drop-down appears. An optional comment field (up to 1,000 characters), the live keyword preview badge, the review flag checkbox and the Save Draft / Submit Feedback controls complete the form.
 
-![Figure 5.2: Evaluation form for EE-401 with ratings 5, 4, 3 and 4 and a sample comment](report-build/figures/fig_form.png)
+![Figure 5.3: Evaluation form for EE42602T with segmented 1–5 ratings (5, 4, 3, 4) and mixed keyword preview](report-build/figures/fig_form.png)
 
-**Figure 5.2: Evaluation form for EE-401 with ratings 5, 4, 3 and 4 and a sample comment**
+**Figure 5.3: Evaluation form for EE42602T with segmented 1–5 ratings (5, 4, 3, 4) and mixed keyword preview**
 
-### 5.4 Keyword Preview
+### 5.4 Negation-Aware Keyword Preview
 
-As the student types, the comment is split into words and compared with two lists. Positive words are clear, excellent, good, helpful, insightful, useful and well. Improvement words are confusing, difficult, fast, improve, lack, more and slow. A positive word preceded within two words by no, not, never or a word ending in n't counts as an improvement point instead. The preview then shows Positive, Constructive or Mixed, followed by the matched words, or reports that no terms matched.
+As the student types, input tokens are matched in lowercase against two explicit sets while skipping exact uppercase occurrences of the tool acronym `FAST`. The 11 positive terms are `clear`, `clearly`, `helpful`, `excellent`, `good`, `great`, `insightful`, `useful`, `well`, `structured` and `engaging`. The 13 constructive terms are `confusing`, `difficult`, `fast`, `rushed`, `hurried`, `improve`, `lack`, `missing`, `more`, `unclear`, `slow`, `bad` and `poor`. If any matched token is preceded within two words by `no`, `not`, `never` or a contraction ending in `n't`, its polarity flips (`not helpful` triggers Constructive; `not confusing` and `wasn't bad` trigger Positive).
 
-The preview is only a demonstration aid. It does not understand sentence meaning, it handles English only, and its result is not saved or used in the summary.
+The preview classifies the text as Positive, Constructive, Mixed or No matching terms and lists matched tokens for clarity. It remains a deterministic visual aid only; its label is neither stored in the feedback record nor treated as a trained NLP metric.
 
-### 5.5 Drafts, Submission and Receipt
+### 5.5 Drafts, Submission Receipts and Demo Reset
 
-Save Draft stores the current answers without requiring every rating. Submit Feedback requires all four ratings, then stores the record with its submission time and reference and opens the receipt dialog (Figure 5.3). Before saving, the demo re-reads the stored record, so a course that was submitted in another tab is not overwritten. If storage fails, the answers stay on the form and an error message is shown.
+Clicking **Save Draft** stores partial selections under `fast-demo-v1:<course>` while preserving the active ERP login across reloads. Clicking **Submit Feedback** verifies all four required criteria, writes a permanent record with an ISO-8601 timestamp and base-36 reference (`FAST-<course>-<time>`), and opens the native `<dialog>` receipt (Figure 5.4). The receipt displays course details, timestamp, teaching mean, optional lab score for `EE42498P`, and review status, remaining printable and identical after page reload. A header **Reset Demo** modal (`#resetDialog`) cleanly wipes local keys back to `0 of 3 submitted` for repeated viva demonstrations.
 
-![Figure 5.3: Submission receipt](report-build/figures/fig_receipt.png)
+![Figure 5.4: Immutable submission receipt for EE42602T showing teaching mean 4.00 / 5 and reference](report-build/figures/fig_receipt.png)
 
-**Figure 5.3: Submission receipt**
+**Figure 5.4: Immutable submission receipt for EE42602T showing teaching mean 4.00 / 5 and reference**
 
-The receipt shows the course, reference, submission time, teaching score, lab rating for EE-403 and the review mark. Because these values are read from the stored record, reopening the receipt after a reload shows the same reference and time. The receipt can be printed.
+### 5.6 Faculty Insights and Interactive Credibility Simulator
 
-### 5.6 Feedback Summary
+Signing in as **Dr. Arun Parakh** (`EED-FAC-01`) or **Prof. Sheela Singh Saini** (`EED-FAC-02`) loads **FAST · Course Insights** (Figure 5.5). All student roll numbers (`0801EE231024`) and student names are strictly stripped from analytics tables, which blend illustrative positive cohort baselines with locally submitted browser responses. Beside course breakdowns sits an interactive **Attendance-Weighted Credibility Simulator** implementing Equations (3.1)–(3.4) with presets for Report Section 6.5 (`4.22 -> 4.61`) and Section 3.4 (`4.67 -> 4.99`), allowing faculty to tune attendance thresholds and coursework weights while viewing raw and weighted means side by side. Faculty can also publish two-way class advisories directly to the shared ERP Notice Board.
 
-The Feedback Summary view (Figure 5.4) shows the number of submissions, the mean teaching score across them, the number marked for review and the score of each course. Courses without a submission show Awaiting feedback. The view reads the same stored records as the Student View, and the summary can be printed.
+![Figure 5.5: Faculty Insights (Dr. Arun Parakh) with anonymised aggregates and Equations (3.2)–(3.4) simulator](report-build/figures/fig_summary.png)
 
-![Figure 5.4: Feedback Summary after two sample submissions](report-build/figures/fig_summary.png)
+**Figure 5.5: Faculty Insights (Dr. Arun Parakh) with anonymised aggregates and Equations (3.2)–(3.4) simulator**
 
-**Figure 5.4: Feedback Summary after two sample submissions**
+### 5.7 HoD Action Taken Report (ATR) Desk
+
+Signing in as HoD (**Dr. Shailendra Kumar Sharma**, `EED-HOD-01`) opens the departmental **FAST · ATR & NBA Desk** (Figure 5.6). Responses marked for review during evaluation (such as flagged `EE42602T`) surface automatically inside the pending ATR register without exposing student identity. Recording a corrective closure publishes an official ATR update to the shared ERP Notice Board, closing the visible control loop back on the Student portal.
+
+![Figure 5.6: HoD ATR Desk reviewing flagged EE42602T feedback and posting closed-loop actions](report-build/figures/fig_hod.png)
+
+**Figure 5.6: HoD ATR Desk reviewing flagged EE42602T feedback and posting closed-loop actions**
 
 ## Chapter 6: Results and Discussion
 
 ### 6.1 Test Method
 
-The final build was tested with an automated script that drives the demo in headless Chromium through Playwright. The script starts from empty storage, fills the form as a student would, reloads the page between steps and reads the values shown on screen. The figures in Chapter 5 were captured during the same run. The checks were run on 8 December 2026. The script is kept with the report source (`report-build/shots.js`) so that the results can be reproduced.
+The final build was verified end-to-end with an automated Node.js / Playwright script (`report-build/shots.js`) driving Microsoft Edge (`msedge`) against `http://127.0.0.1:3000`. Starting from cleared browser storage, the suite steps through Student login, locked ERP sidebar verification, form validation, reload recovery, 11 keyword-preview edge phrases, Faculty PII isolation, Credibility Simulator arithmetic, HoD ATR closure back to the Student Notice Board, Reset Demo, malformed JSON recovery and a 320 px mobile viewport check. All verification results are recorded in `report-build/checks.json`.
 
 ### 6.2 Functional Checks
 
-**Table 6.1: Functional checks on the Phase-I demo**
+**Table 6.1: Automated browser checks executed on 10 December 2026 (19 / 19 passed)**
 
 | No. | Check | Result |
 | --- | --- | --- |
-| 1 | A fresh browser shows three pending courses and 0 of 3 submitted. | Pass |
-| 2 | The optional lab rating appears only for EE-403. | Pass |
-| 3 | Submission is blocked while a teaching question is unanswered; nothing is stored. | Pass |
-| 4 | A saved draft (ratings 5 and 4) is restored after a reload. | Pass |
-| 5 | The sample comment gives the preview Mixed · clear, more. | Pass |
-| 6 | Ratings 5, 4, 3, 4 give a receipt score of 4.00 / 5. | Pass |
-| 7 | The receipt reference has the form FAST-EE-401-<time>. | Pass |
-| 8 | After a reload the same reference is shown and the form does not reopen. | Pass |
-| 9 | EE-403 with ratings 5, 5, 4, 4 and lab rating 5 shows 4.50 / 5 and 5 / 5. | Pass |
-| 10 | The summary shows 2 submitted, mean 4.25 / 5 and 1 marked for review. | Pass |
-| 11 | Eight sample phrases give the expected preview label (Table 6.2). | Pass |
-| 12 | A malformed stored record shows a warning and disables the course buttons. | Pass |
-| 13 | No horizontal scrolling at a 320 px wide viewport. | Pass |
+| 1 | ERP login gate displays Ayush Malviya and EED faculty/HoD demo roles. | Pass |
+| 2 | Student ERP Dashboard shows Ayush Malviya, VII-Sem EE subjects and 11 locked non-FAST ERP links. | Pass |
+| 3 | Course Feedback (FAST) opens from ERP sidebar showing 0 of 3 submitted. | Pass |
+| 4 | Optional lab/project rating appears only for EE42498P. | Pass |
+| 5 | Submit is blocked while a teaching question is unanswered; nothing is stored. | Pass |
+| 6 | ERP session and saved draft (clarity 5, pace 4) survive a page reload. | Pass |
+| 7 | Keyword preview for the sample comment returns Mixed · clear, more. | Pass |
+| 8 | Receipt shows teaching score 4.00 / 5 for ratings 5, 4, 3, 4. | Pass |
+| 9 | Receipt reference follows FAST-EE42602T-<time> pattern. | Pass |
+| 10 | Same receipt reference persists after reload; submitted form stays locked. | Pass |
+| 11 | Student summary shows 2 submitted, 4.25 / 5 mean, EE42498P lab 5 / 5, and 1 review flag. | Pass |
+| 12 | Uppercase acronym FAST skips pace warning cleanly (FAST is helpful -> Positive). | Pass |
+| 13 | All 11 sample keyword phrases return expected preview labels (Table 6.2). | Pass |
+| 14 | Faculty Insights strips student IDs and matches Sec. 6.5 (4.22 -> 4.61) & Sec. 3.4 (4.67 -> 4.99). | Pass |
+| 15 | Faculty publishes class advisory to shared ERP Notice Board. | Pass |
+| 16 | Closed-loop verified: Student Notice Board shows both Faculty Advisory and HoD ATR Action. | Pass |
+| 17 | Reset Demo clears local records back to 0 of 3 submitted. | Pass |
+| 18 | Malformed storage record warns cleanly and recovers via Clear Saved Data. | Pass |
+| 19 | No horizontal scrolling (0 px overflow) at 320 px mobile viewport and zero runtime errors. | Pass |
 
 ### 6.3 Keyword Preview Results
 
-**Table 6.2: Keyword preview on eight sample phrases**
+**Table 6.2: Keyword preview on eleven deterministic test phrases**
 
 | Comment | Preview shown |
 | --- | --- |
 | The lectures were clear and helpful | Positive · clear, helpful |
 | The pace was too fast | Constructive · fast |
-| The lectures were not helpful | Constructive · helpful |
+| FAST is helpful | Positive · helpful |
+| The lectures were not helpful | Constructive · not helpful |
+| Not confusing at all | Positive · not confusing |
+| It wasn't bad | Positive · not bad |
 | Clear explanations. More practice examples would help. | Mixed · clear, more |
 | Excellent labs but the derivations were confusing | Mixed · excellent, confusing |
-| It wasn't useful | Constructive · useful |
+| It wasn't useful | Constructive · not useful |
 | Thank you | No matching terms |
 | (empty) | Keyword preview will appear here. |
 
-These phrases were chosen to exercise each rule, including negation. They show that the rules work as written; they are not a measure of accuracy on real comments. A comment such as "Not bad at all" or a Hindi comment would not be handled correctly. Measuring accuracy would require a labelled set of real, consented comments, which is planned for Phase-II.
+These eleven phrases confirm deterministic rule execution, including case-sensitive `FAST` acronym exclusion and two-word negation inversion (`not helpful`, `not confusing`, `wasn't bad`, `wasn't useful`). They verify code behaviour only; sarcasm, Hindi/Hinglish feedback, multi-clause idioms and negation scopes wider than two tokens require labelled domain datasets and formal classifier evaluation in Phase-II.
 
 ### 6.4 Score Calculation
 
-For EE-401 the ratings 5, 4, 3 and 4 give S = 16 / 4 = 4.00, and for EE-403 the ratings 5, 5, 4 and 4 give S = 18 / 4 = 4.50. The overall average is (4.00 + 4.50) / 2 = 4.25. The values displayed by the demo (Figure 5.4) match these hand calculations.
+For `EE42602T`, ratings (5, 4, 3, 4) yield S = (5 + 4 + 3 + 4) / 4 = 4.00 / 5 (Figure 5.4). For `EE42498P`, ratings (5, 5, 4, 4) yield S = 4.50 / 5 with Lab & Viva rating 5 / 5. Their overall student summary mean is (4.00 + 4.50) / 2 = 4.25 / 5 across 2 submitted courses and 1 review mark. On Faculty Insights (Figure 5.5), the Credibility Simulator reproduces both benchmark cases identically (`4.22 -> 4.61` for Sec. 6.5 and `4.67 -> 4.99` for Sec. 3.4).
 
 ### 6.5 Analytical Evaluation of the Proposed Weighting
 
@@ -395,10 +419,10 @@ The raw mean is (100 × 4.70 + 15 × 1.0) / 115 = 4.22. As the attendance of the
 ### 7.1 Conclusions
 
 1. A closed-loop design for course feedback was framed using the language of feedback control.
-2. A working browser demo was built for three sample courses, with required ratings, an optional lab rating, comments, drafts, stable receipts and a printable summary.
-3. The demo has no external dependencies, is keyboard accessible and reflows at 320 px.
-4. Thirteen automated checks, including the score calculations and eight keyword-preview phrases, passed on the final build.
-5. An attendance-weighted credibility index was specified with a continuous formula and a non-zero floor, and was evaluated analytically, with its untested assumption stated clearly.
+2. A working browser application was built inside an authentic SGSITS–MPOnline ERP shell covering Student evaluation (`EE42602T`, `EE42703T`, `EE42498P`), anonymised Faculty Insights with an interactive Credibility Simulator, and an HoD ATR closure desk linked to the ERP Notice Board.
+3. The application has zero external dependencies, isolates student identifiers from Faculty/HoD views, passes 320 px mobile reflow, and provides Reset Demo cleanup.
+4. Nineteen automated Edge checks, including eleven negation-aware keyword phrases, closed-loop Notice Board updates and score/simulator calculations, passed on the final build.
+5. An attendance-weighted credibility index was specified with a continuous formula and a non-zero floor, demonstrated interactively in Faculty view, and framed with its untested assumptions stated explicitly pending Phase-II empirical validation.
 
 ### 7.2 Phase-II Plan
 
@@ -421,7 +445,7 @@ If the pilot is successful, the same design could be extended to other departmen
 
 ## Appendix A: Sample Stored Record
 
-A submitted record for EE-401 as stored under the key `fast-demo-v1:EE-401` (reference and time vary):
+A submitted record for `EE42602T` stored under `fast-demo-v1:EE42602T` (reference and timestamp vary):
 
 ```
 {
@@ -430,8 +454,8 @@ A submitted record for EE-401 as stored under the key `fast-demo-v1:EE-401` (ref
   "labRating": null,
   "comment": "Clear explanations. More practice examples would help.",
   "flagged": true,
-  "submittedAt": "2026-12-08T10:15:00.000Z",
-  "reference": "FAST-EE-401-MXDQJOLT"
+  "submittedAt": "2026-12-10T10:12:59.077Z",
+  "reference": "FAST-EE42602T-MXHEF881"
 }
 ```
 

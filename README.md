@@ -8,12 +8,12 @@ FAST is a browser-based demo for collecting course feedback and reviewing simple
 
 From this folder, run `python -m http.server 3000 --bind 127.0.0.1` and open [FAST on localhost](http://localhost:3000). It uses plain HTML, CSS, and JavaScript without a package install or build step.
 
-1. Choose a sample course in **Student View**.
-2. Rate the four teaching questions. The lab course also has an optional lab rating. Add a sample comment or mark the evaluation for local review.
-3. Use **Save Draft** to return to the form later, or **Submit Feedback** to finish the evaluation and get a receipt.
-4. Open **Feedback Summary** to see the number of submissions, teaching averages, and review flags. The receipt and summary can be printed.
+1. Open the app and sign in from the **SGSITS – MPOnline ERP** demo login bar as **Ayush Malviya (`0801EE231024`)**, **Dr. Arun Parakh (`EED-FAC-01`)**, **Prof. Sheela Singh Saini (`EED-FAC-02`)**, or **Dr. Shailendra Kumar Sharma (`EED-HOD-01`)**.
+2. In the Student ERP portal, use the active sidebar items (**Dashboard**, **Course Feedback (FAST)**, **Notice Board**) while non-FAST legacy ERP links stay cleanly locked.
+3. Evaluate **EE42602T**, **EE42703T**, or **EE42498P** (**Major Project Phase I**, which adds an optional Lab & Viva rating) using the 1–5 pill controls. Use **Save Draft** to resume across reloads, or **Submit Feedback** to receive a persistent `FAST-<COURSE>-...` printable receipt.
+4. Switch to **Faculty** to review anonymized insights, explore the **Equations (3.2)–(3.4) Credibility Simulator**, and publish advisories, or sign in as **HoD** to log ATR closures back to the Student Notice Board. Use **Reset Demo** in the header to restore the clean `0 of 3 submitted` state.
 
-Each sample course accepts one submission per browser origin. Drafts and submissions persist in local browser storage and can be reset by clearing site data for the demo. Use the same browser profile and URL to retrieve saved work. The demo uses sample course details and stores feedback locally, so use sample comments without personal details.
+Each sample course accepts one submission per browser origin. Session state, drafts, submissions, advisories, and ATR actions persist locally in `localStorage` under the `fast-demo-v1:*` namespace without a backend server; do not enter real personal or confidential information.
 
 ## Project materials
 

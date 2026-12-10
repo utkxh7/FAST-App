@@ -1,14 +1,12 @@
 // Automated Playwright verification (Edge/Chrome/Chromium) for SGSITS MPOnline ERP + FAST Portal.
-// Captures screenshots for both the thesis report and Phase-1 presentation slides.
+// Captures screenshots for the Phase-I thesis report.
 const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
 
 const URL = "http://127.0.0.1:3000/";
 const OUT = path.join(__dirname, "figures");
-const DECK_ASSETS = path.resolve(__dirname, "..", "Presentation", "assets");
 fs.mkdirSync(OUT, { recursive: true });
-fs.mkdirSync(DECK_ASSETS, { recursive: true });
 
 const results = [];
 const check = (name, pass, detail = "") => results.push({ name, pass: !!pass, detail: String(detail) });
@@ -53,7 +51,6 @@ async function launchBrowser() {
         dashHeading.includes("AYUSH MALVIYA") && lockedCount >= 8 && dashText.includes("EE42602T") && dashText.includes("EE42703T"),
         `locked=${lockedCount}`);
     await page.screenshot({ path: path.join(OUT, "fig_dashboard.png"), fullPage: false });
-    fs.copyFileSync(path.join(OUT, "fig_dashboard.png"), path.join(DECK_ASSETS, "tool_student_dashboard.png"));
 
     // 3. Open Course Feedback (FAST) inside ERP sidebar -> shows 3 pending courses
     await page.click("[data-panel='fast']");
@@ -97,10 +94,6 @@ async function launchBrowser() {
     await page.check("input[name=flagged]");
     const preview = (await page.textContent("#sentiment")).trim();
     await page.locator("#feedbackSection").screenshot({ path: path.join(OUT, "fig_form.png") });
-    fs.copyFileSync(path.join(OUT, "fig_form.png"), path.join(DECK_ASSETS, "tool_feedback_form.png"));
-    await page.locator("#comment").evaluate((el) => el.closest(".form-section").id = "commentSection");
-    await page.locator("#commentSection").screenshot({ path: path.join(OUT, "fig_preview.png") });
-    fs.copyFileSync(path.join(OUT, "fig_preview.png"), path.join(DECK_ASSETS, "tool_sentiment_engine.png"));
     check("Keyword preview for sample comment returns Mixed", preview.includes("Mixed") && preview.includes("clear") && preview.includes("more"), preview);
 
     // 8 & 9. Submit EE42602T -> Receipt score 4.00 / 5 and FAST-EE42602T-<time>
@@ -110,7 +103,6 @@ async function launchBrowser() {
     check("Receipt shows teaching score 4.00 / 5 for ratings 5, 4, 3, 4", score === "4.00 / 5", score);
     check("Receipt reference follows FAST-EE42602T-<time> pattern", /^FAST-EE42602T-[0-9A-Z]+$/.test(ref1), ref1);
     await page.locator("#receiptDialog").screenshot({ path: path.join(OUT, "fig_receipt.png") });
-    fs.copyFileSync(path.join(OUT, "fig_receipt.png"), path.join(DECK_ASSETS, "tool_receipt_modal.png"));
     await page.click("#receiptDialog button[type=submit]");
 
     // 10. Reload preserves receipt reference & prevents duplicate submit
@@ -178,7 +170,6 @@ async function launchBrowser() {
         `${sec65Raw}->${sec65Weighted} | ${sec34Raw}->${sec34Weighted}`);
     await page.click("#presetSec65");
     await page.screenshot({ path: path.join(OUT, "fig_summary.png"), fullPage: true });
-    fs.copyFileSync(path.join(OUT, "fig_summary.png"), path.join(DECK_ASSETS, "tool_analytics_dashboard.png"));
 
     await page.click("[data-panel='notices']");
     await page.selectOption("#advCourseSelect", "EE42602T");

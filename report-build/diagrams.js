@@ -1,5 +1,16 @@
 // Renders the report's diagrams (SVG) to PNG with headless Chromium.
 const { chromium } = require("playwright");
+async function launchBrowser() {
+    for (const opts of [{ channel: "msedge" }, { channel: "chrome" }, {}]) {
+        try {
+            return await chromium.launch(opts);
+        } catch {
+            // Try next browser
+        }
+    }
+    throw new Error("Could not launch Edge, Chrome, or Chromium via Playwright.");
+}
+
 const OUT = __dirname + "/figures";
 
 const font = "font-family:'Times New Roman',serif";
@@ -34,13 +45,13 @@ const diagrams = {
 
     fig_client_arch: svg(860, 360,
         `${box(30, 30, 800, 300, "", "#f7f9fc")}
-        <text x="50" y="58" font-size="16" font-weight="bold">Browser (single page, no server-side code)</text>
-        ${box(60, 80, 220, 90, ["index.html", "Views, form, receipt dialog"])}
-        ${box(320, 80, 220, 90, ["style.css", "Layout, print rules,", "320 px reflow"])}
-        ${box(580, 80, 220, 90, ["app.js", "Validation, records,", "summary, keyword preview"])}
-        ${box(580, 220, 220, 80, ["window.localStorage", "fast-demo-v1:EE-40x"], "#fdf6e3")}
-        ${box(60, 220, 220, 80, ["Student View", "Course cards and form"])}
-        ${box(320, 220, 220, 80, ["Feedback Summary", "Counts and averages"])}
+        <text x="50" y="58" font-size="16" font-weight="bold">Browser (SGSITS–MPOnline ERP shell &amp; FAST module, zero server)</text>
+        ${box(60, 80, 220, 90, ["index.html", "ERP login, sidebar,", "dialogs &amp; panels"])}
+        ${box(320, 80, 220, 90, ["style.css", "MPOnline topbar, locks,", "320 px &amp; print CSS"])}
+        ${box(580, 80, 220, 90, ["app.js", "Roles, keyword preview,", "Credibility Simulator"])}
+        ${box(580, 220, 220, 80, ["window.localStorage", "fast-demo-v1:EE42... /", "session / advisories / atr"], "#fdf6e3")}
+        ${box(60, 220, 220, 80, ["Student Portal", "Ayush Malviya · Forms"])}
+        ${box(320, 220, 220, 80, ["Faculty &amp; HoD Views", "Simulator &amp; ATR Desk"])}
         ${arrow("690,170 690,218", "read / write", 740, 200)}
         ${arrow("580,150 282,240")}
         ${arrow("620,170 450,218")}`),
@@ -85,7 +96,7 @@ const plot = () => {
 diagrams.fig_weight_curve = plot();
 
 (async () => {
-    const browser = await chromium.launch();
+    const browser = await launchBrowser();
     const page = await browser.newPage({ deviceScaleFactor: 2.5 });
     for (const [name, markup] of Object.entries(diagrams)) {
         await page.setContent(`<html><body style="margin:0;background:#fff">${markup}</body></html>`);

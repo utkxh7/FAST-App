@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-10T10:12:59.077Z",
+  "date": "2026-12-10T10:28:37.663Z",
   "results": [
     {
       "name": "ERP login gate displays Ayush Malviya and EED faculty/HoD demo roles",
@@ -44,12 +44,12 @@
     {
       "name": "Receipt reference follows FAST-EE42602T-<time> pattern",
       "pass": true,
-      "detail": "FAST-EE42602T-MXHEF881"
+      "detail": "FAST-EE42602T-MXHEZCEH"
     },
     {
       "name": "Same receipt reference persists after reload; form stays locked",
       "pass": true,
-      "detail": "FAST-EE42602T-MXHEF881"
+      "detail": "FAST-EE42602T-MXHEZCEH"
     },
     {
       "name": "Student summary shows 2 submitted, 4.25 / 5 mean, EE42498P lab 5 / 5, and 1 review flag",
