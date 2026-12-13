@@ -26,6 +26,6 @@ The Phase 1 materials include proposed features for a future institutional platf
 
 ## Project team
 
-Utkarsh Gupta, Yash Dwivedi, and Ayush Malviya.
+Ayush Malviya (0801EE231024), Utkarsh Gupta (0801EE231109), and Yash Dwivedi (0801EE231118).
 
 Supervisors Dr. Arun Parakh and Prof. Sheela Singh Saini.

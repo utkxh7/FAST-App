@@ -2,9 +2,9 @@
 // Inline markup: **bold**, *italic*, `code`, _{sub}, ^{sup}, [@key] citations.
 
 const team = [
+    { name: "Ayush Malviya", enr: "0801EE231024" },
     { name: "Utkarsh Gupta", enr: "0801EE231109" },
     { name: "Yash Dwivedi", enr: "0801EE231118" },
-    { name: "Ayush Malviya", enr: "0801EE231024" },
 ];
 const supervisors = [
     { name: "Dr. Arun Parakh", desig: "Associate Professor", role: "Supervisor" },
@@ -35,10 +35,10 @@ const meta = {
 };
 
 const abstract = [
-    "Student feedback is a required input to continuous quality improvement under outcome-based education, and accreditation frameworks expect a department to show how feedback leads to action. In many departments, feedback is collected on paper or through isolated forms: results sit in static spreadsheets, students never see what happened to their suggestions, and uncontextualized aggregate scores lack traceability back to departmental action.",
-    "This report presents Phase-I of FAST (Feedback Assessment & Solution Tool), an integrated course feedback and closed-loop action system designed for the Department of Electrical Engineering, SGSITS Indore. Treating academic feedback as a control loop, the evaluation form acts as the sensor, faculty and the Head of Department act as the controller, and published advisories and syllabus interventions close the loop.",
-    "The Phase-I deliverable is a dependency-free browser application implemented in HTML, CSS and JavaScript and embedded inside an authentic SGSITS–MPOnline ERP portal shell. A demo login bar supports four roles—Student (Ayush Malviya), two faculty project guides (Dr. Arun Parakh and Prof. Sheela Singh Saini), and Head of Department (Dr. Shailendra Kumar Sharma)—alongside locked non-FAST legacy ERP links. Students evaluate three active VII-Semester Electrical Engineering courses (EE42602T, EE42703T, EE42498P, with an optional lab/project rating for EE42498P), save recoverable drafts, inspect a deterministic negation-aware keyword preview (skipping uppercase FAST), and receive a persistent printable receipt stored under localStorage. Faculty Insights strips student identifiers and provides an interactive Equations (3.2)–(3.4) Credibility Simulator plus Notice Board advisories, while the HoD desk closes flagged Action Taken Report items back to the Student Notice Board. Nineteen automated Edge checks, including eleven keyword phrases and simulator benchmarks, passed on the final build.",
-    "Features requiring live institutional deployment are explicitly marked as proposed for Phase-II: server-side authentication and duplicate enforcement across devices, anonymised response tables with salted SHA-256 entitlements, minimum group-size suppression, empirical validation of credibility weighting, and evaluated sentiment classification.",
+    "Engineering colleges rely on student feedback to spot teaching gaps early, yet in most departments the process still stops at data collection. Paper sheets or plain online forms gather end-of-term scores into a spreadsheet. Once the semester ends, students never hear back on whether anyone read their comments, and faculty get no context on whether low scores came from regular attendees or disengaged students.",
+    "Phase-I of FAST (Feedback Assessment & Solution Tool) models course evaluation for Electrical Engineering at SGSITS Indore as a closed feedback loop. Feedback forms measure classroom experience, faculty and the Head of Department review patterns, and follow-up advisories go back to students.",
+    "The working Phase-I application runs locally in a browser using plain HTML, CSS, and JavaScript, styled inside an SGSITS–MPOnline ERP shell. A demo login panel switches between a sample student account (Ayush Malviya), two faculty project guides (Dr. Arun Parakh and Prof. Sheela Singh Saini), and the Head of Department (Dr. Shailendra Kumar Sharma), while non-feedback ERP menu items stay disabled. Students score three active seventh-semester subjects (EE42602T, EE42703T, and EE42498P), optionally rate Lab & Viva work for EE42498P, save drafts across reloads, preview comment keywords with basic two-word negation handling (skipping the uppercase acronym FAST), and receive a persistent submission reference in localStorage. On the Faculty view, student names and roll numbers are removed and an interactive simulator demonstrates the proposed Equations (3.2)–(3.4) weighting alongside class advisories. The HoD screen reviews flagged items and posts Action Taken Report updates back to the student Notice Board. All 19 automated checks in Microsoft Edge passed on the final build.",
+    "Institutional deployment pieces are explicitly marked for Phase-II: server login and eligibility checks, relational storage with salted SHA-256 identity separation, minimum group-size rules, pilot validation of attendance weights, and an evaluated NLP comment classifier.",
 ];
 
 const symbols = [
@@ -55,17 +55,18 @@ const symbols = [
 ];
 
 const abbreviations = [
-    ["API", "Application Programming Interface"], ["ATR", "Action Taken Report"], ["CO", "Course Outcome"],
-    ["CQI", "Continuous Quality Improvement"], ["CSS", "Cascading Style Sheets"], ["DDL", "Data Definition Language"],
-    ["EE", "Electrical Engineering"], ["HoD", "Head of the Department"], ["HTML", "HyperText Markup Language"],
-    ["HTTPS", "Hypertext Transfer Protocol Secure"], ["JSON", "JavaScript Object Notation"], ["LMS", "Learning Management System"],
-    ["NAAC", "National Assessment and Accreditation Council"], ["NBA", "National Board of Accreditation"],
-    ["NLP", "Natural Language Processing"], ["OBE", "Outcome-Based Education"], ["PO", "Programme Outcome"],
+    ["API", "Application Programming Interface"], ["ATR", "Action Taken Report"],
+    ["CSS", "Cascading Style Sheets"], ["EE", "Electrical Engineering"],
+    ["ERP", "Enterprise Resource Planning"], ["HoD", "Head of the Department"],
+    ["HTML", "HyperText Markup Language"], ["HTTPS", "Hypertext Transfer Protocol Secure"],
+    ["JSON", "JavaScript Object Notation"], ["LMS", "Learning Management System"],
+    ["NBA", "National Board of Accreditation"], ["NLP", "Natural Language Processing"],
+    ["OBE", "Outcome-Based Education"], ["PII", "Personally Identifiable Information"],
     ["REST", "Representational State Transfer"], ["RGPV", "Rajiv Gandhi Proudyogiki Vishwavidyalaya"],
     ["SET", "Student Evaluation of Teaching"], ["SGSITS", "Shri Govindram Seksaria Institute of Technology and Science"],
     ["SHA", "Secure Hash Algorithm"], ["SQL", "Structured Query Language"],
-    ["TEPREC", "Thesis and Project Evaluation Review Committee"], ["VADER", "Valence Aware Dictionary and sEntiment Reasoner"],
-    ["WCAG", "Web Content Accessibility Guidelines"],
+    ["SSO", "Single Sign-On"], ["TEPREC", "Thesis and Project Evaluation Review Committee"],
+    ["VADER", "Valence Aware Dictionary and sEntiment Reasoner"], ["WCAG", "Web Content Accessibility Guidelines"],
 ];
 
 const chapters = [
@@ -73,84 +74,84 @@ const chapters = [
         title: "Introduction",
         blocks: [
             { h2: "1.1 Background" },
-            { p: "Engineering institutions in India are moving from content-based teaching to outcome-based education (OBE). Accreditation by the National Board of Accreditation (NBA) asks a programme to show how course outcomes are measured and how the results lead to improvement [@nba]. Student feedback on teaching is one of the indirect inputs to that process." },
-            { p: "The Department of Electrical Engineering at Shri G. S. Institute of Technology and Science (SGSITS), Indore, an autonomous institute affiliated to Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, offers undergraduate and postgraduate programmes. Like most departments, it needs a feedback process that collects useful responses, summarises them quickly and records the actions taken on them." },
+            { p: "Outcome-based education (OBE) asks engineering departments to prove that classroom assessment actually feeds back into better teaching. Under National Board of Accreditation (NBA) guidelines, student course feedback counts as key indirect evidence toward that loop [@nba]." },
+            { p: "The Department of Electrical Engineering at Shri G. S. Institute of Technology and Science (SGSITS), Indore (an autonomous institute affiliated to RGPV, Bhopal) runs undergraduate and postgraduate courses every term. Collecting honest feedback quickly and keeping a clean record of what actions followed remains a largely manual task." },
             { h2: "1.2 Motivation" },
-            { p: "The usual feedback process has five weaknesses that motivated this project:" },
+            { p: "Five practical bottlenecks motivated this project:" },
             {
                 ol: [
-                    "**Open loop.** Feedback is collected once per semester on paper or through a general online form. Results end in a spreadsheet, and students rarely learn whether their comments were read or acted on.",
-                    "**Late benefit.** End-of-term feedback can only help the next batch. Students who give the feedback see no benefit, which lowers response quality and response rates [@nulty].",
-                    "**No context for ratings.** Every response carries equal weight regardless of how much of the course the student attended. Faculty often question ratings from students who attended few classes. Whether such ratings are actually biased is an open question that needs data [@marsh, @centra].",
-                    "**One-way communication.** Students rate teachers, but faculty have no structured way to reply to the class about prerequisites or preparation.",
-                    "**Manual reporting.** Coordinators compile ratings and write action reports by hand for accreditation visits, which takes time and can introduce errors.",
+                    "**No visible closure:** Forms usually run once at the end of a term. Scores land in spreadsheets, and students never find out if anything changed.",
+                    "**Delayed value:** Feedback collected after final classes only helps the next batch, so current students treat the survey as a chore and response rates drop [@nulty].",
+                    "**Missing attendance context:** Raw averages weight every response equally, even from students who rarely attended lectures. Whether low attendance causes systematic scoring bias still needs real departmental data [@marsh, @centra].",
+                    "**One-directional flow:** Students rate a course, yet instructors have no structured channel inside the same portal to post prep notes or clarify tough topics.",
+                    "**Manual paperwork:** Compiling department summaries and Action Taken Reports (ATR) by hand before accreditation audits takes significant faculty effort.",
                 ]
             },
             { h2: "1.3 Problem Statement" },
-            { p: "To design a closed-loop course feedback system for the Department of Electrical Engineering, SGSITS Indore, and to build a working Phase-I demonstration of its student-facing workflow: course selection, structured ratings, optional comments, drafts, a stable submission receipt and a summary of the stored results. The design should also specify, for Phase-II, how sign-in, server storage, credibility weighting, comment analysis and action tracking would be added." },
+            { p: "We set out to design a closed-loop feedback tool for the Department of Electrical Engineering at SGSITS Indore and deliver a browser-only Phase-I working module inside a simulated MPOnline ERP interface. The Phase-I build covers student course scoring, drafts, receipts, anonymised faculty analytics with an interactive weighting simulator, and Notice Board ATR tracking. It also defines the Phase-II server architecture needed for institutional SSO, database integrity, pilot weighting validation, and comment classification." },
             { h2: "1.4 Objectives" },
-            { p: "The objectives of Phase-I were:" },
+            { p: "Phase-I focused on six goals:" },
             {
                 ol: [
-                    "Build a responsive, accessible browser demonstration of course feedback for three sample Electrical Engineering courses.",
-                    "Collect four teaching ratings on a 1–5 scale, an optional laboratory rating for the lab course, and an optional comment.",
-                    "Save drafts and submissions so that they survive a page reload, and prevent a second submission for the same course in the same browser.",
-                    "Issue a receipt with a stable reference after submission and show a summary computed from the stored ratings.",
-                    "Show a simple keyword preview of comments, without claiming the accuracy of a trained model.",
-                    "Specify the Phase-II design, including the proposed attendance-weighted credibility index, and evaluate that index analytically.",
+                    "Build a dependency-free browser module inside an SGSITS–MPOnline ERP frame covering Student, Faculty, and HoD views for three seventh-semester EE subjects.",
+                    "Collect four core teaching ratings on a 1–5 scale, an optional Lab & Viva score for EE42498P, and free-text suggestions.",
+                    "Keep active ERP sessions, saved drafts, and final submissions intact across page reloads while blocking repeat submissions on the same browser.",
+                    "Generate a persistent submission reference for the student, strip personal identifiers on Faculty screens alongside a credibility simulator, and let Faculty and HoD post updates to the shared Notice Board.",
+                    "Provide a small deterministic keyword preview for comments (with negation handling and uppercase FAST exclusion) without claiming trained ML accuracy.",
+                    "Formulate the Phase-II relational schema and continuous attendance-weighting equations, and verify the weighting behaviour numerically.",
                 ]
             },
             { h2: "1.5 Closed-Loop Analogy" },
-            { p: "The project borrows its framing from feedback control, a core subject in Electrical Engineering. In an open-loop system the output is never measured, so disturbances go uncorrected. In a closed-loop system a sensor measures the output, the error from the reference is computed, and a controller acts to reduce the error. Figure 1.1 maps these blocks onto course feedback." },
+            { p: "Electrical engineering students learn early on how open-loop and closed-loop control behave differently. Without feedback, disturbances push a plant off course unnoticed. Adding a sensor measures the error so a controller can act. Figure 1.1 adapts this familiar block diagram to course delivery." },
             { fig: { file: "fig_closed_loop.png", n: "1.1", caption: "Closed-loop view of course feedback", width: 5.6 } },
             {
                 ul: [
-                    "**Plant:** course delivery, including lectures and laboratory sessions.",
-                    "**Sensor:** the FAST feedback form, which records ratings and comments.",
-                    "**Error:** the gap between the expected and the reported teaching quality.",
-                    "**Controller:** faculty and the Head of Department, who decide on actions.",
-                    "**Feedback path:** reporting the actions back to students, which Phase-II would add.",
+                    "**Plant:** actual lecture and lab instruction.",
+                    "**Sensor:** the FAST evaluation form collecting numeric ratings and comments.",
+                    "**Error:** difference between expected teaching standards and student experience.",
+                    "**Controller:** course instructors and the Head of Department deciding corrective steps.",
+                    "**Feedback path:** Faculty class advisories and HoD ATR closures sent back to students through the ERP Notice Board (shown locally in Phase-I and queued for server persistence in Phase-II).",
                 ]
             },
-            { p: "The analogy is a design aid, not a quantitative model: the department sets the reference, and the signals are human judgements rather than measured physical quantities." },
+            { p: "This analogy guides software design rather than claiming mathematical control dynamics: the reference quality is set by faculty judgement, not physical units." },
             { h2: "1.6 Scope and Limitations of Phase-I" },
             { h3: "1.6.1 Implemented in Phase-I" },
             {
                 ul: [
-                    "An SGSITS–MPOnline ERP portal shell built in plain HTML, CSS and JavaScript with no build step, framework or external runtime dependencies.",
-                    "A role-switched ERP login gate supporting Student (Ayush Malviya, 0801EE231024), Faculty Guides (Dr. Arun Parakh, Prof. Sheela Singh Saini) and HoD (Dr. Shailendra Kumar Sharma), alongside cleanly locked legacy ERP sidebar links.",
-                    "Three active VII-Semester Electrical Engineering courses in FAST—EE42602T Electrical and Hybrid Vehicles; EE42703T Smart Grid: Structure, Monitoring & Control; EE42498P Major Project Phase I (Lab & Viva)—plus read-only semester curriculum summaries on the Student Dashboard.",
-                    "Four required teaching ratings using accessible 1–5 segmented controls, an optional Lab & Viva rating for EE42498P, an optional comment (up to 1,000 characters), a review flag, recoverable drafts, deterministic `FAST-<course>-<time>` receipts and a Reset Demo dialog.",
-                    "A negation-aware keyword preview (`Positive`, `Constructive`, `Mixed`, or `No matching terms`) handling explicit negations within two preceding tokens and skipping uppercase `FAST`.",
-                    "UI prototypes for Faculty Insights (stripping student identifiers, with an interactive Equations (3.2)–(3.4) Credibility Simulator over illustrative baseline cohorts) and a shared ERP Notice Board where Faculty advisories and HoD Action Taken Report (ATR) updates close back to the Student portal.",
+                    "Plain HTML, CSS, and JavaScript application framed inside an SGSITS–MPOnline ERP shell with zero external frameworks or build steps.",
+                    "Role-switched demo login supporting Ayush Malviya (`0801EE231024`), Faculty guides Dr. Arun Parakh and Prof. Sheela Singh Saini, and HoD Dr. Shailendra Kumar Sharma, paired with 11 locked non-FAST ERP links for realistic portal context.",
+                    "Active evaluation support for `EE42602T` (Electrical and Hybrid Vehicles), `EE42703T` (Smart Grid: Structure, Monitoring & Control), and `EE42498P` (Major Project Phase I Lab & Viva), plus read-only curriculum rows (`EE42882P`, `EE42998P`) on the Student dashboard.",
+                    "Four required 1–5 teaching ratings, an optional Lab & Viva score for `EE42498P`, optional comments up to 1,000 characters, review flags, recoverable drafts, deterministic `FAST-<course>-<time>` receipts, and a Reset Demo dialog.",
+                    "Client keyword helper classifying text as `Positive`, `Constructive`, `Mixed`, or `No matching terms`, checking two-word negation prefixes and ignoring exact uppercase `FAST`.",
+                    "Anonymised Faculty Insights (omitting student names and roll numbers, running Equations (3.2)–(3.4) interactively over sample cohorts) and a shared Notice Board linking Faculty advisories and HoD ATR closures back to the Student screen.",
                 ]
             },
             { h3: "1.6.2 Not implemented in Phase-I (proposed)" },
             {
                 ul: [
-                    "Live institutional Single Sign-On, MPOnline student database verification, server-side storage and cross-device duplicate enforcement.",
-                    "Cryptographic token anonymisation (salted hashing), restricted human moderation queues, minimum respondent thresholds and audit logs.",
-                    "Empirical pilot testing of credibility weighting against real class data and formal precision/recall evaluation of an ML sentiment classifier on consented multilingual comments.",
+                    "Real campus Single Sign-On (SSO), enrolment lookup against MPOnline databases, and cross-device duplicate prevention.",
+                    "Server-side relational storage, salted SHA-256 identity hashing, human comment moderation queues, k-anonymity thresholds, and immutable audit logs.",
+                    "Field trials comparing weighted vs. raw scores on real class batches and precision/recall benchmarking of an ML sentiment model on English/Hindi student text.",
                 ]
             },
-            { p: "Because all Phase-I persistence lives inside one browser via `localStorage` and uses illustrative demo profiles/cohorts, it is intended for workflow validation and demonstration—never for real confidential student grading or live grievance intake." },
+            { p: "Because Phase-I keeps everything in local browser storage with sample cohorts and personas, it is built strictly for demonstration and must not collect real student grievances or graded feedback." },
             { h2: "1.7 Organisation of the Report" },
-            { p: "Chapter 2 reviews research on student evaluation of teaching and existing feedback tools. Chapter 3 states the requirements and the proposed models. Chapter 4 describes the Phase-I design and the proposed Phase-II architecture. Chapter 5 describes the implementation of the demo. Chapter 6 reports the checks that were run and discusses the results. Chapter 7 concludes and sets out the Phase-II plan." },
+            { p: "Chapter 2 surveys evaluation research and current survey tools. Chapter 3 defines system requirements and the proposed weighting equations. Chapter 4 covers client data models and Phase-II three-tier design. Chapter 5 walks through the implemented screens, Chapter 6 details the 19 automated browser tests and calculations, and Chapter 7 outlines the Phase-II roadmap." },
         ],
     },
     {
         title: "Literature Review",
         blocks: [
             { h2: "2.1 Student Evaluation of Teaching" },
-            { p: "Student evaluation of teaching (SET) has been studied for decades. Marsh showed that well-designed rating forms measure several distinct dimensions of teaching and can be reliable, while also discussing possible biases [@marsh]. Meta-analyses of multisection courses found a moderate positive relation between student ratings and student achievement [@cohen, @feldman]. Centra examined whether teachers who give higher grades or less work receive higher ratings and found the effect smaller than often assumed [@centra]." },
-            { p: "Moving SET from paper to the web lowered cost and sped up reporting, but response rates for online surveys are usually lower than for supervised paper surveys, which raises questions about how representative the results are [@nulty]." },
+            { p: "Decades of higher-education studies have examined how student evaluation of teaching (SET) works in practice. Marsh established that multi-dimension rating forms track distinct parts of instruction reliably while warning about potential confounding factors [@marsh]. Meta-analyses comparing different sections of the same course also reported a moderate positive correlation between ratings and student exam learning [@cohen, @feldman]. Centra tested the common belief that easy grading buys high scores and found the effect far smaller than assumed [@centra]." },
+            { p: "Shifting from paper forms in classrooms to web surveys reduced coordination effort, though response rates typically drop without supervised administration [@nulty]." },
             { h2: "2.2 Existing Feedback Tools" },
-            { p: "Departments generally use one of three kinds of tool:" },
+            { p: "Departments generally fall back on one of three options:" },
             {
                 ol: [
-                    "**General survey tools** such as Google Forms or Microsoft Forms. They are free and quick to set up, but they are not linked to course enrolment, do not separate eligibility from anonymity, and offer no workflow for actions.",
-                    "**Learning management system (LMS) surveys** such as those in Moodle. They know which students are enrolled, but feedback is a secondary feature, and they do not track actions in the form Indian accreditation reports require.",
-                    "**Commercial course-evaluation systems.** They offer detailed reporting but require paid subscriptions and external hosting, which may not suit a government-aided institute.",
+                    "**General survey builders** like Google Forms or Microsoft Forms. Easy to launch for free, yet they do not check student enrolment, cannot isolate voter identity from survey content, and track zero follow-up actions.",
+                    "**LMS built-in surveys** inside platforms such as Moodle. They already know course rosters, but feedback sits as a minor add-on without structured Action Taken Report exports.",
+                    "**Commercial course-evaluation suites.** Full-featured, though recurring license fees and third-party cloud hosting rarely fit government-aided institutes.",
                 ]
             },
             { h2: "2.3 Comparison" },
@@ -172,17 +173,17 @@ const chapters = [
                 }
             },
             { h2: "2.4 Text Analysis of Student Comments" },
-            { p: "Written comments often explain the reasons behind ratings, but reading every comment by hand is slow. A systematic mapping study by Kastrati et al. reviewed sentiment analysis of student feedback using natural language processing and deep learning, and noted the need for domain-specific datasets and evaluation [@kastrati]. Lexicon-based tools such as VADER assign sentiment using a rated word list plus rules for negation, intensifiers and punctuation [@vader]. VADER was developed and validated on social-media text, so its accuracy on Indian student feedback, including Hindi or mixed-language comments, would need to be measured before it is relied on." },
-            { p: "The Phase-I keyword preview in FAST is much simpler than VADER. It evaluates tokenized English text against curated positive and improvement sets with explicit two-word negation checks while skipping uppercase `FAST`. It demonstrates deterministic client previews without claiming ML classification accuracy." },
+            { p: "Open-ended student comments explain why a rating dropped or climbed, yet reading hundreds of responses manually delays feedback. Kastrati et al. mapped recent NLP and deep-learning papers on student comments, concluding that domain-tuned datasets matter far more than generic off-the-shelf models [@kastrati]. Dictionary tools such as VADER score sentiment using fixed word lists plus simple intensifier and negation rules [@vader]. Because VADER targets English social media posts, its behaviour on Indian engineering comments mixed with Hindi phrasing needs local validation first." },
+            { p: "Our Phase-I preview is intentionally lightweight compared to VADER. It tokenises English input against two short word sets, checks two preceding words for negation, and skips exact uppercase matches for `FAST`. It proves the UI concept without claiming ML accuracy." },
             { h2: "2.5 Research Gaps" },
             {
                 ol: [
-                    "**Response context.** Common tools treat all responses alike. Whether and how attendance should affect the weight of a response has not been tested for this department.",
-                    "**Action tracking.** Common tools stop at charts. They do not record who will act on a finding, by when, and whether the action helped.",
-                    "**Two-way communication.** Common tools do not let faculty reply to a class about preparation or prerequisites.",
+                    "**Attendance context:** Standard survey tools treat every ballot identically, even though departments need pilot data to know if attendance weighting reduces bias or accidentally hides poor teaching.",
+                    "**Closure tracking:** Existing portals stop once charts render. They never record action owners, deadlines, or whether the intervention resolved the complaint.",
+                    "**Faculty response channel:** Students cannot see replies from instructors inside the same portal before upcoming labs or exams.",
                 ]
             },
-            { p: "FAST is designed to address these gaps in stages. Phase-I demonstrates the end-to-end ERP portal UI—student forms, faculty credibility simulation and Notice Board ATR tracking—in one browser; Phase-II adds server persistence, pilot weighting validation and departmental workflow governance." },
+            { p: "FAST addresses these gaps incrementally: Phase-I connects student forms, faculty simulator exploration, and Notice Board ATR workflows in one browser, while Phase-II adds server storage, pilot weighting checks, and formal departmental sign-off." },
         ],
     },
     {
@@ -214,18 +215,18 @@ const chapters = [
             { h2: "3.2 Non-Functional Requirements" },
             {
                 ul: [
-                    "**NFR-1 Usability and accessibility:** every control has a visible label, rating groups are keyboard operable, status messages are announced to screen readers, and the layout works at a width of 320 CSS pixels [@wcag].",
-                    "**NFR-2 No external dependencies:** the demo runs from a local web server without internet access, fonts or libraries from a CDN.",
-                    "**NFR-3 Data honesty:** the interface must not claim that data was sent, stored centrally or kept anonymous when it was not.",
-                    "**NFR-4 Privacy (Phase-II):** identity and eligibility must be kept separate from feedback content, results must only be shown for groups above a minimum size, and access to comments must be restricted by role [@owasp].",
+                    "**NFR-1 Usability and accessibility:** Every input pairs with a visible label. Rating pills support keyboard navigation, status updates announce politely to assistive tools, and pages fit cleanly on a 320 px screen [@wcag].",
+                    "**NFR-2 Zero external runtime dependencies:** Running a local static HTTP server is enough; the UI loads no cloud fonts, analytics, or CDNs.",
+                    "**NFR-3 Honest interface claims:** Screens must state clearly when records remain local in browser storage or display illustrative sample figures.",
+                    "**NFR-4 Phase-II data separation:** Voter eligibility checks and stored survey responses belong in separate database tables, enforcing minimum group counts before releasing analytics [@owasp].",
                 ]
             },
             { h2: "3.3 Teaching Score Used in Phase-I" },
-            { p: "For each submission the demo computes a teaching score as the mean of its four ratings:" },
+            { p: "Each submission yields a teaching score computed directly as the average of its four classroom criteria:" },
             { eq: { n: "3.1", text: "S = (R_{clarity} + R_{pace} + R_{practice} + R_{support}) / 4", tex: String.raw`S = \frac{R_{\mathrm{clarity}} + R_{\mathrm{pace}} + R_{\mathrm{practice}} + R_{\mathrm{support}}}{4}` } },
-            { p: "The course score is the score of that course's submission, and the overall average is the mean of the submission scores. The optional lab rating is shown on the receipt but is not included in S." },
+            { p: "Course totals reflect each submitted record, and the overall student mean averages those submissions. Optional Lab & Viva scores on `EE42498P` print on receipts separately without altering S." },
             { h2: "3.4 Proposed Attendance-Weighted Credibility Index" },
-            { p: "This section specifies the analytical weighting model intended for Phase-II validation. While the Phase-I Faculty Insights view includes an interactive browser simulator demonstrating these equations over synthetic presets, the model rests on an assumption that has not yet been tested on live departmental surveys: that responses from students with very low attendance are less informative about teaching. A student may also stop attending *because* the teaching is poor, in which case down-weighting their response would hide a real problem. The index is therefore reported next to the raw mean, never in place of it, pending formal validation and departmental approval." },
+            { p: "Faculty insights in Phase-I include an interactive browser simulator for Equations (3.2)–(3.4), yet the underlying model still awaits Phase-II field testing. Its premise (that students attending very few classes give noisier ratings) has an obvious counter-case: weak instruction itself pushes attendance down, so aggressive down-weighting would hide a real teaching issue. Any live rollout must show raw and weighted averages side by side after departmental sign-off." },
             { p: "For student i in a course, let A_{i} be the attendance percentage and C_{i} the share of continuous-evaluation work submitted (0 to 1). The attendance coefficient is:" },
             { eq: { n: "3.2", text: "α_{i} = 1 for A_{i} ≥ 75;   α_{i} = A_{i} / 75 for 50 ≤ A_{i} < 75;   α_{i} = (2/3)(A_{i} / 50)^{2} for A_{i} < 50", tex: String.raw`\alpha_i = \begin{cases} 1, & A_i \ge 75 \\ A_i/75, & 50 \le A_i < 75 \\ \tfrac{2}{3}\left(A_i/50\right)^2, & A_i < 50 \end{cases}` } },
             { p: "The three pieces meet at A_{i} = 75 (α = 1) and A_{i} = 50 (α = 2/3), so α_{i} is continuous. The credibility weight combines attendance and coursework, with a small floor so that every eligible response counts and the denominator in Equation (3.4) can never be zero:" },
@@ -252,36 +253,36 @@ const chapters = [
             { h2: "3.5 Proposed Closed-Loop Information Flow" },
             {
                 ol: [
-                    "**Forward path (students to department):** ratings, lab ratings and comments.",
-                    "**Reverse path (faculty to class):** advisories on preparation and prerequisites.",
-                    "**Closing the loop (department to students):** published actions, for example extra tutorial sessions or repaired lab equipment, followed by a later survey to check whether the action helped.",
+                    "**Student input path:** Course ratings, Lab & Viva checks, and free-text suggestions.",
+                    "**Faculty advisory path:** Short preparation notes or prerequisite clarifications sent to the class Notice Board.",
+                    "**Action closure path:** Departmental fixes (such as extra tutorial sessions or lab equipment updates) published transparently so follow-up surveys can verify improvement.",
                 ]
             },
             { h2: "3.6 Proposed Anonymity and Receipt Model" },
-            { p: "Phase-II needs both one response per eligible student and anonymity of the feedback content. The proposed approach keeps them in separate records. An entitlement record says that a student may respond to a given survey and whether they have done so. The response record holds the ratings and comment with no student identifier. The receipt reference is a random value issued when the response is accepted." },
-            { p: "A salted SHA-256 hash of the enrolment number [@fips] could be used as the entitlement key, but a hash alone does not make data anonymous: anyone who holds the salt can recompute the hash for every enrolment number. Access to the salt, the entitlement table and small-group results therefore has to be restricted as well." },
-            { p: "The Phase-I demo uses a simpler reference of the form `FAST-<course>-<time>`, built from the course code and the submission time in base 36. It is stable for that browser but is not secret and is not a cryptographic token." },
+            { p: "A real deployment needs one submission per eligible student without linking comments back to roll numbers. Phase-II separates these concerns across two database tables: an entitlement table records *whether* a student answered, while a disconnected response table stores the ratings and comment alone." },
+            { p: "Keying the entitlement table with a salted SHA-256 digest of the roll number [@fips] helps obscure IDs at rest, yet hashing alone is weak if anyone leaks the salt, since roll-number ranges are small enough to brute-force rapidly. Access to the salt, entitlement keys, and small-group results must stay locked on the server." },
+            { p: "In Phase-I, references simply format as `FAST-<course>-<time>` using the course code and submission timestamp in base 36. It gives stable confirmation in local storage and makes no claim to cryptographic secrecy." },
         ],
     },
     {
         title: "System Design",
         blocks: [
             { h2: "4.1 Phase-I Architecture" },
-            { p: "The Phase-I demo is a static web page. All logic runs in the browser, and the only storage is the browser's local storage [@whatwg]. Figure 4.1 shows the three source files and how they interact." },
+            { p: "Phase-I ships as a single-page static app with no backend server. Everything runs in the browser and persists via Web Storage (`localStorage`) [@whatwg]. Figure 4.1 outlines how the three source files divide UI markup, styling, and application state." },
             { fig: { file: "fig_client_arch.png", n: "4.1", caption: "Phase-I client-side architecture", width: 5.6 } },
             {
                 ul: [
-                    "`index.html` (517 lines) implements the SGSITS–MPOnline ERP login gate, role-adapted ERP topbar and sidebar, Student Dashboard, Student FAST view, Faculty Insights and Credibility Simulator, HoD ATR Desk, Notice Board panel, and native `<dialog>` elements for receipts and demo reset.",
-                    "`style.css` (1,132 lines) defines the MPOnline dark-charcoal/lime palette, locked legacy menu states, segmented 1–5 rating pills, print rules for receipts and summaries, and responsive reflow down to 320 px.",
-                    "`app.js` (1,198 lines) centralises ERP personas, VII-Semester EE courses and presets in a `CONFIG` object, validates stored records, evaluates the negation-aware keyword preview and Equations (3.2)–(3.4) simulator, and coordinates closed-loop advisories and ATR updates.",
+                    "`index.html` (517 lines): Holds the MPOnline ERP login gate, topbar, role sidebar container, Student Dashboard and FAST panels, Faculty Insights simulator controls, HoD ATR desk, shared Notice Board, plus native `<dialog>` modals for receipts and Reset Demo.",
+                    "`style.css` (1,132 lines): Implements the charcoal/lime MPOnline header, locked navigation item styling, 1–5 segmented pills, print layout media queries, and mobile wrapping down to 320 px.",
+                    "`app.js` (1,198 lines): Defines a top-level `CONFIG` block for ERP personas, subjects, presets, and keyword lists. It handles session routing, form validation, keyword previews, Equations (3.2)–(3.4) math, and Notice Board updates.",
                 ]
             },
             { h2: "4.2 Record States" },
-            { p: "Each active course (`EE42602T`, `EE42703T` and `EE42498P`) has at most one stored evaluation record per browser. Figure 4.2 shows the three states and the transitions between them." },
+            { p: "Each of the three evaluable subjects (`EE42602T`, `EE42703T`, and `EE42498P`) occupies zero or one slot in `localStorage`. Figure 4.2 maps the state transitions." },
             { fig: { file: "fig_states.png", n: "4.2", caption: "States of a course feedback record in the demo", width: 5.6 } },
-            { p: "A draft may have missing ratings. A submission must have all four teaching ratings, enforced via required `radiogroup` controls. Once a course is submitted, its button switches to View Receipt instead of reopening the form, preventing duplicate writes in the same browser until Reset Demo clears storage." },
+            { p: "Draft saves allow incomplete selections. Final submission checks that all four required teaching criteria are chosen via `radiogroup` inputs. Once submitted, the course button switches from editing to View Receipt until the user triggers Reset Demo." },
             { h2: "4.3 Local Data Model" },
-            { p: "Evaluations are stored as JSON strings under `fast-demo-v1:<course code>`, while the signed-in ERP persona, faculty advisories and HoD ATR actions use `fast-erp-session-v1`, `fast-demo-v1:advisories` and `fast-demo-v1:atr`. Table 4.1 lists the feedback fields. On load, every record is parsed defensively; malformed JSON displays a recovery banner and allows Reset / Clear Saved Data without crashing." },
+            { p: "Course feedback serialises as JSON under `fast-demo-v1:<course code>`, alongside `fast-erp-session-v1` (signed-in demo persona), `fast-demo-v1:advisories`, and `fast-demo-v1:atr`. Table 4.1 lists every feedback field. On startup, the parser checks stored JSON defensively; corrupt entries trigger a warning banner with a `Clear Saved Data` recovery button rather than throwing an unhandled exception." },
             {
                 table: {
                     n: "4.1", title: "Fields of a stored feedback record",
@@ -299,9 +300,8 @@ const chapters = [
                 }
             },
             { h2: "4.4 Proposed Phase-II Architecture" },
-            { p: "Phase-II is planned as a three-tier web application (Figure 4.3). The browser remains the presentation tier. A server-side application tier would authenticate users, check their role and course scope on every request, validate input and accept one response per eligible student per survey. A relational database would store survey instances, entitlements, responses and actions. Flagged comments would go to a separate, restricted review queue." },
+            { p: "Phase-II separates UI, business rules, and durable records across three tiers (Figure 4.3). The browser only renders views. A backend server checks SSO tokens, course permissions, and validation before accepting one ballot per eligible student. Flagged comments route into a restricted review table separate from aggregate counts. Appendix B sketches draft SQL tables and REST routes; none of that backend code runs in Phase-I." },
             { fig: { file: "fig_phase2_arch.png", n: "4.3", caption: "Proposed Phase-II three-tier architecture", width: 5.6 } },
-            { p: "The choice of server framework and database will be made at the start of Phase-II. Appendix B gives a draft schema and API that follow the rules above; they are design sketches, not implemented code." },
         ],
     },
     {
@@ -310,32 +310,32 @@ const chapters = [
             { h2: "5.1 Technology" },
             {
                 ul: [
-                    "**Markup:** 517 lines of semantic HTML hosting the ERP login gate, role-adapted sidebar, radiogroup evaluation controls, accessible live regions and native `<dialog>` elements for receipts and reset confirmation.",
-                    "**Styling:** 1,132 lines of vanilla CSS with custom properties, SGSITS–MPOnline charcoal/lime branding, system fonts, print stylesheets and responsive reflow at 320 px—zero external frameworks or CDN fonts.",
-                    "**Logic:** 1,198 lines of strict-mode JavaScript structured around a declarative `CONFIG` object defining personas, courses, simulator presets and keyword lexicons.",
-                    "**Running the demo:** `python -m http.server 3000 --bind 127.0.0.1` in the project folder, then opening `http://127.0.0.1:3000` in a modern browser.",
+                    "**Markup:** 517 lines of semantic HTML covering role containers, `radiogroup` ratings, ARIA live regions, and native `<dialog>` popups.",
+                    "**Styling:** 1,132 lines of custom-property CSS matching the SGSITS–MPOnline portal header/sidebar, system font stacks, print CSS, and a 320 px narrow layout.",
+                    "**Logic:** 1,198 lines of strict-mode vanilla JavaScript organized around a single `CONFIG` object holding roles, courses, simulator presets, and keyword sets.",
+                    "**Running locally:** Launch `python -m http.server 3000 --bind 127.0.0.1` in the project directory and visit `http://127.0.0.1:3000`.",
                 ]
             },
             { h2: "5.2 ERP Login Gate and Student Portal" },
-            { p: "Opening the application presents the SGSITS – MPOnline ERP Solution login gate (Figure 5.1) with credential inputs, a password visibility toggle and four instant demo role cards: Student (**Ayush Malviya**, `0801EE231024`), Faculty Project Guides (**Dr. Arun Parakh**, `EED-FAC-01` and **Prof. Sheela Singh Saini**, `EED-FAC-02`), and HoD (**Dr. Shailendra Kumar Sharma**, `EED-HOD-01`)." },
+            { p: "First load opens the SGSITS – MPOnline ERP Solution login screen (Figure 5.1). Users can either type demo credentials with a password-unmask toggle or click one of four quick-entry cards: **Ayush Malviya** (`0801EE231024`), **Dr. Arun Parakh** (`EED-FAC-01`), **Prof. Sheela Singh Saini** (`EED-FAC-02`), and HoD **Dr. Shailendra Kumar Sharma** (`EED-HOD-01`)." },
             { fig: { file: "fig_login.png", n: "5.1", caption: "SGSITS – MPOnline ERP login gate with Ayush Malviya and EED Faculty/HoD demo cards", width: 6.0 } },
-            { p: "Signing in as Ayush Malviya opens the VII-Semester Electrical Engineering ERP Dashboard (Figure 5.2). Sidebar navigation mirrors the live college portal: **Dashboard**, **Course Feedback (FAST)** and **Notice Board** operate live, whereas 11 legacy ERP modules (`My Profile`, `Fees`, `Rebranching`, `Class Timetable`, `Apply Leave`, `Visitor Book`, `Examinations`, `Training & Placements`, `Student Support`, `Value Added Course`, `TLP`) remain visibly locked with `disabled` semantics." },
+            { p: "Logging in as Ayush Malviya renders the seventh-semester Student ERP Dashboard (Figure 5.2). **Dashboard**, **Course Feedback (FAST)**, and **Notice Board** function live, while 11 surrounding MPOnline menu entries (`My Profile`, `Fees`, `Rebranching`, `Class Timetable`, `Apply Leave`, `Visitor Book`, `Examinations`, `Training & Placements`, `Student Support`, `Value Added Course`, `TLP`) remain visibly locked as `disabled` buttons." },
             { fig: { file: "fig_dashboard.png", n: "5.2", caption: "Student ERP Dashboard showing Ayush Malviya, VII-Sem subject progress, and locked legacy links", width: 6.0 } },
-            { p: "Opening **Course Feedback (FAST)** displays the three evaluable subjects (`EE42602T` Electrical and Hybrid Vehicles; `EE42703T` Smart Grid: Structure, Monitoring & Control; and `EE42498P` Major Project Phase I (Lab & Viva)) with Pending, Draft saved or Submitted badges and a live completion counter (`0 of 3 submitted`)." },
+            { p: "Clicking **Course Feedback (FAST)** brings up cards for `EE42602T` (Electrical and Hybrid Vehicles), `EE42703T` (Smart Grid: Structure, Monitoring & Control), and `EE42498P` (Major Project Phase I Lab & Viva), showing Pending, Draft saved, or Submitted status alongside a live progress count." },
             { h2: "5.3 Evaluation Form" },
-            { p: "Selecting a course opens the evaluation form (Figure 5.3). Each of the four teaching criteria—Clarity of explanations, Pace of the lessons or practical sessions, Quality of examples and practice, and Help with questions and doubts—uses a five-button segmented pill scale (`1` to `5`) with tactile focus states and no pre-selected default. For `EE42498P` (Major Project Phase I) only, an optional `1–5` Lab & Viva rating drop-down appears. An optional comment field (up to 1,000 characters), the live keyword preview badge, the review flag checkbox and the Save Draft / Submit Feedback controls complete the form." },
+            { p: "Choosing an open course opens the rating form (Figure 5.3). Four required teaching questions (Clarity, Pace, Examples/Practice, and Doubt Support) render as 1–5 segmented pill controls with no pre-checked answer. Only `EE42498P` reveals an extra `1–5` Lab & Viva dropdown. A 1,000-character comment box, keyword preview pill, review checkbox, Save Draft, and Submit Feedback sit below." },
             { fig: { file: "fig_form.png", n: "5.3", caption: "Evaluation form for EE42602T with segmented 1–5 ratings (5, 4, 3, 4) and mixed keyword preview", width: 5.2 } },
             { h2: "5.4 Negation-Aware Keyword Preview" },
-            { p: "As the student types, input tokens are matched in lowercase against two explicit sets while skipping exact uppercase occurrences of the tool acronym `FAST`. The 11 positive terms are `clear`, `clearly`, `helpful`, `excellent`, `good`, `great`, `insightful`, `useful`, `well`, `structured` and `engaging`. The 13 constructive terms are `confusing`, `difficult`, `fast`, `rushed`, `hurried`, `improve`, `lack`, `missing`, `more`, `unclear`, `slow`, `bad` and `poor`. If any matched token is preceded within two words by `no`, `not`, `never` or a contraction ending in `n't`, its polarity flips (`not helpful` triggers Constructive; `not confusing` and `wasn't bad` trigger Positive)." },
-            { p: "The preview classifies the text as Positive, Constructive, Mixed or No matching terms and lists matched tokens for clarity. It remains a deterministic visual aid only; its label is neither stored in the feedback record nor treated as a trained NLP metric." },
+            { p: "Typing inside the comment field splits text into tokens and compares lowercase words against two small sets. Positive terms (11 words) are `clear`, `clearly`, `helpful`, `excellent`, `good`, `great`, `insightful`, `useful`, `well`, `structured`, and `engaging`. Improvement terms (13 words) are `confusing`, `difficult`, `fast`, `rushed`, `hurried`, `improve`, `lack`, `missing`, `more`, `unclear`, `slow`, `bad`, and `poor`. Exact uppercase `FAST` skips matching so students mentioning the tool name do not trigger a false pace complaint. If `no`, `not`, `never`, or an `n't` contraction appears within two words before a term, polarity flips (`not helpful` reads Constructive; `not confusing` and `wasn't bad` read Positive)." },
+            { p: "The badge reports Positive, Constructive, Mixed, or No matching terms with matched words shown inline. Nothing from this helper gets saved or counted as a machine-learning metric." },
             { h2: "5.5 Drafts, Submission Receipts and Demo Reset" },
-            { p: "Clicking **Save Draft** stores partial selections under `fast-demo-v1:<course>` while preserving the active ERP login across reloads. Clicking **Submit Feedback** verifies all four required criteria, writes a permanent record with an ISO-8601 timestamp and base-36 reference (`FAST-<course>-<time>`), and opens the native `<dialog>` receipt (Figure 5.4). The receipt displays course details, timestamp, teaching mean, optional lab score for `EE42498P`, and review status, remaining printable and identical after page reload. A header **Reset Demo** modal (`#resetDialog`) cleanly wipes local keys back to `0 of 3 submitted` for repeated viva demonstrations." },
+            { p: "**Save Draft** stores partial inputs in `localStorage` and survives browser refreshes together with the signed-in ERP role. **Submit Feedback** enforces all four teaching ratings, timestamps the entry (ISO 8601), generates `FAST-<course>-<time>`, and opens the native `<dialog>` receipt (Figure 5.4). Reloading keeps the course locked and reopens the identical receipt. A header **Reset Demo** modal (`#resetDialog`) clears demo records cleanly back to `0 of 3 submitted` between live demonstrations." },
             { fig: { file: "fig_receipt.png", n: "5.4", caption: "Immutable submission receipt for EE42602T showing teaching mean 4.00 / 5 and reference", width: 3.4 } },
             { h2: "5.6 Faculty Insights and Interactive Credibility Simulator" },
-            { p: "Signing in as **Dr. Arun Parakh** (`EED-FAC-01`) or **Prof. Sheela Singh Saini** (`EED-FAC-02`) loads **FAST · Course Insights** (Figure 5.5). All student roll numbers (`0801EE231024`) and student names are strictly stripped from analytics tables, which blend illustrative positive cohort baselines with locally submitted browser responses. Beside course breakdowns sits an interactive **Attendance-Weighted Credibility Simulator** implementing Equations (3.1)–(3.4) with presets for Report Section 6.5 (`4.22 -> 4.61`) and Section 3.4 (`4.67 -> 4.99`), allowing faculty to tune attendance thresholds and coursework weights while viewing raw and weighted means side by side. Faculty can also publish two-way class advisories directly to the shared ERP Notice Board." },
+            { p: "Switching to **Dr. Arun Parakh** (`EED-FAC-01`) or **Prof. Sheela Singh Saini** (`EED-FAC-02`) opens **FAST · Course Insights** (Figure 5.5). Student roll numbers and names (`0801EE231024`, `Ayush Malviya`) never appear on faculty tables, which blend illustrative cohort figures with any local browser submissions. The **Attendance-Weighted Credibility Simulator** computes Equations (3.2)–(3.4) live across Report Sec. 6.5 (`4.22 -> 4.61`) and Sec. 3.4 (`4.67 -> 4.99`) presets so raw and weighted means stay visible side by side. Faculty can also send class advisories straight to the Notice Board." },
             { fig: { file: "fig_summary.png", n: "5.5", caption: "Faculty Insights (Dr. Arun Parakh) with anonymised aggregates and Equations (3.2)–(3.4) simulator", width: 6.0 } },
             { h2: "5.7 HoD Action Taken Report (ATR) Desk" },
-            { p: "Signing in as HoD (**Dr. Shailendra Kumar Sharma**, `EED-HOD-01`) opens the departmental **FAST · ATR & NBA Desk** (Figure 5.6). Responses marked for review during evaluation (such as flagged `EE42602T`) surface automatically inside the pending ATR register without exposing student identity. Recording a corrective closure publishes an official ATR update to the shared ERP Notice Board, closing the visible control loop back on the Student portal." },
+            { p: "Signing in as HoD (**Dr. Shailendra Kumar Sharma**, `EED-HOD-01`) opens **FAST · ATR & NBA Desk** (Figure 5.6). Flagged courses such as `EE42602T` list cleanly for review with zero student identity shown. Submitting an intervention notice pushes the closed-loop action back to the shared ERP Notice Board seen by students." },
             { fig: { file: "fig_hod.png", n: "5.6", caption: "HoD ATR Desk reviewing flagged EE42602T feedback and posting closed-loop actions", width: 6.0 } },
         ],
     },
@@ -343,11 +343,11 @@ const chapters = [
         title: "Results and Discussion",
         blocks: [
             { h2: "6.1 Test Method" },
-            { p: "The final build was verified end-to-end with an automated Node.js / Playwright script (`report-build/shots.js`) driving Microsoft Edge (`msedge`) against `http://127.0.0.1:3000`. Starting from cleared browser storage, the suite steps through Student login, locked ERP sidebar verification, form validation, reload recovery, 11 keyword-preview edge phrases, Faculty PII isolation, Credibility Simulator arithmetic, HoD ATR closure back to the Student Notice Board, Reset Demo, malformed JSON recovery and a 320 px mobile viewport check. All verification results are recorded in `report-build/checks.json`." },
+            { p: "We tested the final code on 13 December 2026 using an automated Playwright script (`report-build/shots.js`) controlling Microsoft Edge (`msedge`) against `http://127.0.0.1:3000`. Starting from clean browser storage, the test walks through Student login, locked ERP tabs, blocked partial submissions, reload recovery, 11 keyword edge cases, Faculty identifier removal, simulator presets, Notice Board ATR closure, Reset Demo, malformed JSON handling, and a 320 px mobile viewport check. Output is logged to `report-build/checks.json`." },
             { h2: "6.2 Functional Checks" },
             {
                 table: {
-                    n: "6.1", title: "Automated browser checks executed on 10 December 2026 (19 / 19 passed)",
+                    n: "6.1", title: "Automated browser checks executed on 13 December 2026 (19 / 19 passed)",
                     head: ["No.", "Check", "Result"],
                     widths: [0.5, 5.2, 1.1],
                     rows: [
@@ -394,11 +394,11 @@ const chapters = [
                     ],
                 }
             },
-            { p: "These eleven phrases confirm deterministic rule execution, including case-sensitive `FAST` acronym exclusion and two-word negation inversion (`not helpful`, `not confusing`, `wasn't bad`, `wasn't useful`). They verify code behaviour only; sarcasm, Hindi/Hinglish feedback, multi-clause idioms and negation scopes wider than two tokens require labelled domain datasets and formal classifier evaluation in Phase-II." },
+            { p: "Those 11 strings test the string-matching rules as coded, covering uppercase `FAST` exclusion and two-word negation flipping (`not helpful`, `not confusing`, `wasn't bad`, `wasn't useful`). Sarcasm, multi-clause idioms, wider negation spans, and Hindi or Hinglish feedback are out of scope until Phase-II trains and tests a proper model on consented student text." },
             { h2: "6.4 Score Calculation" },
-            { p: "For `EE42602T`, ratings (5, 4, 3, 4) yield S = (5 + 4 + 3 + 4) / 4 = 4.00 / 5 (Figure 5.4). For `EE42498P`, ratings (5, 5, 4, 4) yield S = 4.50 / 5 with Lab & Viva rating 5 / 5. Their overall student summary mean is (4.00 + 4.50) / 2 = 4.25 / 5 across 2 submitted courses and 1 review mark. On Faculty Insights (Figure 5.5), the Credibility Simulator reproduces both benchmark cases identically (`4.22 -> 4.61` for Sec. 6.5 and `4.67 -> 4.99` for Sec. 3.4)." },
+            { p: "Giving `EE42602T` ratings of (5, 4, 3, 4) yields S = (5 + 4 + 3 + 4) / 4 = 4.00 / 5 (Figure 5.4). Scoring `EE42498P` at (5, 5, 4, 4) yields S = 4.50 / 5 plus Lab & Viva 5 / 5. Averaging the two submissions produces 4.25 / 5 alongside 1 flagged entry. On Faculty Insights (Figure 5.5), the simulator matches both hand checks: `4.22 -> 4.61` (Sec. 6.5) and `4.67 -> 4.99` (Sec. 3.4)." },
             { h2: "6.5 Analytical Evaluation of the Proposed Weighting" },
-            { p: "The proposed index of Section 3.4 was evaluated with a synthetic scenario: 100 students with high attendance give a mean rating of 4.70, and 15 students with low attendance give 1.0. Table 6.3 compares the raw mean with the weighted mean for different attendance values of the second group. These numbers are calculations, not an experiment, and no real feedback was used." },
+            { p: "To test Equation (3.4) arithmetically before collecting live data, we constructed a synthetic scenario: 100 high-attendance students score a course at 4.70 while 15 low-attendance students score it at 1.0. Table 6.3 shows how dropping the smaller group's attendance shifts the weighted mean. These are hand-checked math scenarios rather than experimental findings." },
             {
                 table: {
                     n: "6.3", title: "Raw and proposed weighted means for a synthetic scenario (100 students at 4.70, 15 students at 1.0)",
@@ -411,15 +411,15 @@ const chapters = [
                     ],
                 }
             },
-            { p: "The raw mean is (100 × 4.70 + 15 × 1.0) / 115 = 4.22. As the attendance of the low-rating group falls, the weighted mean moves toward 4.70. Whether this is an improvement depends entirely on whether those 15 ratings were biased, which the model cannot tell. Before the index is used, Phase-II should compare raw and weighted results on real survey data, check whether conclusions change for any group of students, and obtain departmental approval." },
+            { p: "The raw mean stays at (100 × 4.70 + 15 × 1.0) / 115 = 4.22, while falling attendance pulls the weighted mean toward 4.70. Whether that shift helps depends on why those 15 students skipped class. Before activating weighting in production, Phase-II should inspect raw and weighted means side by side on pilot data and secure departmental sign-off." },
             { h2: "6.6 Discussion and Limitations" },
             {
                 ul: [
-                    "The demo meets its Phase-I objectives: the student workflow works end to end, data survives a reload, receipts are stable, and the summary matches hand calculations.",
-                    "All data is stored in one browser. A different browser or a cleared cache gives a fresh start, so the one-submission rule is not a real safeguard.",
-                    "There is no sign-in, so the demo cannot tell who submitted, and it must not be used for real feedback or grievances.",
-                    "The checks were automated in one browser engine (Chromium). Manual testing with a screen reader and on physical phones remains to be done.",
-                    "The credibility index and comment analysis are proposals whose usefulness has not yet been shown on real data.",
+                    "The Phase-I ERP loop (Student -> Faculty -> HoD -> Student Notice Board) runs end to end locally. Sessions, drafts, and receipts persist across reloads, and computed scores match manual checks.",
+                    "Because persistence lives strictly inside `localStorage`, switching browsers or hitting Reset Demo clears history. Client storage cannot enforce single-submission rules institutionally.",
+                    "Demo role login uses static presets rather than real passwords or campus SSO, so no real student complaints or official grades should ever enter this prototype.",
+                    "Verification ran automatically inside Microsoft Edge (Chromium engine); real phone testing across browsers and screen-reader walkthroughs remain pending.",
+                    "Both the weighting curves and keyword classifier require pilot validation with real department text before clinical reliance.",
                 ]
             },
         ],
@@ -430,15 +430,15 @@ const chapters = [
             { h2: "7.1 Conclusions" },
             {
                 ol: [
-                    "A closed-loop design for course feedback was framed using the language of feedback control.",
-                    "A working browser application was built inside an authentic SGSITS–MPOnline ERP shell covering Student evaluation (`EE42602T`, `EE42703T`, `EE42498P`), anonymised Faculty Insights with an interactive Credibility Simulator, and an HoD ATR closure desk linked to the ERP Notice Board.",
-                    "The application has zero external dependencies, isolates student identifiers from Faculty/HoD views, passes 320 px mobile reflow, and provides Reset Demo cleanup.",
-                    "Nineteen automated Edge checks, including eleven negation-aware keyword phrases, closed-loop Notice Board updates and score/simulator calculations, passed on the final build.",
-                    "An attendance-weighted credibility index was specified with a continuous formula and a non-zero floor, demonstrated interactively in Faculty view, and framed with its untested assumptions stated explicitly pending Phase-II empirical validation.",
+                    "We framed departmental feedback as a closed control loop linking classroom scores to published faculty and HoD follow-up.",
+                    "We built a standalone browser application inside a simulated SGSITS–MPOnline ERP frame covering `EE42602T`, `EE42703T`, and `EE42498P`, anonymised Faculty Insights with a live Credibility Simulator, and HoD ATR closures posted back to Student notices.",
+                    "Zero external libraries are used, student IDs never surface on Faculty/HoD panels, the UI wraps cleanly down to 320 px, and Reset Demo restores initial state.",
+                    "All 19 automated Edge checks (including 11 keyword edge cases, simulator math, and Notice Board round-trips) passed against the final files.",
+                    "The continuous attendance-weighting equations and non-zero floor were checked numerically with their untested behavioral assumptions flagged clearly for Phase-II validation.",
                 ]
             },
             { h2: "7.2 Phase-II Plan" },
-            { p: "The Phase-II work planned for January to April 2027 is listed in Table 7.1." },
+            { p: "Table 7.1 schedules Phase-II engineering milestones for January through April 2027." },
             {
                 table: {
                     n: "7.1", title: "Phase-II milestones",
@@ -455,7 +455,7 @@ const chapters = [
                 }
             },
             { h2: "7.3 Long-Term Vision" },
-            { p: "If the pilot is successful, the same design could be extended to other departments of SGSITS. Each department would keep its own courses, questions and review roles, while sharing the sign-in, storage and reporting components." },
+            { p: "If the Electrical Engineering pilot works smoothly in Phase-II, the same server and schema design can serve other SGSITS departments while letting each HoD manage local subjects, criteria, and action owners." },
         ],
     },
 ];
@@ -550,11 +550,10 @@ const refs = {
 };
 
 const acknowledgement = [
-    // wording of the previous report's acknowledgement
-    "We express our deepest sense of gratitude and reverence to our respected project supervisors, **Dr. Arun Parakh**, Associate Professor, and **Prof. Sheela Singh Saini**, Assistant Professor, Department of Electrical Engineering, Shri G. S. Institute of Technology and Science, Indore, for their invaluable guidance, intellectual rigor, constant encouragement, and constructive critique throughout the conceptualization, system modeling, and implementation of the Phase-I prototype of the **Feedback Assessment & Solution Tool (FAST)**.",
-    "We extend our sincere thanks to **Dr. Shailendra Kumar Sharma**, Professor and Head of the Department of Electrical Engineering, for providing us with the necessary departmental computing infrastructure, laboratory facilities, and administrative encouragement to undertake a project directly aimed at continuous academic quality enhancement.",
-    "We are equally grateful to **Prof. Rakesh Khare**, Dean (Academics, Research & Skill Development - ARSD), and the members of the Thesis & Project Evaluation Review Committee (TEPREC) for their critical reviews, insightful questioning on feedback credibility modeling, and suggestions regarding institutional accreditation standards.",
-    "Finally, we convey our heartfelt appreciation to our parents, classmates, and batchmates of Batch E11 whose constructive support and testing feedback made the validation of this platform possible.",
+    "We sincerely thank our project guides, **Dr. Arun Parakh**, Associate Professor, and **Prof. Sheela Singh Saini**, Assistant Professor, Department of Electrical Engineering at SGSITS Indore, for guiding our work on the **Feedback Assessment & Solution Tool (FAST)**, pushing us to ground every interface claim in verifiable code, and sharpening the feedback weighting model.",
+    "We thank **Dr. Shailendra Kumar Sharma**, Professor and Head of the Department of Electrical Engineering, for departmental computing access and support throughout this semester.",
+    "Our thanks also go to **Prof. Rakesh Khare**, Dean (ARSD), and the members of the Thesis and Project Evaluation Review Committee (TEPREC) for practical review questions during Phase-I assessments.",
+    "Finally, we thank our families and our Batch E11 classmates who tested early flows and gave honest usability notes.",
 ];
 
 module.exports = { meta, abstract, symbols, abbreviations, chapters, appendices, refs, acknowledgement };
