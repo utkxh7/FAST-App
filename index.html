@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="FAST (Feedback Assessment & Solution Tool) — SGSITS Indore Dept. of Electrical Engineering portal prototype with credibility-weighted analytics (Eqs. 3.2-3.4) and closed-loop ATR tracking.">
+    <meta name="theme-color" content="#282e33">
+    <meta property="og:title" content="SGSITS MPOnline ERP · FAST Course Feedback">
+    <meta property="og:description" content="Interactive Student, Faculty, and HoD prototype for EED course evaluations, attendance-weighted credibility modeling, and closed-loop ATR notices.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://fast-app-delta.vercel.app/sgsits_logo.png">
     <title>SGSITS MPOnline ERP · FAST Course Feedback</title>
     <link rel="icon" href="sgsits_logo.png" type="image/png">
     <link rel="stylesheet" href="style.css">
@@ -16,7 +22,7 @@
         <div class="login-backdrop" aria-hidden="true"></div>
         <div class="login-card">
             <header class="login-brand-bar">
-                <img src="sgsits_logo.png" alt="SGSITS Indore seal" width="56" height="56" class="brand-logo">
+                <img src="sgsits_logo.png" alt="SGSITS Indore seal" width="56" height="56" class="brand-logo" fetchpriority="high" decoding="async">
                 <div>
                     <span class="erp-kicker">Shri G. S. Institute of Technology &amp; Science, Indore</span>
                     <h1 id="loginTitle" class="erp-brand-title">SGSITS – MPOnline ERP Solution</h1>
@@ -93,6 +99,7 @@
 
             <div class="topbar-right">
                 <span class="topbar-chip" title="Academic Session">Session 2026–27</span>
+                <button type="button" class="button ghost-header compact" id="demoGuideBtn">Demo Guide</button>
                 <button type="button" class="button ghost-header compact" id="resetDemoBtn">Reset Demo</button>
                 <button type="button" class="topbar-user-pill" id="switchRoleBtn" title="Return to portal login to switch user">
                     <span class="user-avatar-sm" id="topbarAvatar">AM</span>
@@ -245,6 +252,7 @@
                         </div>
                         <div class="hero-actions-col">
                             <span class="anonymity-badge">Student IDs Stripped</span>
+                            <button class="button secondary" id="exportFacultyCsvBtn" type="button">Export CSV</button>
                             <button class="button secondary" id="printFacultyBtn" type="button">Print Course Report</button>
                         </div>
                     </div>
@@ -327,15 +335,23 @@
                                 <p class="sim-delta tabular" id="simDeltaNote"></p>
                             </div>
                         </div>
+
+                        <div class="sim-intuition-box">
+                            <strong>Why 15 low-attendance outliers barely pull the score:</strong>
+                            <span>When attendance A<sub>i</sub> drops below 75%, Eq. (3.2) applies a steep decay—quadratic below 50% (α<sub>B</sub> = 2/3 · (A<sub>B</sub>/50)²). At 25% attendance, each dissenting submission carries only <code>0.167</code> weight versus <code>1.000</code> for regular attendees, preventing noisy low-engagement bursts from distorting teaching quality.</span>
+                        </div>
                     </section>
 
                     <section class="erp-card section-card" aria-labelledby="facCourseTableHeading">
                         <div class="card-header-strip">
                             <div>
                                 <h2 id="facCourseTableHeading">EED Course Dimension Breakdown (Illustrative Demo Data)</h2>
-                                <p class="field-help">Combines positive synthetic baseline fixtures with any local submissions from the Student session.</p>
+                                <p class="field-help">Combines baseline fixtures with any local submissions from the Student session. Faculty views default to your assigned courses.</p>
                             </div>
-                            <span class="local-chip">Zero Student PII</span>
+                            <div class="fac-filter-group">
+                                <span id="facScopeBadge" class="local-chip">Assigned Courses</span>
+                                <button type="button" class="button subtle-toggle" id="facScopeToggleBtn">Show All EED Courses</button>
+                            </div>
                         </div>
                         <ul class="course-scores" id="facultyCourseBreakdown"></ul>
                     </section>
@@ -350,6 +366,7 @@
                             <p>Reviews confidential flags submitted in the portal, tracks departmental corrective actions, and closes the feedback loop back to the student Notice Board.</p>
                         </div>
                         <div class="hero-actions-col">
+                            <button class="button secondary" id="exportHodCsvBtn" type="button">Export ATR CSV</button>
                             <button class="button secondary" id="printHodBtn" type="button">Print ATR / NBA Summary</button>
                         </div>
                     </div>
@@ -370,7 +387,7 @@
                                 <p class="field-help">Every evaluation flagged in the Student portal appears here without exposing student identity.</p>
                             </div>
                         </div>
-                        <div class="table-wrap">
+                        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="atrQueueHeading">
                             <table class="atr-table">
                                 <caption class="visually-hidden">Action Taken Report queue</caption>
                                 <thead>
@@ -481,7 +498,7 @@
     </dialog>
 
     <!-- Reset Confirmation Modal -->
-    <dialog class="receipt-dialog" id="resetDialog" aria-labelledby="resetTitle">
+    <dialog class="receipt-dialog" id="resetDialog" closedby="any" aria-labelledby="resetTitle">
         <div class="form-header-banner">
             <h1 id="resetTitle" class="dialog-heading">Reset Demo Data?</h1>
             <p>Clears feedback drafts, submissions, custom advisories, and ATR actions in this browser</p>
@@ -493,6 +510,25 @@
                     <button class="button secondary" type="submit" value="cancel" autofocus>Cancel</button>
                     <button class="button danger" type="submit" value="confirm">Reset Data</button>
                 </form>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- 3-Minute Evaluator Demo Guide Modal -->
+    <dialog class="receipt-dialog demo-guide-dialog" id="demoGuideDialog" closedby="any" aria-labelledby="demoGuideTitle">
+        <div class="form-header-banner">
+            <h1 id="demoGuideTitle" class="dialog-heading">3-Minute Faculty Demo Walkthrough</h1>
+            <p>Batch E11 Phase-I UI Prototype · SGSITS Indore (EED)</p>
+        </div>
+        <div class="receipt-body">
+            <ol class="demo-steps-list">
+                <li><strong>1. Student Flow (Ayush · 0801EE231024):</strong> Open <em>Course Feedback (FAST)</em>, rate a subject (1–5 pills), test live keyword preview, tick <em>Mark for confidential review</em>, and submit to generate a printable <code>FAST-…</code> receipt.</li>
+                <li><strong>2. Faculty Analytics (Dr. Parakh / Prof. Saini):</strong> Switch role in top-right pill. Inspect assigned course breakdown &amp; dimension scores, toggle <em>Show All EED Courses</em>, test <em>Report Sec. 6.5</em> vs <em>Blend Student Submissions</em> presets, or click <em>Export CSV</em>.</li>
+                <li><strong>3. HoD Closed-Loop ATR (EED-HOD-01):</strong> Open <em>FAST · ATR &amp; NBA Desk</em> to inspect your anonymous flagged item in the queue, publish a corrective action, then check <em>Notice Board</em> back in Student view.</li>
+                <li><strong>4. Honest Prototype Scope:</strong> Data lives locally in <code>localStorage</code> inside this browser (no institutional backend in Phase I; greyed sidebar links represent existing MPOnline ERP modules outside FAST scope). Use <em>Reset Demo</em> to restart fresh.</li>
+            </ol>
+            <div class="form-footer-actions">
+                <form method="dialog"><button class="button primary" type="submit" autofocus>Got It</button></form>
             </div>
         </div>
     </dialog>

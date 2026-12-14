@@ -42,7 +42,8 @@ const CONFIG = {
             name: "Dr. Arun Parakh",
             avatar: "AP",
             subtitle: "Associate Professor & Project Guide · Dept. of Electrical Engineering",
-            fastLabel: "FAST · Course Insights"
+            fastLabel: "FAST · Course Insights",
+            assignedCourses: ["EE42602T", "EE42498P"]
         },
         faculty2: {
             key: "faculty2",
@@ -53,7 +54,8 @@ const CONFIG = {
             name: "Prof. Sheela Singh Saini",
             avatar: "SS",
             subtitle: "Assistant Professor & Co-Guide · Dept. of Electrical Engineering",
-            fastLabel: "FAST · Course Insights"
+            fastLabel: "FAST · Course Insights",
+            assignedCourses: ["EE42703T", "EE42498P"]
         },
         hod: {
             key: "hod",
@@ -74,6 +76,7 @@ const CONFIG = {
             meta: "Theory · 4 Credits · Demo Attendance: 88%",
             attendancePct: 88,
             sampleMean: 4.55,
+            dimensionMeans: { clarity: 4.65, pace: 4.40, practice: 4.55, support: 4.60 },
             schedule: "Mon / Wed 11:00 AM · Room EE-204"
         },
         {
@@ -82,6 +85,7 @@ const CONFIG = {
             meta: "Theory · 4 Credits · Demo Attendance: 82%",
             attendancePct: 82,
             sampleMean: 4.65,
+            dimensionMeans: { clarity: 4.75, pace: 4.55, practice: 4.60, support: 4.70 },
             schedule: "Tue / Thu 02:00 PM · Smart Grid Seminar Hall"
         },
         {
@@ -91,6 +95,7 @@ const CONFIG = {
             attendancePct: 92,
             hasLab: true,
             sampleMean: 4.70,
+            dimensionMeans: { clarity: 4.70, pace: 4.60, practice: 4.75, support: 4.75 },
             schedule: "Fri 03:00 PM · Power Electronics & Drives Lab"
         }
     ],
@@ -111,6 +116,11 @@ const CONFIG = {
     improvementWords: new Set([
         "confusing", "difficult", "fast", "rushed", "hurried", "improve",
         "lack", "missing", "more", "unclear", "slow", "bad", "poor"
+    ]),
+    pacingCueWords: new Set([
+        "too", "very", "so", "quite", "rather", "pace", "lecture", "lectures",
+        "class", "classes", "moves", "moving", "going", "covered", "speaking",
+        "explained", "rushing", "syllabus"
     ]),
     negations: new Set(["never", "no", "not"]),
     presets: {
@@ -159,10 +169,12 @@ const CONFIG = {
     ]
 };
 
-const byId = (id) => document.getElementById(id);
+const hasDom = typeof document !== "undefined";
+const byId = (id) => (hasDom ? document.getElementById(id) : null);
 const form = byId("feedbackForm");
 const receipt = byId("receiptDialog");
 const resetDialog = byId("resetDialog");
+const demoGuideDialog = byId("demoGuideDialog");
 const courseCards = new Map();
 
 let currentUser = null;
@@ -173,9 +185,10 @@ let advisories = [];
 let atrActions = [];
 let storageAvailable = true;
 let currentPreset = "sec65";
+let showAllFacultyCourses = false;
 
 // Closedby fallback for browsers without native light-dismiss attribute
-if (!("closedBy" in HTMLDialogElement.prototype)) {
+if (hasDom && !("closedBy" in HTMLDialogElement.prototype)) {
     const isOutside = (e, dialog) => {
         const rect = dialog.getBoundingClientRect();
         return e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom;
@@ -189,7 +202,23 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     }
 }
 
-receipt.addEventListener("close", () => { receipt.returnValue = ""; });
+if (receipt) receipt.addEventListener("close", () => { receipt.returnValue = ""; });
+
+function safeSetJson(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+function clearTransientStatuses() {
+    for (const id of ["facultyAdvisoryStatus", "hodActionStatus", "formStatus"]) {
+        const elNode = byId(id);
+        if (elNode) elNode.textContent = "";
+    }
+}
 
 function readJsonList(key, fallback) {
     const raw = localStorage.getItem(key);
@@ -255,7 +284,8 @@ function clearDemoStorage() {
         // Storage unavailable
     }
     activeCourse = null;
-    byId("feedbackSection").hidden = true;
+    if (byId("feedbackSection")) byId("feedbackSection").hidden = true;
+    clearTransientStatuses();
     refreshRecords();
 }
 
@@ -269,6 +299,11 @@ function signInAs(personaKey, initialPanel = "dashboard") {
     if (!persona) return;
     currentUser = persona;
     currentPanel = initialPanel;
+    showAllFacultyCourses = false;
+    clearTransientStatuses();
+    if (persona.assignedCourses?.length && byId("advCourseSelect")) {
+        byId("advCourseSelect").value = persona.assignedCourses[0];
+    }
     try {
         sessionStorage.setItem(CONFIG.sessionKey, JSON.stringify({ key: personaKey, panel: initialPanel }));
     } catch {
@@ -293,6 +328,7 @@ function signInAs(personaKey, initialPanel = "dashboard") {
 function logoutToGate() {
     currentUser = null;
     activeCourse = null;
+    clearTransientStatuses();
     byId("feedbackSection").hidden = true;
     try {
         sessionStorage.removeItem(CONFIG.sessionKey);
@@ -421,6 +457,7 @@ function buildSidebarMenu() {
 function showPanel(panelId) {
     if (!currentUser) return;
     currentPanel = panelId;
+    clearTransientStatuses();
     try {
         sessionStorage.setItem(CONFIG.sessionKey, JSON.stringify({ key: currentUser.key, panel: panelId }));
     } catch {
@@ -540,9 +577,13 @@ function renderDashboardPanel() {
     // 3. Bottom 3-Column ERP Widget Row (mirrors Subject Progress | Upcoming Class | Pending Actions)
     const bottomGrid = el("div", "dash-bottom-grid");
 
-    // Widget 1: Subject Progress Table
+    // Widget 1: Subject Progress Table (keyboard-scrollable responsive wrapper)
     const subjWidget = el("section", "erp-card dash-widget");
     subjWidget.append(el("h3", "", "Subject Progress (VII Sem EE)"));
+    const subjWrap = el("div", "table-wrap");
+    subjWrap.tabIndex = 0;
+    subjWrap.setAttribute("role", "region");
+    subjWrap.setAttribute("aria-label", "Subject Progress");
     const table = el("table", "subject-table");
     const thead = document.createElement("thead");
     const trH = document.createElement("tr");
@@ -570,7 +611,8 @@ function renderDashboardPanel() {
         tbody.append(tr);
     }
     table.append(thead, tbody);
-    subjWidget.append(table);
+    subjWrap.append(table);
+    subjWidget.append(subjWrap);
 
     // Widget 2: Upcoming Class (spelling fixed!)
     const classWidget = el("section", "erp-card dash-widget");
@@ -761,7 +803,10 @@ function saveFeedback(status) {
             record.reference = "FAST-" + course.code + "-" + now.getTime().toString(36).toUpperCase();
         }
 
-        localStorage.setItem(CONFIG.storagePrefix + course.code, JSON.stringify(record));
+        if (!safeSetJson(CONFIG.storagePrefix + course.code, record)) {
+            feedbackStatus.textContent = "Could not save feedback (browser storage restricted or full).";
+            return;
+        }
         records.set(course.code, record);
         renderAllPanels();
 
@@ -843,6 +888,27 @@ function renderStudentAndFacultyLists(submittedPairs) {
     stuScores.replaceChildren();
     facList.replaceChildren();
 
+    // Faculty Insights course scope filter banner
+    const assignedSet = currentUser?.role === "faculty" && currentUser.assignedCourses
+        ? new Set(currentUser.assignedCourses)
+        : null;
+    const facCourses = assignedSet && !showAllFacultyCourses
+        ? CONFIG.courses.filter((c) => assignedSet.has(c.code))
+        : CONFIG.courses;
+
+    const scopeBadge = byId("facScopeBadge");
+    const scopeToggle = byId("facScopeToggleBtn");
+    if (scopeBadge && scopeToggle) {
+        if (assignedSet) {
+            scopeBadge.textContent = showAllFacultyCourses ? `All ${CONFIG.courses.length} EED Courses` : `My Assigned (${facCourses.length}) · Zero PII`;
+            scopeToggle.hidden = false;
+            scopeToggle.textContent = showAllFacultyCourses ? "Show Only My Courses" : `Show All ${CONFIG.courses.length} EED Courses`;
+        } else {
+            scopeBadge.textContent = "Zero Student PII";
+            scopeToggle.hidden = true;
+        }
+    }
+
     for (const course of CONFIG.courses) {
         const record = records.get(course.code);
         const isSubmitted = record?.status === "submitted";
@@ -876,18 +942,44 @@ function renderStudentAndFacultyLists(submittedPairs) {
         sTrack.append(sFill);
         sRow.append(sTrack);
         stuScores.append(sRow);
+    }
 
-        // Faculty anonymized course insight row (illustrative demo baseline blended cleanly if student submitted)
+    for (const course of facCourses) {
+        const record = records.get(course.code);
+        const isSubmitted = record?.status === "submitted";
+        const sScore = isSubmitted ? scoreFor(record) : 0;
+
+        // Faculty anonymized course insight row + 4 dimension breakdown bars
         const fRow = document.createElement("li");
         const facScore = isSubmitted ? ((course.sampleMean * 10 + sScore) / 11) : course.sampleMean;
+        const assignTag = assignedSet?.has(course.code) ? " · Assigned to you" : "";
         const sourceTag = isSubmitted ? "10 demo + your submission (ID stripped)" : "Illustrative demo cohort";
-        fRow.append(el("span", "", `${course.code} · ${course.title} (${sourceTag})`));
+
+        const headWrap = el("span", "fac-course-head", `${course.code} · ${course.title} (${sourceTag}${assignTag})`);
+        fRow.append(headWrap);
         fRow.append(el("strong", "tabular", `${facScore.toFixed(2)} / 5`));
+
         const fTrack = el("div", "score-bar-track");
         const fFill = el("div", "score-bar-fill");
         fFill.style.width = `${(facScore / 5) * 100}%`;
         fTrack.append(fFill);
         fRow.append(fTrack);
+
+        const dimGrid = el("div", "fac-dim-grid");
+        for (const [qKey, qLabel] of CONFIG.questions) {
+            const baseDim = course.dimensionMeans?.[qKey] ?? course.sampleMean;
+            const dimVal = isSubmitted ? ((baseDim * 10 + record.ratings[qKey]) / 11) : baseDim;
+            const dimCell = el("div", "fac-dim-chip");
+            const shortName = qLabel.split(" of ")[0].split(" with ")[0];
+            dimCell.append(el("span", "", shortName), el("strong", "tabular", `${dimVal.toFixed(2)}`));
+            const miniBar = el("div", "fac-dim-bar");
+            const miniFill = el("div", "fac-dim-fill");
+            miniFill.style.width = `${(dimVal / 5) * 100}%`;
+            miniBar.append(miniFill);
+            dimCell.append(miniBar);
+            dimGrid.append(dimCell);
+        }
+        fRow.append(dimGrid);
         facList.append(fRow);
     }
 
@@ -978,23 +1070,33 @@ function renderAllPanels() {
     buildSidebarMenu();
 }
 
-function updateSentiment() {
-    const comment = byId("comment").value.trim();
-    const rawTokens = comment.match(/[\p{L}]+(?:['’][\p{L}]+)?/gu) ?? [];
-    const words = rawTokens.map((token) => token.toLowerCase());
+function analyzeSentiment(commentText) {
+    // Strip exact uppercase "FAST" and tool-referential phrases ("fast portal", "the fast app", etc.)
+    const cleaned = String(commentText || "")
+        .replace(/\bFAST\b/g, " ")
+        .replace(/\bfast\s+(?:app|portal|tool|system|demo|module|feedback|platform)\b/gi, " ")
+        .trim();
+
+    const tokens = (cleaned.match(/[\p{L}]+(?:['’][\p{L}]+)?/gu) ?? []).map((t) => t.toLowerCase());
     const topics = new Set();
     let positive = 0;
     let constructive = 0;
 
-    for (let index = 0; index < rawTokens.length; index++) {
-        const raw = rawTokens[index];
-        const word = words[index];
+    for (let index = 0; index < tokens.length; index++) {
+        const word = tokens[index];
+        const prevWindow = tokens.slice(Math.max(0, index - 2), index);
+        const negated = prevWindow.some((prev) => CONFIG.negations.has(prev) || /n['’]t$/.test(prev));
 
-        // Skip exact uppercase tool name "FAST"
-        if (raw === "FAST") continue;
-
-        const negated = words.slice(Math.max(0, index - 2), index)
-            .some((prev) => CONFIG.negations.has(prev) || /n['’]t$/.test(prev));
+        // Require pacing/teaching cue context for "fast" so benign UI compliments aren't mislabeled
+        if (word === "fast") {
+            const nearby = tokens.slice(Math.max(0, index - 3), Math.min(tokens.length, index + 4));
+            if (nearby.some((w) => CONFIG.pacingCueWords.has(w))) {
+                topics.add(negated ? "not fast" : "fast pace");
+                if (negated) positive++;
+                else constructive++;
+            }
+            continue;
+        }
 
         if (CONFIG.positiveWords.has(word)) {
             topics.add(negated ? `not ${word}` : word);
@@ -1007,16 +1109,83 @@ function updateSentiment() {
         }
     }
 
-    const indicator = byId("sentiment");
     if (topics.size === 0) {
-        indicator.className = "sentiment-badge neutral";
-        indicator.textContent = comment ? "Keyword preview · No matching terms" : "Keyword preview will appear here.";
-        return;
+        return {
+            summary: "Neutral",
+            topics: [],
+            text: String(commentText || "").trim() ? "Keyword preview · No matching terms" : "Keyword preview will appear here."
+        };
     }
 
     const summary = positive && constructive ? "Mixed" : positive ? "Positive" : "Constructive";
-    indicator.className = `sentiment-badge ${summary.toLowerCase()}`;
-    indicator.textContent = "Keyword preview · " + summary + " · " + [...topics].join(", ");
+    return {
+        summary,
+        topics: [...topics],
+        text: `Keyword preview · ${summary} · ${[...topics].join(", ")}`
+    };
+}
+
+function updateSentiment() {
+    const indicator = byId("sentiment");
+    if (!indicator) return;
+    const res = analyzeSentiment(byId("comment").value);
+    indicator.className = `sentiment-badge ${res.summary.toLowerCase()}`;
+    indicator.textContent = res.text;
+}
+
+function toCsvCell(val) {
+    const s = String(val ?? "");
+    const safe = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+    return `"${safe.replace(/"/g, '""')}"`;
+}
+
+function buildFacultyCsv(courseList, recMap) {
+    const header = ["Course Code", "Course Title", "Aggregate Score", "Clarity", "Pace", "Practice", "Support", "Data Source"];
+    const rows = [header.map(toCsvCell).join(",")];
+    for (const c of courseList) {
+        const rec = recMap.get(c.code);
+        const sub = rec?.status === "submitted";
+        const score = sub ? ((c.sampleMean * 10 + scoreFor(rec)) / 11) : c.sampleMean;
+        const dims = CONFIG.questions.map(([q]) => {
+            const b = c.dimensionMeans?.[q] ?? c.sampleMean;
+            return (sub ? ((b * 10 + rec.ratings[q]) / 11) : b).toFixed(2);
+        });
+        const src = sub ? "10 demo + local browser submission (anonymous)" : "Illustrative demo cohort";
+        rows.push([c.code, c.title, score.toFixed(2), ...dims, src].map(toCsvCell).join(","));
+    }
+    return rows.join("\n");
+}
+
+function buildHodCsv(courseList, recMap, atrList) {
+    const header = ["Course Code", "Source / Type", "Details", "Status"];
+    const rows = [header.map(toCsvCell).join(",")];
+    for (const c of courseList) {
+        const rec = recMap.get(c.code);
+        if (rec?.status === "submitted" && rec.flagged) {
+            rows.push([
+                c.code,
+                "Anonymous Student Flag",
+                rec.comment || "No comment text entered",
+                "Pending HoD Review"
+            ].map(toCsvCell).join(","));
+        }
+    }
+    for (const act of atrList) {
+        rows.push([act.courseCode, `${act.author} (${act.date})`, act.text, "Published to Notice Board"].map(toCsvCell).join(","));
+    }
+    return rows.join("\n");
+}
+
+function downloadCsv(filename, csvText) {
+    const blob = new Blob(["\uFEFF" + csvText], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
 }
 
 function openReceipt(course, record) {
@@ -1049,150 +1218,203 @@ function applyPreset(name) {
 }
 
 // ===== EVENT WIRING =====
-initializeRatings();
-initializeCourses();
-applyPreset("sec65");
+if (hasDom) {
+    initializeRatings();
+    initializeCourses();
+    applyPreset("sec65");
 
-byId("togglePasswordBtn").addEventListener("click", (e) => {
-    const pwd = byId("loginPassword");
-    const show = pwd.type === "password";
-    pwd.type = show ? "text" : "password";
-    e.currentTarget.setAttribute("aria-pressed", String(show));
-    e.currentTarget.textContent = show ? "Hide" : "Show";
-});
-
-for (const btn of document.querySelectorAll("[data-role-login]")) {
-    btn.addEventListener("click", () => {
-        const key = btn.dataset.roleLogin;
-        const p = CONFIG.personas[key];
-        byId("loginId").value = p.id;
-        byId("loginPassword").value = "sgsits-demo";
-        signInAs(key, "dashboard");
+    byId("togglePasswordBtn").addEventListener("click", (e) => {
+        const pwd = byId("loginPassword");
+        const show = pwd.type === "password";
+        pwd.type = show ? "text" : "password";
+        e.currentTarget.setAttribute("aria-pressed", String(show));
+        e.currentTarget.textContent = show ? "Hide" : "Show";
     });
-}
 
-byId("loginForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const idVal = byId("loginId").value;
-    const pwdVal = byId("loginPassword").value.trim();
-    const errEl = byId("loginError");
-    const matched = resolvePersonaFromInput(idVal);
-
-    if (!matched || !pwdVal) {
-        errEl.textContent = "Enter a valid demo ID (0801EE231024, EED-FAC-01, EED-FAC-02, or EED-HOD-01) and password, or click a demo card.";
-        errEl.hidden = false;
-        return;
+    for (const btn of document.querySelectorAll("[data-role-login]")) {
+        btn.addEventListener("click", () => {
+            const key = btn.dataset.roleLogin;
+            const p = CONFIG.personas[key];
+            byId("loginId").value = p.id;
+            byId("loginPassword").value = "sgsits-demo";
+            signInAs(key, "dashboard");
+        });
     }
-    errEl.hidden = true;
-    signInAs(matched.key, "dashboard");
-});
 
-byId("sidebarToggleBtn").addEventListener("click", (e) => {
-    const sidebar = byId("erpSidebar");
-    const isOpen = sidebar.classList.toggle("is-open");
-    e.currentTarget.setAttribute("aria-expanded", String(isOpen));
-});
+    byId("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const idVal = byId("loginId").value;
+        const pwdVal = byId("loginPassword").value.trim();
+        const errEl = byId("loginError");
+        const matched = resolvePersonaFromInput(idVal);
 
-byId("logoutBtn").addEventListener("click", logoutToGate);
-byId("switchRoleBtn").addEventListener("click", logoutToGate);
-
-byId("resetDemoBtn").addEventListener("click", () => {
-    if (!resetDialog.open) resetDialog.showModal();
-});
-
-byId("resetForm").addEventListener("submit", (event) => {
-    if (event.submitter?.value === "confirm") {
-        clearDemoStorage();
-    }
-});
-resetDialog.addEventListener("close", () => { resetDialog.returnValue = ""; });
-
-byId("repairStorageBtn").addEventListener("click", clearDemoStorage);
-
-byId("closeFormBtn").addEventListener("click", () => {
-    const code = activeCourse?.code;
-    activeCourse = null;
-    byId("feedbackSection").hidden = true;
-    if (code && courseCards.get(code)) courseCards.get(code).action.focus();
-});
-
-byId("comment").addEventListener("input", updateSentiment);
-byId("saveDraft").addEventListener("click", () => saveFeedback("draft"));
-form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    saveFeedback("submitted");
-});
-
-byId("facultyAdvisoryForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!currentUser) return;
-    const data = new FormData(e.currentTarget);
-    const courseCode = String(data.get("courseCode"));
-    const text = String(data.get("message")).trim().slice(0, 240);
-    if (!text) return;
-
-    const entry = {
-        type: "advisory",
-        courseCode,
-        author: currentUser.name,
-        date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" }),
-        text
-    };
-    const next = [...advisories, entry];
-    localStorage.setItem(CONFIG.advisoriesKey, JSON.stringify(next));
-    e.currentTarget.reset();
-    byId("facultyAdvisoryStatus").textContent = "Advisory published to Student Notice Board.";
-    refreshRecords();
-});
-
-byId("hodActionForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!currentUser) return;
-    const data = new FormData(e.currentTarget);
-    const courseCode = String(data.get("courseCode"));
-    const text = String(data.get("actionText")).trim().slice(0, 220);
-    if (!text) return;
-
-    const entry = {
-        courseCode,
-        author: currentUser.name,
-        date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" }),
-        text
-    };
-    const next = [...atrActions, entry];
-    localStorage.setItem(CONFIG.atrKey, JSON.stringify(next));
-    e.currentTarget.reset();
-    byId("hodActionStatus").textContent = "Action Taken notice published cleanly.";
-    refreshRecords();
-});
-
-for (const printId of ["printStudentSummaryBtn", "printFacultyBtn", "printHodBtn", "printReceipt"]) {
-    byId(printId).addEventListener("click", () => window.print());
-}
-
-byId("presetSec65").addEventListener("click", () => applyPreset("sec65"));
-byId("presetSec34").addEventListener("click", () => applyPreset("sec34"));
-byId("presetLocal").addEventListener("click", () => applyPreset("local"));
-for (const id of ["simHighAtt", "simLowAtt", "simCoursework"]) {
-    byId(id).addEventListener("input", updateCredibilitySimulator);
-}
-
-window.addEventListener("storage", (event) => {
-    if (event.key === null || event.key.startsWith(CONFIG.storagePrefix)) {
-        refreshRecords();
-        if (records.get(activeCourse?.code)?.status === "submitted") hideFormIfSubmitted(activeCourse.code);
-    }
-});
-
-// Restore ERP session cleanly across reload
-try {
-    const savedSess = sessionStorage.getItem(CONFIG.sessionKey);
-    if (savedSess) {
-        const parsed = JSON.parse(savedSess);
-        if (CONFIG.personas[parsed?.key]) {
-            signInAs(parsed.key, parsed.panel || "dashboard");
+        if (!matched || !pwdVal) {
+            errEl.textContent = "Enter a valid demo ID (0801EE231024, EED-FAC-01, EED-FAC-02, or EED-HOD-01) and password, or click a demo card.";
+            errEl.hidden = false;
+            return;
         }
+        errEl.hidden = true;
+        signInAs(matched.key, "dashboard");
+    });
+
+    byId("sidebarToggleBtn").addEventListener("click", (e) => {
+        const sidebar = byId("erpSidebar");
+        const isOpen = sidebar.classList.toggle("is-open");
+        e.currentTarget.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    byId("logoutBtn").addEventListener("click", logoutToGate);
+    byId("switchRoleBtn").addEventListener("click", logoutToGate);
+
+    byId("demoGuideBtn").addEventListener("click", () => {
+        if (demoGuideDialog && !demoGuideDialog.open) demoGuideDialog.showModal();
+    });
+
+    byId("resetDemoBtn").addEventListener("click", () => {
+        if (!resetDialog.open) resetDialog.showModal();
+    });
+
+    byId("resetForm").addEventListener("submit", (event) => {
+        if (event.submitter?.value === "confirm") {
+            clearDemoStorage();
+        }
+    });
+    resetDialog.addEventListener("close", () => { resetDialog.returnValue = ""; });
+
+    byId("repairStorageBtn").addEventListener("click", clearDemoStorage);
+
+    byId("closeFormBtn").addEventListener("click", () => {
+        const code = activeCourse?.code;
+        activeCourse = null;
+        byId("feedbackSection").hidden = true;
+        clearTransientStatuses();
+        if (code && courseCards.get(code)) courseCards.get(code).action.focus();
+    });
+
+    byId("comment").addEventListener("input", updateSentiment);
+    byId("saveDraft").addEventListener("click", () => saveFeedback("draft"));
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        saveFeedback("submitted");
+    });
+
+    byId("facScopeToggleBtn").addEventListener("click", () => {
+        showAllFacultyCourses = !showAllFacultyCourses;
+        renderAllPanels();
+    });
+
+    byId("exportFacultyCsvBtn").addEventListener("click", () => {
+        const assignedSet = currentUser?.role === "faculty" && currentUser.assignedCourses
+            ? new Set(currentUser.assignedCourses)
+            : null;
+        const list = assignedSet && !showAllFacultyCourses
+            ? CONFIG.courses.filter((c) => assignedSet.has(c.code))
+            : CONFIG.courses;
+        downloadCsv("fast-eed-course-analytics.csv", buildFacultyCsv(list, records));
+    });
+
+    byId("exportHodCsvBtn").addEventListener("click", () => {
+        downloadCsv("fast-eed-atr-summary.csv", buildHodCsv(CONFIG.courses, records, atrActions));
+    });
+
+    byId("advMessageInput").addEventListener("input", () => {
+        byId("facultyAdvisoryStatus").textContent = "";
+    });
+    byId("atrActionInput").addEventListener("input", () => {
+        byId("hodActionStatus").textContent = "";
+    });
+
+    byId("facultyAdvisoryForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+        const data = new FormData(e.currentTarget);
+        const courseCode = String(data.get("courseCode"));
+        const text = String(data.get("message")).trim().slice(0, 240);
+        if (!text) return;
+
+        const next = [...advisories, {
+            type: "advisory",
+            courseCode,
+            author: currentUser.name,
+            date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" }),
+            text
+        }];
+        if (!safeSetJson(CONFIG.advisoriesKey, next)) {
+            byId("facultyAdvisoryStatus").textContent = "Could not save advisory (browser storage restricted or full).";
+            return;
+        }
+        e.currentTarget.reset();
+        if (currentUser.assignedCourses?.length) {
+            byId("advCourseSelect").value = currentUser.assignedCourses[0];
+        }
+        refreshRecords();
+        byId("facultyAdvisoryStatus").textContent = "Advisory published to Student Notice Board.";
+    });
+
+    byId("hodActionForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+        const data = new FormData(e.currentTarget);
+        const courseCode = String(data.get("courseCode"));
+        const text = String(data.get("actionText")).trim().slice(0, 220);
+        if (!text) return;
+
+        const next = [...atrActions, {
+            courseCode,
+            author: currentUser.name,
+            date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" }),
+            text
+        }];
+        if (!safeSetJson(CONFIG.atrKey, next)) {
+            byId("hodActionStatus").textContent = "Could not save ATR update (browser storage restricted or full).";
+            return;
+        }
+        e.currentTarget.reset();
+        refreshRecords();
+        byId("hodActionStatus").textContent = "Action Taken notice published cleanly.";
+    });
+
+    for (const printId of ["printStudentSummaryBtn", "printFacultyBtn", "printHodBtn", "printReceipt"]) {
+        byId(printId).addEventListener("click", () => window.print());
     }
-} catch {
-    // Fallback cleanly to login screen
+
+    byId("presetSec65").addEventListener("click", () => applyPreset("sec65"));
+    byId("presetSec34").addEventListener("click", () => applyPreset("sec34"));
+    byId("presetLocal").addEventListener("click", () => applyPreset("local"));
+    for (const id of ["simHighAtt", "simLowAtt", "simCoursework"]) {
+        byId(id).addEventListener("input", updateCredibilitySimulator);
+    }
+
+    window.addEventListener("storage", (event) => {
+        if (event.key === null || event.key.startsWith(CONFIG.storagePrefix)) {
+            refreshRecords();
+            if (records.get(activeCourse?.code)?.status === "submitted") hideFormIfSubmitted(activeCourse.code);
+        }
+    });
+
+    // Restore ERP session cleanly across reload
+    try {
+        const savedSess = sessionStorage.getItem(CONFIG.sessionKey);
+        if (savedSess) {
+            const parsed = JSON.parse(savedSess);
+            if (CONFIG.personas[parsed?.key]) {
+                signInAs(parsed.key, parsed.panel || "dashboard");
+            }
+        }
+    } catch {
+        // Fallback cleanly to login screen
+    }
+}
+
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+        CONFIG,
+        scoreFor,
+        computeAlpha,
+        computeCredibilityWeight,
+        analyzeSentiment,
+        toCsvCell,
+        buildFacultyCsv,
+        buildHodCsv
+    };
 }
