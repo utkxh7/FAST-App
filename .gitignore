@@ -7,3 +7,4 @@ node_modules/
 .vercel/
 graphify-out/
 report-build/tex/
+*.pdf

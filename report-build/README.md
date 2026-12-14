@@ -4,7 +4,7 @@
 
 | Script | Makes | Needs |
 | --- | --- | --- |
-| `tex.js` | `PHASE_1_PROJECT_REPORT.pdf` (SGSITS UG thesis format) | MiKTeX or TeX Live (`pdflatex` on PATH) |
+| `tex.js` | `E11_FAST_Phase1_Major_Project_Report_Ayush_Utkarsh_Yash.pdf` (SGSITS UG thesis format) | MiKTeX or TeX Live (`pdflatex` on PATH) |
 | `build.js` | `PHASE_1_PROJECT_REPORT.docx` and `.md` | Node only |
 | `shots.js` | 13 demo checks (`checks.json`) and the screenshots in `figures/` | the demo served on port 3000 |
 | `diagrams.js` | the drawn figures in `figures/` | Node only |

@@ -31,12 +31,12 @@ Run automated tests for `computeAlpha`, `computeCredibilityWeight`, `analyzeSent
 node --test tests/fast-logic.test.cjs
 ```
 
-## Project Materials (Repository Only)
+## Project Materials
 
-Report and Phase-I slide files are kept in GitHub for documentation and excluded from Vercel static hosting via `.vercelignore`:
+Report source templates live in `report-build/` (generated PDFs stay local via `.gitignore` and are excluded from both GitHub and Vercel hosting):
 
-- Phase 1 report: [PDF (submission copy)](PHASE_1_PROJECT_REPORT.pdf), [Word](PHASE_1_PROJECT_REPORT.docx), [Markdown](PHASE_1_PROJECT_REPORT.md) (built from `report-build/content.js`)
-- Phase 1 slides (repo archive): `Presentation/index.html`, `Presentation/FAST_Phase1_Presentation.pdf`, `Presentation/SPEAKER_NOTES_AND_GUIDE.md`
+- Phase 1 report source: `report-build/content.js`, [Word](PHASE_1_PROJECT_REPORT.docx), [Markdown](PHASE_1_PROJECT_REPORT.md)
+- Phase 1 slide source: `Presentation/index.html`, `Presentation/SPEAKER_NOTES_AND_GUIDE.md`
 
 ## Project Team
 

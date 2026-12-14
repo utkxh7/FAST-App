@@ -1,4 +1,4 @@
-// Builds PHASE_1_PROJECT_REPORT.pdf from content.js with pdfLaTeX (MiKTeX), in the SGSITS UG thesis format.
+// Builds E11_FAST_Phase1_Major_Project_Report_Ayush_Utkarsh_Yash.pdf from content.js with pdfLaTeX (MiKTeX), in the SGSITS UG thesis format.
 // LaTeX generates the contents, list of figures, list of tables and all page numbers.
 const fs = require("fs");
 const path = require("path");
@@ -330,12 +330,12 @@ for (let i = 0; i < 3; i++) {
     }
 }
 try {
-    fs.copyFileSync(path.join(OUT, "report.pdf"), path.join(ROOT, "PHASE_1_PROJECT_REPORT.pdf"));
+    fs.copyFileSync(path.join(OUT, "report.pdf"), path.join(ROOT, "E11_FAST_Phase1_Major_Project_Report_Ayush_Utkarsh_Yash.pdf"));
 } catch (e) {
     if (e.code !== "EBUSY" && e.code !== "EPERM") throw e;
-    throw new Error("PHASE_1_PROJECT_REPORT.pdf is open in another program (for example Acrobat). Close it and run node tex.js again. The new PDF is in report-build/tex/report.pdf.");
+    throw new Error("E11_FAST_Phase1_Major_Project_Report_Ayush_Utkarsh_Yash.pdf is open in another program (for example Acrobat). Close it and run node tex.js again. The new PDF is in report-build/tex/report.pdf.");
 }
 const log = fs.readFileSync(path.join(OUT, "report.log"), "utf8");
 const overfull = log.split("\n").filter((l) => /^Overfull \\hbox \((\d+\.\d+)pt/.test(l) && parseFloat(l.match(/\((\d+\.\d+)pt/)[1]) > 2);
-console.log("wrote PHASE_1_PROJECT_REPORT.pdf", overfull.length ? "\noverfull boxes:\n" + overfull.join("\n") : "(no overfull boxes > 2pt)");
+console.log("wrote E11_FAST_Phase1_Major_Project_Report_Ayush_Utkarsh_Yash.pdf", overfull.length ? "\noverfull boxes:\n" + overfull.join("\n") : "(no overfull boxes > 2pt)");
 if (/undefined references|Rerun to get/.test(log)) console.log("warning: references may need another run");
