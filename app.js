@@ -5,6 +5,7 @@ const CONFIG = {
     storagePrefix: "fast-demo-v1:",
     advisoriesKey: "fast-demo-v1:advisories",
     atrKey: "fast-demo-v1:atr",
+    customQuestionsKey: "fast-demo-v1:custom-questions",
     sessionKey: "fast-erp-session-v1",
     ratings: [1, 2, 3, 4, 5],
     ratingLabels: {
@@ -758,6 +759,7 @@ function openCourse(course) {
             form.elements.namedItem("flagged").checked = record.flagged;
         }
         syncRatingHints();
+        renderCustomQuestionsInForm(course.code, record?.customAnswers || {});
         byId("formStatus").textContent = record ? "Saved draft loaded from this browser." : "";
         updateSentiment();
     }
@@ -914,7 +916,7 @@ function renderStudentAndFacultyLists(submittedPairs) {
         const isSubmitted = record?.status === "submitted";
 
         const { action, status, scorePreview } = courseCards.get(course.code);
-        const label = isSubmitted ? "View Receipt" : record ? "Resume Draft" : "Start Evaluation";
+        const label = isSubmitted ? "View Submission" : record ? "Resume Draft" : "Start Evaluation";
         action.textContent = label;
         action.setAttribute("aria-label", label + " for " + course.code);
         action.disabled = !storageAvailable;
@@ -1374,8 +1376,9 @@ if (hasDom) {
         byId("hodActionStatus").textContent = "Action Taken notice published cleanly.";
     });
 
-    for (const printId of ["printStudentSummaryBtn", "printFacultyBtn", "printHodBtn", "printReceipt"]) {
-        byId(printId).addEventListener("click", () => window.print());
+    for (const printId of ["printFacultyBtn", "printHodBtn"]) {
+        const btn = byId(printId);
+        if (btn) btn.addEventListener("click", () => window.print());
     }
 
     byId("presetSec65").addEventListener("click", () => applyPreset("sec65"));
@@ -1392,6 +1395,20 @@ if (hasDom) {
         }
     });
 
+    initCustomQuestionManager();
+
+    // Deep-link support for WhatsApp / shared feedback links (?role=student&course=EE42602T)
+    const urlParams = new URLSearchParams(window.location.search);
+    const sharedCourseCode = urlParams.get("course");
+    if (urlParams.get("role") === "student" && sharedCourseCode) {
+        const targetCourse = CONFIG.courses.find((c) => c.code === sharedCourseCode);
+        if (targetCourse) {
+            signInAs("student", "fast");
+            openCourse(targetCourse);
+            return;
+        }
+    }
+
     // Restore ERP session cleanly across reload
     try {
         const savedSess = sessionStorage.getItem(CONFIG.sessionKey);
@@ -1404,6 +1421,159 @@ if (hasDom) {
     } catch {
         // Fallback cleanly to login screen
     }
+}
+
+function loadCustomQuestions() {
+    try {
+        const raw = localStorage.getItem(CONFIG.customQuestionsKey);
+        if (raw) return JSON.parse(raw);
+    } catch {
+        // Ignore storage errors
+    }
+    return {
+        EE42602T: [
+            {
+                id: "cq_1",
+                text: "EE42602(T).1: Have you gathered knowledge about electric & hybrid powertrain architectures and their significance?",
+                scale: "0-3"
+            },
+            {
+                id: "cq_2",
+                text: "EE42602(T).2: Are you able to analyze energy storage systems and motor drive sizing for EVs?",
+                scale: "0-3"
+            }
+        ]
+    };
+}
+
+function saveCustomQuestions(map) {
+    try {
+        localStorage.setItem(CONFIG.customQuestionsKey, JSON.stringify(map));
+    } catch {
+        // Ignore storage errors
+    }
+}
+
+function renderCustomQuestionsInForm(courseCode, savedAnswers = {}) {
+    const section = byId("customQuestionsFormSection");
+    const container = byId("customRatingFields");
+    if (!section || !container) return;
+
+    const all = loadCustomQuestions();
+    const list = all[courseCode] || [];
+    container.replaceChildren();
+
+    if (list.length === 0) {
+        section.hidden = true;
+        return;
+    }
+
+    section.hidden = false;
+    for (const q of list) {
+        const group = el("fieldset", "rating-group");
+        group.append(el("legend", "rating-legend", q.text));
+        const row = el("div", "rating-options");
+        const values = q.scale === "0-3" ? [0, 1, 2, 3] : [1, 2, 3, 4, 5];
+        const scaleLabels = q.scale === "0-3"
+            ? { 0: "Not confident", 1: "1", 2: "2", 3: "Strongly confident" }
+            : CONFIG.ratingLabels;
+
+        for (const val of values) {
+            const label = el("label", "rating-option");
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `custom_${q.id}`;
+            input.value = String(val);
+            if (String(savedAnswers[q.id]) === String(val)) input.checked = true;
+            label.append(input, el("span", "rating-num", String(val)), el("span", "rating-text", scaleLabels[val] || String(val)));
+            row.append(label);
+        }
+        group.append(row);
+        container.append(group);
+    }
+}
+
+function initCustomQuestionManager() {
+    const courseSelect = byId("customQCourse");
+    const qText = byId("customQText");
+    const qScale = byId("customQScale");
+    const addBtn = byId("addCustomQBtn");
+    const listEl = byId("customQList");
+    const shareUrlInput = byId("shareFormUrl");
+    const copyBtn = byId("copyShareLinkBtn");
+    const waBtn = byId("shareWhatsappBtn");
+    if (!courseSelect || !addBtn) return;
+
+    courseSelect.replaceChildren();
+    for (const c of CONFIG.courses) {
+        const opt = document.createElement("option");
+        opt.value = c.code;
+        opt.textContent = `${c.code} · ${c.title}`;
+        courseSelect.append(opt);
+    }
+
+    function updateShareAndList() {
+        const code = courseSelect.value;
+        const course = CONFIG.courses.find((c) => c.code === code);
+        const baseUrl = window.location.origin + window.location.pathname;
+        const shareUrl = `${baseUrl}?role=student&course=${encodeURIComponent(code)}`;
+        shareUrlInput.value = shareUrl;
+        const waText = `Hi students, please fill out the feedback form for ${code} (${course?.title || ""}): ${shareUrl}`;
+        waBtn.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+
+        const all = loadCustomQuestions();
+        const items = all[code] || [];
+        listEl.replaceChildren();
+        if (items.length === 0) {
+            listEl.append(el("li", "empty-state", "No custom questions added for this course yet."));
+            return;
+        }
+        for (const item of items) {
+            const li = el("li", "course-score-item");
+            const info = el("div");
+            info.append(el("strong", "", item.text), el("span", "field-help", ` Scale: ${item.scale === "0-3" ? "0–3 Confidence" : "1–5 Rating"}`));
+            const delBtn = el("button", "button secondary", "Remove");
+            delBtn.type = "button";
+            delBtn.addEventListener("click", () => {
+                const updated = loadCustomQuestions();
+                updated[code] = (updated[code] || []).filter((x) => x.id !== item.id);
+                saveCustomQuestions(updated);
+                updateShareAndList();
+            });
+            li.append(info, delBtn);
+            listEl.append(li);
+        }
+    }
+
+    courseSelect.addEventListener("change", updateShareAndList);
+
+    addBtn.addEventListener("click", () => {
+        const text = qText.value.trim();
+        if (!text) return;
+        const code = courseSelect.value;
+        const all = loadCustomQuestions();
+        all[code] = all[code] || [];
+        all[code].push({
+            id: "cq_" + Date.now(),
+            text,
+            scale: qScale.value
+        });
+        saveCustomQuestions(all);
+        qText.value = "";
+        updateShareAndList();
+    });
+
+    copyBtn.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(shareUrlInput.value);
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => { copyBtn.textContent = "Copy Link"; }, 1800);
+        } catch {
+            shareUrlInput.select();
+        }
+    });
+
+    updateShareAndList();
 }
 
 if (typeof module !== "undefined" && module.exports) {

@@ -187,6 +187,12 @@
                                 <div id="ratingFields"></div>
                             </div>
 
+                            <div class="form-section" id="customQuestionsFormSection" hidden>
+                                <h3>Course-Specific Questions (Added by Faculty)</h3>
+                                <p class="field-help">Additional questions shared by your course instructor.</p>
+                                <div id="customRatingFields"></div>
+                            </div>
+
                             <div class="form-section" id="labSection" hidden>
                                 <h3>Laboratory &amp; Project Facilities</h3>
                                 <label class="field-label" for="labRating">Hardware equipment, lab readiness and guidance (optional)</label>
@@ -228,10 +234,9 @@
                     <section class="erp-card section-card" aria-labelledby="studentSummaryTitle">
                         <div class="card-header-strip">
                             <div>
-                                <h2 id="studentSummaryTitle">My Submitted Feedback &amp; Receipts</h2>
+                                <h2 id="studentSummaryTitle">My Submitted Feedback</h2>
                                 <p class="field-help">Computed strictly from evaluations you submitted in this browser.</p>
                             </div>
-                            <button class="button secondary" id="printStudentSummaryBtn" type="button">Print Summary</button>
                         </div>
                         <div class="kpi-grid compact-kpi">
                             <div class="kpi-card"><span class="kpi-label">Submitted</span><strong class="kpi-value tabular" id="totalSubmitted">0</strong></div>
@@ -274,6 +279,39 @@
                             <span class="kpi-sub">Requires Phase-II validation</span>
                         </div>
                     </div>
+
+                    <section class="erp-card section-card" id="customQuestionsSection" aria-labelledby="customQTitle">
+                        <div class="card-header-strip">
+                            <div>
+                                <h2 id="customQTitle">Custom Questions &amp; WhatsApp Share</h2>
+                                <p class="field-help">Add course-specific questions (e.g. 0–3 CO confidence scale) and share the direct student feedback link on WhatsApp.</p>
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <label class="field-label" for="customQCourse">Select Course</label>
+                            <select id="customQCourse"></select>
+                        </div>
+                        <div class="form-section">
+                            <label class="field-label" for="customQText">Add Custom Question</label>
+                            <input type="text" id="customQText" placeholder="e.g. EE42602(T).1: Have you gathered knowledge about..." maxlength="240">
+                            <div class="preview-meta-row" style="margin-top: 0.6rem; gap: 0.5rem; flex-wrap: wrap;">
+                                <select id="customQScale" aria-label="Rating scale">
+                                    <option value="0-3">0–3 Confidence Scale (0 = Not confident, 3 = Strongly confident)</option>
+                                    <option value="1-5">1–5 Rating Scale (1 = Needs improvement, 5 = Excellent)</option>
+                                </select>
+                                <button type="button" class="button primary" id="addCustomQBtn">Add Question</button>
+                            </div>
+                        </div>
+                        <ul class="course-scores" id="customQList"></ul>
+                        <div class="form-section" style="margin-top: 1rem;">
+                            <label class="field-label" for="shareFormUrl">Direct Student Feedback Link</label>
+                            <div class="preview-meta-row" style="gap: 0.5rem; flex-wrap: wrap;">
+                                <input type="text" id="shareFormUrl" readonly style="flex: 1; min-width: 200px;">
+                                <button type="button" class="button secondary" id="copyShareLinkBtn">Copy Link</button>
+                                <a class="button primary" id="shareWhatsappBtn" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+                            </div>
+                        </div>
+                    </section>
 
                     <section class="erp-card section-card credibility-card" aria-labelledby="credibilityTitle">
                         <div class="card-header-strip">
@@ -475,10 +513,10 @@
         </div>
     </div>
 
-    <!-- Receipt Modal -->
+    <!-- Submission Confirmation Modal -->
     <dialog class="receipt-dialog" id="receiptDialog" closedby="any" aria-labelledby="receiptTitle">
         <div class="form-header-banner">
-            <h1 id="receiptTitle" class="dialog-heading">Submission Receipt</h1>
+            <h1 id="receiptTitle" class="dialog-heading">Feedback Submitted</h1>
             <p>Saved locally in SGSITS FAST Demo</p>
         </div>
         <div class="receipt-body">
@@ -491,8 +529,7 @@
                 <dt>Marked for review</dt><dd id="receiptFlag"></dd>
             </dl>
             <div class="form-footer-actions">
-                <button class="button secondary" type="button" id="printReceipt">Print Receipt</button>
-                <form method="dialog"><button class="button primary" type="submit" autofocus>Close</button></form>
+                <form method="dialog"><button class="button primary" type="submit" autofocus>Done</button></form>
             </div>
         </div>
     </dialog>
